@@ -359,7 +359,47 @@ int RelativeComparison(const char* fixture) {
     return failures == 0 ? 0 : 1;
 }
 
+int StackRelativeComparison(const char* fixture) {
+    std::ifstream in(fixture);
+    int depth, cases = 0;
+    while (in >> depth) {
+        if (depth < 0 || depth > 4) {
+            Check(false, "invalid interior stack depth");
+            return 1;
+        }
+        sa::EntryExitManager manager;
+        manager.Init();
+        sa::Vector3 position;
+        unsigned expected[3]{};
+        in >> position.x >> position.y >> position.z >> expected[0] >> expected[1] >> expected[2];
+        for (int i = 0; i < depth; ++i) {
+            sa::EntryExit entry;
+            int area;
+            in >> entry.left >> entry.bottom >> entry.right >> entry.top >> entry.entranceZ
+               >> entry.exitPosition.x >> entry.exitPosition.y >> entry.exitPosition.z >> area;
+            entry.area = static_cast<std::uint8_t>(area);
+            manager.MutableEntryExits().push_back(entry);
+        }
+        if (!in) {
+            Check(false, "truncated stack relative fixture");
+            return 1;
+        }
+        manager.SetStack(depth, {0, 1, 2, 3});
+        const auto actual = manager.PositionRelativeToOutside(position);
+        Check(std::bit_cast<unsigned>(actual.x) == expected[0] &&
+              std::bit_cast<unsigned>(actual.y) == expected[1] &&
+              std::bit_cast<unsigned>(actual.z) == expected[2], "stack relative position matches executable bits");
+        ++cases;
+    }
+    Check(in.eof() && cases == 512, "complete stack relative fixture");
+    std::printf("stack relative positions: %d cases compared\n", cases);
+    return failures == 0 ? 0 : 1;
+}
+
 int main(int argc, char** argv) {
+    if (argc == 3 && std::string(argv[1]) == "--stack-relative") {
+        return StackRelativeComparison(argv[2]);
+    }
     if (argc == 3 && std::string(argv[1]) == "--relative") {
         return RelativeComparison(argv[2]);
     }

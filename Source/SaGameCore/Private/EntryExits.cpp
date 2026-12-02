@@ -50,6 +50,14 @@ Vector3 EntryExitManager::PositionRelativeToOutside(std::int32_t index, Vector3 
     return position;
 }
 
+Vector3 EntryExitManager::PositionRelativeToOutside(Vector3 position) const {
+    // 0x43F150 -> 0x1566880: the newest interior is applied first.
+    for (std::int32_t depth = stackPosn_; depth > 0; --depth) {
+        position = PositionRelativeToOutside(stack_[static_cast<std::size_t>(depth - 1)], position);
+    }
+    return position;
+}
+
 void EntryExitManager::Init(std::function<bool()> randomHalf) {
     // 0x43F880: compared with the executable's empty pool and reset state.
     pool_.clear();

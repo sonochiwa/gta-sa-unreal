@@ -45,3 +45,14 @@ if(SA_ENTRY_EXIT_RELATIVE_EXE)
     add_test(NAME entry_exit_relative_comparison
         COMMAND entry_exit_behavior --relative "${relative_fixture}")
 endif()
+
+set(SA_ENTRY_EXIT_STACK_EXE "" CACHE FILEPATH "Reviewed gta_sa.exe for nested interior coordinates")
+if(SA_ENTRY_EXIT_STACK_EXE)
+    set(stack_relative_fixture "${CMAKE_CURRENT_BINARY_DIR}/entry_exit_stack.txt")
+    sa_add_oracle(entry_exit_stack SCRIPT tools/prepare_entry_exit_stack_oracle.py
+        OUTPUT "${stack_relative_fixture}"
+        ARGS "${SA_ENTRY_EXIT_STACK_EXE}" "${stack_relative_fixture}"
+        DEPENDS "${SA_ENTRY_EXIT_STACK_EXE}" FOR entry_exit_behavior)
+    add_test(NAME entry_exit_stack_comparison
+        COMMAND entry_exit_behavior --stack-relative "${stack_relative_fixture}")
+endif()
