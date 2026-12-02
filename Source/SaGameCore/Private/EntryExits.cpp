@@ -51,6 +51,16 @@ void EntryExitManager::Init(std::function<bool()> randomHalf) {
     randomHalf_ = std::move(randomHalf);
 }
 
+void EntryExitManager::EnableBurglaryHouses(bool enable) {
+    // 0x43F180 -> 0x156C6D0.
+    burglaryHousesEnabled = enable;
+    for (auto& entry : pool_) {
+        if (!entry.deleted && (entry.flags & kEnexBurglaryAccess)) {
+            entry.enableAccess = enable;
+        }
+    }
+}
+
 std::int32_t EntryExitManager::AddOne(const IplEntryExit& line) {
     if (pool_.size() >= kPoolSize) {
         return 0; // the exe returns a valid index when the pool is full

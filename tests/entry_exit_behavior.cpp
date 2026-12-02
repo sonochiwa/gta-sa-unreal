@@ -323,7 +323,34 @@ int InitComparison(const char* fixture) {
     return failures == 0 ? 0 : 1;
 }
 
+int BurglaryComparison(const char* fixture) {
+    std::ifstream in(fixture);
+    int enable, flags, deleted, expected;
+    int cases = 0;
+    while (in >> enable >> flags >> deleted >> expected) {
+        sa::EntryExitManager manager;
+        manager.Init();
+        sa::EntryExit entry;
+        entry.flags = static_cast<std::uint16_t>(flags & ~sa::kEnexEnableAccess);
+        entry.enableAccess = (flags & sa::kEnexEnableAccess) != 0;
+        entry.deleted = deleted != 0;
+        manager.MutableEntryExits().push_back(entry);
+        manager.EnableBurglaryHouses(enable != 0);
+        const auto& result = manager.EntryExits().front();
+        const int actual = result.flags | (result.enableAccess ? sa::kEnexEnableAccess : 0);
+        Check(actual == expected, "burglary access flags match the executable");
+        Check(manager.burglaryHousesEnabled == (enable != 0), "burglary global matches the executable");
+        ++cases;
+    }
+    Check(in.eof() && cases == 512, "complete burglary fixture");
+    std::printf("burglary access: %d cases compared\n", cases);
+    return failures == 0 ? 0 : 1;
+}
+
 int main(int argc, char** argv) {
+    if (argc == 3 && std::string(argv[1]) == "--burglary") {
+        return BurglaryComparison(argv[2]);
+    }
     if (argc == 2) {
         return InitComparison(argv[1]);
     }

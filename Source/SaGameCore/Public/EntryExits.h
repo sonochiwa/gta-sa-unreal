@@ -166,6 +166,8 @@ public:
     // ms_entryExitStack / ms_entryExitStackPosn (4 entries at 0x96A720).
     std::int32_t StackPosition() const { return stackPosn_; }
     std::int32_t StackAt(std::int32_t i) const { return stack_[static_cast<std::size_t>(i)]; }
+    // CEntryExitManager::EnableBurglaryHouses (0x43F180).
+    void EnableBurglaryHouses(bool enable);
     bool burglaryHousesEnabled{};
     // The pool and the stack as a saved game or a test sets them.
     std::vector<EntryExit>& MutableEntryExits() { return pool_; }

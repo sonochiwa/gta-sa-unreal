@@ -34,3 +34,14 @@ else()
     add_test(NAME mission_audio_executable_comparison COMMAND "${CMAKE_COMMAND}" -E echo "SKIP: SA_MISSION_AUDIO_EXE is empty")
     set_tests_properties(mission_audio_executable_comparison PROPERTIES SKIP_REGULAR_EXPRESSION "SKIP:")
 endif()
+
+set(SA_ENTRY_EXIT_BURGLARY_EXE "" CACHE FILEPATH "Reviewed gta_sa.exe for burglary access")
+if(SA_ENTRY_EXIT_BURGLARY_EXE)
+    set(burglary_fixture "${CMAKE_CURRENT_BINARY_DIR}/burglary_oracle.txt")
+    sa_add_oracle(entry_exit_burglary SCRIPT tools/prepare_entry_exit_burglary_oracle.py
+        OUTPUT "${burglary_fixture}"
+        ARGS "${SA_ENTRY_EXIT_BURGLARY_EXE}" "${burglary_fixture}"
+        DEPENDS "${SA_ENTRY_EXIT_BURGLARY_EXE}" FOR entry_exit_behavior)
+    add_test(NAME entry_exit_burglary_comparison
+        COMMAND entry_exit_behavior --burglary "${burglary_fixture}")
+endif()
