@@ -37,6 +37,19 @@ bool TimeInRange(std::uint8_t hours, std::uint8_t on, std::uint8_t off) {
 
 }
 
+Vector3 EntryExitManager::PositionRelativeToOutside(std::int32_t index, Vector3 position) const {
+    // 0x43EA00: the entrance centre belongs to this marker, the exit to its linked partner.
+    const auto& entry = pool_[static_cast<std::size_t>(index)];
+    const auto& exit = pool_[static_cast<std::size_t>(entry.link == -1 ? index : entry.link)];
+    if (exit.area != 0) {
+        const auto centre = entry.Position();
+        position.x = (centre.x + position.x) - exit.exitPosition.x;
+        position.y = (centre.y + position.y) - exit.exitPosition.y;
+        position.z = (centre.z + position.z) - exit.exitPosition.z;
+    }
+    return position;
+}
+
 void EntryExitManager::Init(std::function<bool()> randomHalf) {
     // 0x43F880: compared with the executable's empty pool and reset state.
     pool_.clear();

@@ -34,3 +34,14 @@ else()
     add_test(NAME mission_audio_executable_comparison COMMAND "${CMAKE_COMMAND}" -E echo "SKIP: SA_MISSION_AUDIO_EXE is empty")
     set_tests_properties(mission_audio_executable_comparison PROPERTIES SKIP_REGULAR_EXPRESSION "SKIP:")
 endif()
+
+set(SA_ENTRY_EXIT_RELATIVE_EXE "" CACHE FILEPATH "Reviewed gta_sa.exe for relative interior coordinates")
+if(SA_ENTRY_EXIT_RELATIVE_EXE)
+    set(relative_fixture "${CMAKE_CURRENT_BINARY_DIR}/entry_exit_relative.txt")
+    sa_add_oracle(entry_exit_relative SCRIPT tools/prepare_entry_exit_relative_oracle.py
+        OUTPUT "${relative_fixture}"
+        ARGS "${SA_ENTRY_EXIT_RELATIVE_EXE}" "${relative_fixture}"
+        DEPENDS "${SA_ENTRY_EXIT_RELATIVE_EXE}" FOR entry_exit_behavior)
+    add_test(NAME entry_exit_relative_comparison
+        COMMAND entry_exit_behavior --relative "${relative_fixture}")
+endif()

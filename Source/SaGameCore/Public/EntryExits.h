@@ -158,6 +158,8 @@ public:
     void WalkFinished() { walk_.active = false; }
     // CEntryExit::IsInArea (0x43E460).
     bool IsInArea(std::int32_t index, const Vector3& position) const;
+    // CEntryExit::GetPositionRelativeToOutsideWorld (0x43EA00).
+    Vector3 PositionRelativeToOutside(std::int32_t index, Vector3 position) const;
     // CEntryExitManager::GetEntryExitIndex (0x43EFD0): the pool walked from its end.
     std::int32_t GetEntryExitIndex(const std::string& name, std::uint16_t enabledFlags,
                                    std::uint16_t disabledFlags) const;

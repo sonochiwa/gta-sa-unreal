@@ -7,6 +7,7 @@
 #include <cmath>
 #include <cstdio>
 #include <fstream>
+#include <bit>
 #include <string>
 
 namespace {
@@ -323,7 +324,45 @@ int InitComparison(const char* fixture) {
     return failures == 0 ? 0 : 1;
 }
 
+int RelativeComparison(const char* fixture) {
+    std::ifstream in(fixture);
+    int linked, area, cases = 0;
+    while (in >> linked >> area) {
+        sa::EntryExitManager manager;
+        manager.Init();
+        sa::EntryExit entry, partner;
+        sa::Vector3 position;
+        unsigned expected[3]{};
+        in >> entry.left >> entry.bottom >> entry.right >> entry.top >> entry.entranceZ
+           >> partner.exitPosition.x >> partner.exitPosition.y >> partner.exitPosition.z
+           >> position.x >> position.y >> position.z >> expected[0] >> expected[1] >> expected[2];
+        if (!in) {
+            Check(false, "truncated relative position fixture");
+            return 1;
+        }
+        partner.area = static_cast<std::uint8_t>(area);
+        entry.exitPosition = partner.exitPosition;
+        entry.area = linked ? static_cast<std::uint8_t>((area + 1) % 4) : partner.area;
+        if (linked) {
+            entry.exitPosition = {-partner.exitPosition.x, -partner.exitPosition.y, -partner.exitPosition.z};
+        }
+        entry.link = linked ? 1 : -1;
+        manager.MutableEntryExits() = {entry, partner};
+        const auto actual = manager.PositionRelativeToOutside(0, position);
+        Check(std::bit_cast<unsigned>(actual.x) == expected[0] &&
+              std::bit_cast<unsigned>(actual.y) == expected[1] &&
+              std::bit_cast<unsigned>(actual.z) == expected[2], "relative position matches executable bits");
+        ++cases;
+    }
+    Check(in.eof() && cases == 512, "complete relative position fixture");
+    std::printf("relative positions: %d cases compared\n", cases);
+    return failures == 0 ? 0 : 1;
+}
+
 int main(int argc, char** argv) {
+    if (argc == 3 && std::string(argv[1]) == "--relative") {
+        return RelativeComparison(argv[2]);
+    }
     if (argc == 2) {
         return InitComparison(argv[1]);
     }
