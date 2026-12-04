@@ -44,12 +44,12 @@ const PedAcquaintances* PedTypes::GetPedTypeAcquaintances(unsigned type) const {
 }
 std::uint32_t PedTypes::GetPedTypeAcquaintances(AcquaintanceKind kind, unsigned type) const {
     const auto id = static_cast<unsigned>(kind);
-    return type < 32 && id < 5 ? types_[type].masks[id] : 0;
+    return type < 32 && id < 5 ? types_[type].GetAcquaintances(kind) : 0;
 }
 bool PedTypes::SetAcquaintances(AcquaintanceKind kind, unsigned type, std::uint32_t mask) {
     const auto id = static_cast<unsigned>(kind);
     if (type >= 32 || id >= 5) { return false; }
-    types_[type].masks[id] = mask;
+    types_[type].SetAcquaintances(kind, mask);
     return true;
 }
 // CPedType::SetPedTypeAsAcquaintance, 0x608E20 -> CAcquaintance::SetAsAcquaintance 0x608DA0.
@@ -73,7 +73,7 @@ bool PedTypes::ClearPedTypeAsAcquaintance(AcquaintanceKind kind, unsigned type,
                                           std::uint32_t mask) {
     const auto id = static_cast<unsigned>(kind);
     if (type >= 32 || id >= 5) { return false; }
-    types_[type].masks[id] &= ~mask;
+    types_[type].ClearAsAcquaintance(kind, mask);
     return true;
 }
 
@@ -113,7 +113,7 @@ bool PedTypes::LoadPedData(std::string_view bytes, std::string* error) {
         for (unsigned i = 1; i < t.size(); ++i) {
             mask |= GetPedFlag(FindPedType(t[i]));
         }
-        pending[type].masks[category] = mask;
+        pending[type].SetAcquaintances(static_cast<AcquaintanceKind>(category), mask);
     }
     types_ = pending;
     return true;
