@@ -1,0 +1,30 @@
+{
+  "file": "Source/SaGameCore/Private/ScriptCommandEvent.cpp",
+  "mutations": [
+    {
+      "name": "normalizes_accept_byte",
+      "old": "event.acceptWhenDead=accept;",
+      "new": "event.acceptWhenDead=accept!=0;"
+    },
+    {
+      "name": "validity_accepts_dead_ped",
+      "old": "return *pedState!=54 && *pedState!=55;",
+      "new": "return (*pedState!=54 && *pedState!=55) || event.acceptWhenDead!=0;"
+    },
+    {
+      "name": "named_animation_uses_wrong_flag",
+      "old": "event.task.namedAnimationFlags&2",
+      "new": "event.task.namedAnimationFlags&1"
+    },
+    {
+      "name": "priority_tie_is_lost",
+      "old": "ScriptCommandPriority(event)>=otherPriority",
+      "new": "ScriptCommandPriority(event)>otherPriority"
+    },
+    {
+      "name": "clone_copies_transient_state",
+      "old": "result.event=MakeScriptCommandEvent(event.taskPriority,result.clonedTask,event.acceptWhenDead);",
+      "new": "result.event=event;result.event->task=result.clonedTask;"
+    }
+  ]
+}
