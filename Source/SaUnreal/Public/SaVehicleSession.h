@@ -15,6 +15,7 @@
 #include "VehiclePhysics.h"
 #include "VehicleRecording.h"
 #include "WaitPedOutCar.h"
+#include "LeaveCar.h"
 
 // A fixed driving input: from Time (game milliseconds after the route starts) on, these keys
 // are held until the next step. tools/vehicle_route.py drives the original game from the same
@@ -105,6 +106,7 @@ struct FSaVehicleSession
     int32 ReplayNext{INDEX_NONE};     // next recorded frame to simulate
     TSet<int32> DamagedObjects;       // objects whose damage event was logged
     ESaCarTask CarTask{ESaCarTask::None};
+    sa::CarWaitTask SlowCarWait; // handle 0 names this session's single owned vehicle
     float CarTaskSeconds{};           // time in the current step
     // The step in which CTaskSimpleCarSetPedInAsDriver ran (bug 271): CCarEnterExit::AddInCarAnim
     // blends CAR_sit / BIKE_RIDE in at 1000, but the frames of this step were taken before it and
