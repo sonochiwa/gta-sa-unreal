@@ -17,6 +17,7 @@
 #include "AnimManagerMoveAnims.h"
 #include "PlayerControl.h"
 #include "ScriptNamedAnim.h"
+#include "PedSlideToCoord.h"
 
 #include <cmath>
 
@@ -195,8 +196,6 @@ bool FSaScriptPedHost::PlayerTaskWalk(const sa::PlayerControlInputs& In, sa::Pla
         // The walk is over: CTaskSimpleStandStill(1 ms) is not modelled (it ends on its first
         // frame), and CTaskSimpleSlideToCoord starts with its stand-still frame.
         PlayerTaskPhase = 1;
-        PlayerSlideFlags = 1 | 2;
-        PlayerSlideEnd = kNoEnd;
         bPlayerTaskAnimDone = false;
         sa::ScriptAnimParams Params;
         Params.loop = Task->loop;
@@ -204,10 +203,15 @@ bool FSaScriptPedHost::PlayerTaskWalk(const sa::PlayerControlInputs& In, sa::Pla
         Params.lockY = Task->lockY;
         Params.lockFinal = Task->lockFinal;
         Params.time = Task->milliseconds;
+        const sa::PedSlideToCoordState Slide(Task->point, Task->angle, Task->speed,
+            sa::SlideNamedClip{Task->anim, Task->block, sa::SlideToCoordAnimFlags(Params), Task->blendDelta,
+                Task->milliseconds, false});
+        PlayerSlideFlags = (Slide.firstTime ? 1 : 0) | (Slide.runningAnimation ? 2 : 0);
+        PlayerSlideEnd = Slide.endTime;
         // CTaskSimpleRunNamedAnim::ProcessPed starts the clip on the task's first frame.
         if (const sa::AnimBlendHierarchy* Hierarchy = PlayerTaskClip(*Task))
         {
-            const std::uint16_t Flags = sa::SlideToCoordAnimFlags(Params);
+            const std::uint16_t Flags = static_cast<std::uint16_t>(Slide.clip.flags);
             sa::AnimBlendAssociation* Association =
                 Mode.PedAnims.BlendAnimation(Mode.PedClump, *Hierarchy, Flags, Task->blendDelta);
             PlayerTaskAnim = Hierarchy;
