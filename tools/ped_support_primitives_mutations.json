@@ -1,0 +1,30 @@
+{
+  "file": "Source/SaGameCore/Private/PedSupportPrimitives.cpp",
+  "mutations": [
+    {
+      "name": "cover_fixes_native_second_slot_quirk",
+      "old": "cover.peds[0] == 0 || cover.peds[1] != 0",
+      "new": "cover.peds[0] == 0 || cover.peds[1] == 0"
+    },
+    {
+      "name": "gang_search_starts_at_current_slot",
+      "old": "cursor = (cursor + 1) % count;",
+      "new": "cursor = cursor < 0 ? 0 : cursor % count;"
+    },
+    {
+      "name": "scanner_forgets_closest_reference",
+      "old": "if (closest) { references_.CleanUp(closest); closest = 0; }",
+      "new": "if (closest) { closest = 0; }"
+    },
+    {
+      "name": "motion_request_loses_priority",
+      "old": "streaming.Request(fatModel, 0x12);",
+      "new": "streaming.Request(fatModel, 0x02);"
+    },
+    {
+      "name": "acquaintance_clear_erases_high_bit",
+      "old": "masks[static_cast<std::size_t>(kind)] &= ~mask;",
+      "new": "masks[static_cast<std::size_t>(kind)] &= ~(mask | 0x80000000u);"
+    }
+  ]
+}

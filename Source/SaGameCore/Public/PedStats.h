@@ -39,8 +39,12 @@ private:
 
 enum class AcquaintanceKind : std::uint8_t { Respect, Like, Ignore, Dislike, Hate };
 
-struct PedAcquaintances {
-    std::array<std::uint32_t, 5> masks{};
+struct SA_CORE_API PedAcquaintances {
+    std::array<std::uint32_t, 5> masks{}; // 0x608AE0: zero-initialized five-mask row
+    void SetAcquaintances(AcquaintanceKind kind, std::uint32_t mask); // 0x608960
+    std::uint32_t GetAcquaintances(AcquaintanceKind kind) const; // 0x608970
+    void ClearAsAcquaintance(AcquaintanceKind kind, std::uint32_t mask); // 0x608980
+    void ClearAcquaintances(AcquaintanceKind kind); // 0x6089A0
 };
 
 class SA_CORE_API PedTypes {
