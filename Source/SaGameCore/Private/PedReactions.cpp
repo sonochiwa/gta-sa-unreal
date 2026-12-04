@@ -4,6 +4,7 @@
 #include "PedReactions.h"
 
 #include "PlayerControl.h"
+#include "PedContextEvents.h"
 
 #include <cmath>
 
@@ -49,7 +50,7 @@ std::int32_t PedEventPriority(std::int32_t type) {
     case ped_event::ShotFired: return 35;           // 0x4AC710
     case ped_event::GunAimedAt: return 50;          // 0x4B07A0
     case ped_event::ShotFiredWhizzedBy: return 36;  // 0x4B2060
-    case 7: return 40;                              // CEventDraggedOutCar 0x4AD320
+    case 7: return DraggedOutCarEventPriority(); // CEventDraggedOutCar 0x4AD320
     case 17: return 39;                             // CEventPedEnteredMyVehicle 0x4AEB80
     case ped_event::Damage: return 65;
     case ped_event::InAir: return 61;
