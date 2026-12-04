@@ -1,0 +1,30 @@
+{
+  "file": "Source/SaGameCore/Private/PedContextEvents.cpp",
+  "mutations": [
+    {
+      "name": "reference_registration_order_reversed",
+      "old": "    if (vehicle_) { references_.Register(vehicle_); }\n    if (draggingPed_) { references_.Register(draggingPed_); }",
+      "new": "    if (draggingPed_) { references_.Register(draggingPed_); }\n    if (vehicle_) { references_.Register(vehicle_); }"
+    },
+    {
+      "name": "clone_copies_runtime_response",
+      "old": "if (allocate) { return allocate(references_,vehicle_,draggingPed_,wasDriver_); }",
+      "new": "if (allocate) { auto clone=allocate(references_,vehicle_,draggingPed_,wasDriver_); if (clone) { clone->response=response; } return clone; }"
+    },
+    {
+      "name": "negative_escalator_model_matches_unsigned_global",
+      "old": "(*standingModel==stepModel || *standingModel==stepModel8)",
+      "new": "(static_cast<std::uint16_t>(*standingModel)==stepModel || static_cast<std::uint16_t>(*standingModel)==stepModel8)"
+    },
+    {
+      "name": "firefighter_task_filter_reversed",
+      "old": "return alive && !activeExtinguishFiresTask;",
+      "new": "return alive && activeExtinguishFiresTask;"
+    },
+    {
+      "name": "null_group_leader_equality_rejected",
+      "old": "return leader==player;",
+      "new": "return leader!=0 && leader==player;"
+    }
+  ]
+}
