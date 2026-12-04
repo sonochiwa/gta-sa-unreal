@@ -12,6 +12,7 @@
 #include "PedAttractors.h"
 #include "PedAvoidOtherPed.h"
 #include "PedSitDown.h"
+#include "PedSitIdle.h"
 #include "PedStandUp.h"
 #include "PedWaitingTasks.h"
 #include "SaCoreExport.h"
@@ -110,7 +111,7 @@ public:
     bool doInstantly() const { return doInstantly_; }
     bool animsReferenced() const { return animsReferenced_; }
     std::int32_t duration() const { return duration_; }
-    const AnimBlendAssociation* idleAnimation() const { return idleAnim_; }
+    const AnimBlendAssociation* idleAnimation() const { return idle_.animation; }
 
 private:
     void StartStandStill(std::int32_t ms);
@@ -127,8 +128,7 @@ private:
     std::unique_ptr<PedSitDownTask> sitDown_;
     std::unique_ptr<PedStandUpTask> standUp_;
     // CTaskSimpleSitIdle: m_pAnim and m_timer.
-    AnimBlendAssociation* idleAnim_{};
-    TaskTimer idleTimer_;
+    PedSitIdleState idle_;
 };
 
 // CTaskComplexWaitForDryWeather (0x632800 .. 0x6328F0, PedWaitingTasks) with its

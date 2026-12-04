@@ -1,0 +1,9 @@
+{
+  "file": "Source/SaGameCore/Private/PedSlideToCoord.cpp",
+  "mutations": [
+    {"name":"basic_constructor_overwrites_prior_end_time","old":"endTime(priorEndTime) {}","new":"endTime(priorEndTime == UINT32_MAX ? priorEndTime : UINT32_MAX) {}"},
+    {"name":"named_flags_truncated_to_16_bits","old":"runningAnimation(true), endTime(UINT32_MAX) {}","new":"runningAnimation(true), endTime(UINT32_MAX) { clip.flags &= 0xFFFFu; }"},
+    {"name":"clone_inherits_running_timer_and_first_frame","old":"return std::unique_ptr<PedSlideToCoordState>(new (std::nothrow) PedSlideToCoordState(position, heading, speed, clip));","new":"auto copy = std::unique_ptr<PedSlideToCoordState>(new (std::nothrow) PedSlideToCoordState(position, heading, speed, clip));\n        if (copy) { copy->firstTime = firstTime; copy->endTime = endTime; }\n        return copy;"},
+    {"name":"abort_priority_forced_immediate","old":"abortAnimation(priority, event)","new":"abortAnimation(priority == 2 ? priority : 2, event)"}
+  ]
+}

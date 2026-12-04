@@ -64,7 +64,7 @@ std::optional<AttractorArrival> InstantAttractorArrival(const PedAttractorEffect
 // --- CTaskComplexSitDownThenIdleThenStandUp ------------------------------------------------
 
 PedSitSequence::PedSitSequence(std::int32_t duration, bool sitOnStep, bool doInstantly)
-    : duration_(duration), sitOnStep_(sitOnStep), doInstantly_(doInstantly) {
+    : duration_(duration), sitOnStep_(sitOnStep), doInstantly_(doInstantly), idle_(duration, sitOnStep) {
     // CreateFirstSubTask (0x6316A0): CTaskSimpleStandStill(SIT_DOWN_WAIT_TIME, false, false, 8).
     StartStandStill(attractor_use::kSitDownWaitTime);
 }
@@ -77,8 +77,8 @@ PedSitSequence::~PedSitSequence() {
         if (releaseAttractorsBlock_) { releaseAttractorsBlock_(); }
         animsReferenced_ = false;
     }
-    if (idleAnim_) {
-        idleAnim_->SetFinishCallback(nullptr); // the default callback, as the exe's association has
+    if (idle_.animation) {
+        idle_.animation->SetFinishCallback(nullptr); // the default callback, as the exe's association has
     }
 }
 
@@ -105,8 +105,8 @@ void PedSitSequence::Next() {
         }
         if (doInstantly_) {
             stage_ = Stage::SitIdle;
-            idleAnim_ = nullptr;
-            idleTimer_ = {};
+            idle_.animation = nullptr;
+            idle_.timer = {};
         } else {
             stage_ = Stage::SitDown;
             sitDown_ = std::make_unique<PedSitDownTask>(sitOnStep_);
@@ -115,15 +115,15 @@ void PedSitSequence::Next() {
     case Stage::SitDown:
         sitDown_.reset();
         stage_ = Stage::SitIdle;
-        idleAnim_ = nullptr;
-        idleTimer_ = {};
+        idle_.animation = nullptr;
+        idle_.timer = {};
         return;
     case Stage::SitIdle:
         // ~CTaskSimpleSitIdle leaves its association alone (0x6311B0) with the default callback.
-        if (idleAnim_) {
-            idleAnim_->SetFinishCallback(nullptr);
+        if (idle_.animation) {
+            idle_.animation->SetFinishCallback(nullptr);
         }
-        idleAnim_ = nullptr;
+        idle_.animation = nullptr;
         stage_ = Stage::StandUp;
         standUp_ = std::make_unique<PedStandUpTask>(sitOnStep_);
         return;
@@ -138,19 +138,19 @@ void PedSitSequence::Next() {
 
 bool PedSitSequence::ProcessSitIdle(std::uint32_t now, const PedSitServices& services, CrtRandom& random) {
     // CTaskSimpleSitIdle::ProcessPed (0x637A60). The glances (g_ikChainMan.LookAt) are not ported.
-    if (!idleAnim_) {
+    if (!idle_.animation) {
         // StartAnim (0x631260).
-        idleTimer_.Start(now, static_cast<std::uint32_t>(duration_));
-        idleAnim_ = &services.blend(sitOnStep_ ? attractor_use::kAttractorsGroup : 0,
-            sitOnStep_ ? attractor_use::kStepIdleAnim : attractor_use::kSeatIdleAnim, 256.0f);
+        idle_.timer.Start(now, static_cast<std::uint32_t>(idle_.duration));
+        idle_.animation = &services.blend(idle_.sitOnStep ? attractor_use::kAttractorsGroup : 0,
+            idle_.sitOnStep ? attractor_use::kStepIdleAnim : attractor_use::kSeatIdleAnim, 256.0f);
         // rand * (1/32767) (0x858C7C) * 0.6 (0x858CC8) + 0.9 (0x858C20).
         const float scaled = static_cast<float>(random.Next()) * (1.0f / 32767.0f);
-        idleAnim_->speed = scaled * 0.6f + 0.9f;
+        idle_.animation->speed = scaled * 0.6f + 0.9f;
         // The exe keeps m_pAnim with the default callback; a deleted association would leave it
         // dangling. The delete callback only forgets the pointer (the default one does nothing).
-        idleAnim_->SetDeleteCallback([this](AnimBlendAssociation&) { idleAnim_ = nullptr; });
+        idle_.animation->SetDeleteCallback([this](AnimBlendAssociation&) { idle_.animation = nullptr; });
     }
-    return idleTimer_.IsOutOfTime(now);
+    return idle_.timer.IsOutOfTime(now);
 }
 
 bool PedSitSequence::Process(std::uint32_t now, const PedSitServices& services, CrtRandom& random) {
@@ -199,10 +199,10 @@ void PedSitSequence::AbortImmediately() {
         break;
     case Stage::SitIdle:
         // CTaskSimpleSitIdle::MakeAbortable (0x6311E0), immediate: delta -1000, default callback.
-        if (idleAnim_) {
-            idleAnim_->blendDelta = -1000.0f;
-            idleAnim_->SetFinishCallback(nullptr);
-            idleAnim_ = nullptr;
+        if (idle_.animation) {
+            idle_.animation->blendDelta = -1000.0f;
+            idle_.animation->SetFinishCallback(nullptr);
+            idle_.animation = nullptr;
         }
         break;
     case Stage::StandUp:
