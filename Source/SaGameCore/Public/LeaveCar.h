@@ -5,6 +5,8 @@
 #include "VehicleOccupantShot.h"
 
 #include <cstdint>
+#include <functional>
+#include <optional>
 
 // The player getting out of a car by its speed, from the gta_sa.exe 1.0 US disassembly
 // (gta-reversed as the map of names): CPlayerInfo::Process's exit button, CVehicle::CanPedJumpOutCar,
@@ -34,6 +36,37 @@ SA_CORE_API bool CanPedJumpOutCar(JumpOutVehicle& vehicle, std::uint32_t timeMs,
 // chooses it: m_bDie or m_bForceGetOut give DontWait; a sensible exit gives StepOrJump to a
 // player and Step to anyone else; neither DontWait.
 enum class WaitToSlowDownType : std::int32_t { StepOrJump = 0, Step = 1, DontWait = 2 };
+enum class CarWaitKind : std::uint8_t { Door, SlowDown };
+struct CarWaitTask {
+    std::optional<std::uint32_t> parentTask;
+    std::optional<std::uint32_t> vehicle;
+    CarWaitKind kind{CarWaitKind::Door};
+    std::int32_t door{}, otherDoor{};
+    WaitToSlowDownType slowType{WaitToSlowDownType::StepOrJump};
+};
+// Stable-state reference tracking follows WaitPedOutCarServices; a disappearing vehicle
+// clears the optional handle. No native pointers or reference nodes live in core.
+struct CarWaitServices {
+    std::function<void(CarWaitTask&)> registerReference, unregisterReference;
+    std::function<CarWaitTask*()> allocateTask;
+};
+struct CarWaitEvent {
+    std::int32_t type{};
+    bool healthZero{}, witnessedFirstHand{};
+};
+SA_CORE_API void InitializeDoorCarWait(CarWaitTask&, std::optional<std::uint32_t> vehicle,
+    std::int32_t door, std::int32_t otherDoor, const CarWaitServices& = {});
+SA_CORE_API void InitializeSlowCarWait(CarWaitTask&, std::optional<std::uint32_t> vehicle,
+    WaitToSlowDownType type, const CarWaitServices& = {});
+SA_CORE_API void DestroyCarWait(CarWaitTask&, const CarWaitServices& = {});
+SA_CORE_API CarWaitTask* CloneCarWait(const CarWaitTask&, const CarWaitServices&);
+SA_CORE_API std::int32_t CarWaitTaskType(CarWaitKind);
+SA_CORE_API bool MakeCarWaitAbortable(CarWaitTask&, std::int32_t priority, const CarWaitEvent* event = nullptr);
+SA_CORE_API bool ProcessDoorCarWait(const CarWaitTask&, std::uint8_t gettingInFlags, std::uint8_t gettingOutFlags);
+// SetPedPosition always returns true. This is its placement request, composed by the host
+// with the existing CPed::SetPedPositionInCar implementation.
+SA_CORE_API bool CarWaitRequestsSeatPosition(const CarWaitTask&, std::optional<std::uint32_t> pedVehicle,
+    bool inVehicle);
 SA_CORE_API WaitToSlowDownType LeaveCarWaitType(bool die, bool forceGetOut, bool sensible, bool player);
 
 // CTaskSimpleCarWaitToSlowDown::ProcessPed (0x646AD0) for a driver who is the player (the AI

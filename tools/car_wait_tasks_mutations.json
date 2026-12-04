@@ -1,0 +1,10 @@
+{
+  "file": "Source/SaGameCore/Private/LeaveCar.cpp",
+  "mutations": [
+    {"name":"clone copies parent ownership instead of reconstructing it", "old":"    return clone;\n}", "new":"    if (clone) clone->parentTask = source.parentTask;\n    return clone;\n}"},
+    {"name":"urgent lethal abort ignores witnessed-first-hand", "old":"event->healthZero && event->witnessedFirstHand", "new":"event->healthZero"},
+    {"name":"refused abort fails to change future slow-down behavior", "old":"    task.slowType = WaitToSlowDownType::DontWait;", "new":"    task.slowType = WaitToSlowDownType::Step;"},
+    {"name":"opposite door omitted from door-in-use check", "old":"gettingOutFlags, task.door, task.otherDoor)", "new":"gettingOutFlags, task.door, 0)"},
+    {"name":"door position dispatch ignores ped vehicle identity", "old":"(inVehicle && task.vehicle == pedVehicle)", "new":"(inVehicle && pedVehicle.has_value())"}
+  ]
+}

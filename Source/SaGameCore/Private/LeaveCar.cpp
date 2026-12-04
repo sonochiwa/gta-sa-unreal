@@ -1,6 +1,7 @@
 // The player getting out of a car by its speed, from the gta_sa.exe 1.0 US disassembly
 // (docs/notes/leave-car.ru.md).
 #include "LeaveCar.h"
+#include "CarJack.h"
 
 #include "PlayerControl.h"
 
@@ -8,6 +9,57 @@
 #include <cmath>
 
 namespace sa {
+// Adapted from gtasa-pc-matching b9840f3f, TaskCarAccessories.{cpp,h} (GPL-3.0),
+// and gta-reversed 7beed6d0, TaskSimpleCarWait{ForDoorNotToBeInUse,ToSlowDown}.cpp.
+// Constructors 0x646B70 / 0x646990; CTaskSimple base resets its parent.
+void InitializeDoorCarWait(CarWaitTask& task, std::optional<std::uint32_t> vehicle,
+    std::int32_t door, std::int32_t otherDoor, const CarWaitServices& services) {
+    task.parentTask.reset();
+    task.kind = CarWaitKind::Door;
+    task.vehicle = vehicle;
+    task.door = door;
+    task.otherDoor = otherDoor;
+    if (task.vehicle && services.registerReference) services.registerReference(task);
+}
+void InitializeSlowCarWait(CarWaitTask& task, std::optional<std::uint32_t> vehicle,
+    WaitToSlowDownType type, const CarWaitServices& services) {
+    task.parentTask.reset();
+    task.kind = CarWaitKind::SlowDown;
+    task.vehicle = vehicle;
+    task.slowType = type;
+    if (task.vehicle && services.registerReference) services.registerReference(task);
+}
+// Destructors 0x646C00 / 0x646A00: unregister, without clearing the vehicle field.
+void DestroyCarWait(CarWaitTask& task, const CarWaitServices& services) {
+    if (task.vehicle && services.unregisterReference) services.unregisterReference(task);
+}
+// Clone 0x649D20 / 0x649CB0 reconstructs, registering a distinct reference.
+CarWaitTask* CloneCarWait(const CarWaitTask& source, const CarWaitServices& services) {
+    CarWaitTask* clone = services.allocateTask();
+    if (clone) {
+        if (source.kind == CarWaitKind::Door)
+            InitializeDoorCarWait(*clone, source.vehicle, source.door, source.otherDoor, services);
+        else InitializeSlowCarWait(*clone, source.vehicle, source.slowType, services);
+    }
+    return clone;
+}
+// GetTaskType 0x646BE0 / 0x6469F0.
+std::int32_t CarWaitTaskType(CarWaitKind kind) { return kind == CarWaitKind::Door ? 810 : 809; }
+// MakeAbortable 0x646BF0 / 0x646A60. A refused abort changes future ProcessPed behavior.
+bool MakeCarWaitAbortable(CarWaitTask& task, std::int32_t priority, const CarWaitEvent* event) {
+    if (task.kind == CarWaitKind::Door || priority == 2) return true;
+    if (priority == 1 && event && event->type == 9 && event->healthZero && event->witnessedFirstHand) return true;
+    task.slowType = WaitToSlowDownType::DontWait;
+    return false;
+}
+// ProcessPed 0x646C90, executing the shared IsCarDoorInUse predicate (0x64EC90).
+bool ProcessDoorCarWait(const CarWaitTask& task, std::uint8_t gettingInFlags, std::uint8_t gettingOutFlags) {
+    return !task.vehicle || !IsCarDoorInUse(gettingInFlags, gettingOutFlags, task.door, task.otherDoor);
+}
+// SetPedPosition 0x646CC0 (door); 0x646AB0 (slowdown, already used by the host).
+bool CarWaitRequestsSeatPosition(const CarWaitTask& task, std::optional<std::uint32_t> pedVehicle, bool inVehicle) {
+    return task.vehicle && (task.kind == CarWaitKind::SlowDown || (inVehicle && task.vehicle == pedVehicle));
+}
 namespace {
 
 constexpr float B(std::uint32_t bits) { return std::bit_cast<float>(bits); }

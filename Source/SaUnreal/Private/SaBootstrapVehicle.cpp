@@ -1600,6 +1600,9 @@ bool ASaBootstrapGameMode::UpdatePedCarTask()
     };
     const auto Begin = [&](ESaCarTask Next, std::int32_t AnimId)
     {
+        if (Session.CarTask == ESaCarTask::WaitToSlowDown) sa::DestroyCarWait(Session.SlowCarWait);
+        if (Next == ESaCarTask::WaitToSlowDown)
+            sa::InitializeSlowCarWait(Session.SlowCarWait, 0, sa::LeaveCarWaitType(false, false, true, true));
         Session.CarTask = Next;
         Session.CarTaskSeconds = 0.f;
         if (AnimId >= 0)
@@ -2342,16 +2345,19 @@ bool ASaBootstrapGameMode::UpdatePedCarTask()
         // The jump-out keeps the matrix its SetPedPosition left (the seat with the z pull).
         if (Session.CarTask == ESaCarTask::WaitToSlowDown)
         {
-            if (Model.IsBike) PlaceBikeRider(); // CPed::SetPedPositionInCar's bike branch
-            else
+            if (sa::CarWaitRequestsSeatPosition(Session.SlowCarWait, 0, PlayerInVehicle))
             {
-                const sa::Vector3 Seat{-Model.FrontSeat.x, Model.FrontSeat.y, Model.FrontSeat.z};
-                PlacePed(sa::TransformPoint(Car.matrix, Seat), CarHeading);
-                PedPhysics.matrix = sa::PedPositionInCar(Car.matrix, Model.FrontSeat, Model.BackSeat, -1, Model.AnimGroup);
+                if (Model.IsBike) PlaceBikeRider(); // CPed::SetPedPositionInCar's bike branch
+                else
+                {
+                    const sa::Vector3 Seat{-Model.FrontSeat.x, Model.FrontSeat.y, Model.FrontSeat.z};
+                    PlacePed(sa::TransformPoint(Car.matrix, Seat), CarHeading);
+                    PedPhysics.matrix = sa::PedPositionInCar(Car.matrix, Model.FrontSeat, Model.BackSeat, -1, Model.AnimGroup);
+                }
             }
             sa::JumpOutVehicle Speed = JumpOutVehicleOf(Car);
-            const bool bDone = sa::WaitToSlowDownDone(sa::LeaveCarWaitType(false, false, true, true), Speed,
-                Timer.State().timeInMilliseconds, Timer.State().timeStep);
+            const bool bDone = sa::WaitToSlowDownDone(Session.SlowCarWait.slowType, Speed,
+                Timer.State().timeInMilliseconds, Timer.State().timeStep, !Session.SlowCarWait.vehicle);
             Car.moveSpeed = Speed.stepOut.moveSpeed;
             Car.turnSpeed = Speed.stepOut.turnSpeed;
             if (!bDone)
