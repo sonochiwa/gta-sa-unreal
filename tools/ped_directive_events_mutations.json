@@ -1,0 +1,30 @@
+{
+  "file": "Source/SaGameCore/Private/PedDirectiveEvents.cpp",
+  "mutations": [
+    {
+      "name": "affects_requires_existing_target",
+      "old": "return alive;",
+      "new": "return alive && ped_!=0;"
+    },
+    {
+      "name": "clone_keeps_transient_state",
+      "old": "if (allocate) { return allocate(references_,kind_,ped_); }",
+      "new": "if (allocate) { auto clone=allocate(references_,kind_,ped_); if (clone) { clone->timeActive=timeActive; clone->persistent=persistent; } return clone; }"
+    },
+    {
+      "name": "last_follower_area_not_checked",
+      "old": "for (const auto& area : group.followerAreas) {",
+      "new": "for (std::size_t n=0;n+1<group.followerAreas.size();++n) { const auto& area=group.followerAreas[n];"
+    },
+    {
+      "name": "collision_movement_stored_as_byte",
+      "old": "static_cast<std::uint16_t>(moveState)",
+      "new": "static_cast<std::uint16_t>(static_cast<std::uint8_t>(moveState))"
+    },
+    {
+      "name": "collision_reference_not_cleaned",
+      "old": "PlayerPedCollisionEvent::~PlayerPedCollisionEvent() { // base 0x4ACA70\n    if (otherPed_) { references_.CleanUp(otherPed_); }\n}",
+      "new": "PlayerPedCollisionEvent::~PlayerPedCollisionEvent() {} // base 0x4ACA70"
+    }
+  ]
+}
