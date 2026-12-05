@@ -1,0 +1,35 @@
+{
+  "file": "Source/SaGameCore/Private/LeaveBoat.cpp",
+  "mutations": [
+    {
+      "name": "Clone resets parent and child",
+      "old": "    if (task) InitialiseLeaveBoat(clone, task, state.vehicle, state.delay, s);",
+      "new": "    if (task) { InitialiseLeaveBoat(clone, task, state.vehicle, state.delay, s); clone.parent = state.parent; clone.child = state.child; }"
+    },
+    {
+      "name": "Cleanup precedes current-child deletion",
+      "old": "    if (state.vehicle) s.cleanVehicle(state.vehicle, self);\n    if (state.child) s.deleteChild(state.child);",
+      "new": "    if (state.child) s.deleteChild(state.child);\n    if (state.vehicle) s.cleanVehicle(state.vehicle, self);"
+    },
+    {
+      "name": "Factory reads vehicle after allocation",
+      "old": "    const auto task = s.allocate(LeaveBoatAllocation::SetPedOut);\n    if (task) s.constructSetPedOut(task, state.vehicle, 0, true);",
+      "new": "    const auto vehicle = state.vehicle;\n    const auto task = s.allocate(LeaveBoatAllocation::SetPedOut);\n    if (task) s.constructSetPedOut(task, vehicle, 0, true);"
+    },
+    {
+      "name": "Delay retains all 32 bits",
+      "old": "    state.delay = delay;",
+      "new": "    state.delay = static_cast<std::int16_t>(delay);"
+    },
+    {
+      "name": "SetPedOut switches off the engine",
+      "old": "s.constructSetPedOut(task, state.vehicle, 0, true)",
+      "new": "s.constructSetPedOut(task, state.vehicle, 0, false)"
+    },
+    {
+      "name": "First creates SetPedOut 816",
+      "old": "    return CreateLeaveBoatSubTask(state, 816, s);",
+      "new": "    return CreateLeaveBoatSubTask(state, 815, s);"
+    }
+  ]
+}
