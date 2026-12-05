@@ -56,6 +56,7 @@ struct GoToPoint : Simple {
     float radius{};
     std::uint8_t circled{};            // m_targetCircledFlags
     bool stopRequested{}, reached{}, firstFrame{}; // m_b02, m_b03, m_b05
+    bool newTarget{}; // CTaskSimpleGoTo +0x1C bit 5; set by SetTarget, consumed by native IK
     Vector3 lastPedPosition{};
 };
 
