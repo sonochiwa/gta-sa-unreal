@@ -1,0 +1,45 @@
+{
+  "file": "Source/SaGameCore/Private/CarFallOut.cpp",
+  "mutations": [
+    {
+      "name": "clone the running animation and finish state",
+      "old": "InitializeCarFallOut(*clone,source.vehicle,source.door,source.utility,services);",
+      "new": "*clone=source;"
+    },
+    {
+      "name": "detach the animation callback in the destructor",
+      "old": "if (task.vehicle) { services.cleanReference(task); }",
+      "new": "if (task.animation) { task.animation->SetFinishCallback({}); }\n    if (task.vehicle) { services.cleanReference(task); }"
+    },
+    {
+      "name": "treat a negative blend amount as zero",
+      "old": "task.animation->blendAmount==0.f",
+      "new": "task.animation->blendAmount<=0.f"
+    },
+    {
+      "name": "choose the right animation for the left rear door",
+      "old": "task.door==10 || task.door==11?387:388",
+      "new": "task.door==10?387:388"
+    },
+    {
+      "name": "advance already swinging door states",
+      "old": "if (status==0 || status==2)",
+      "new": "if (status<=3)"
+    },
+    {
+      "name": "accept urgent instead of immediate abort priority",
+      "old": "if (priority!=2)",
+      "new": "if (priority!=1)"
+    },
+    {
+      "name": "fade only the first matching car sit association",
+      "old": "association.flags|=kAnimBlendAutoRemove;association.blendDelta=-1000.f;",
+      "new": "association.flags|=kAnimBlendAutoRemove;association.blendDelta=-1000.f;break;"
+    },
+    {
+      "name": "open the door at full animation time every frame",
+      "old": "services.openDoor(task.vehicle,ped,task.door,anim.group,anim.id,task.animation->currentTime);",
+      "new": "services.openDoor(task.vehicle,ped,task.door,anim.group,anim.id,1.f);"
+    }
+  ]
+}
