@@ -1,0 +1,45 @@
+{
+  "file": "Source/SaGameCore/Private/GunshotGlobalEvents.cpp",
+  "mutations": [
+    {
+      "name": "round squared norm to float before sqrt",
+      "old": "std::sqrt(squared)",
+      "new": "std::sqrt(static_cast<float>(squared))"
+    },
+    {
+      "name": "reverse norm sum order",
+      "old": "Round24(Round24(Round24(x*x)+Round24(y*y))+Round24(z*z))",
+      "new": "Round24(Round24(Round24(z*z)+Round24(y*y))+Round24(x*x))"
+    },
+    {
+      "name": "include exact whizzed threshold",
+      "old": "return squared < 4.0;",
+      "new": "return squared <= 4.0;"
+    },
+    {
+      "name": "copy persistent and accumulated event state",
+      "old": "copy.response.taskType=event.response.taskType;\n    copy.response.facialTaskType=event.response.facialTaskType;\n    copy.response.witnessedFirstHand=event.response.witnessedFirstHand;",
+      "new": "copy.response=event.response;"
+    },
+    {
+      "name": "freeze global event count before delivery",
+      "old": "const GlobalGunshotEventServices& services) { // 0x4AB8A0\n    for (std::int32_t i=0;i<events.count;++i)",
+      "new": "const GlobalGunshotEventServices& services) { // 0x4AB8A0\n    const auto count=events.count;\n    for (std::int32_t i=0;i<count;++i)"
+    },
+    {
+      "name": "destroy group clone before adding it",
+      "old": "services.addToGroup(group,copy);\n        if (copy) { services.destroyEvent(copy); }",
+      "new": "if (copy) { services.destroyEvent(copy); }\n        services.addToGroup(group,copy);"
+    },
+    {
+      "name": "use vehicle instead of its driver as source",
+      "old": "return event.source ? services.vehicleDriver(event.source) : 0;",
+      "new": "static_cast<void>(services); return event.source;"
+    },
+    {
+      "name": "treat negative ped type as a player",
+      "old": "(pedType==0 || pedType==1)",
+      "new": "(pedType<2)"
+    }
+  ]
+}
