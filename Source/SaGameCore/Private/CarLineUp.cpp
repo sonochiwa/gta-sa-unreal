@@ -107,7 +107,9 @@ void SetOrientationZ(Matrix& m, float z) {
 
 float HeadingOf(const Matrix& m, double add) {
     // fpatan(-forward.x, forward.y), unrounded until the add or the store.
-    return static_cast<float>(std::atan2(-static_cast<double>(m.forward.x), static_cast<double>(m.forward.y)) + add);
+    const double heading = std::atan2(-static_cast<double>(m.forward.x), static_cast<double>(m.forward.y));
+    // The straight branch stores FPATAN directly, preserving -0; adding +0 would erase its sign.
+    return static_cast<float>(add == 0.0 ? heading : heading + add);
 }
 
 } // namespace
