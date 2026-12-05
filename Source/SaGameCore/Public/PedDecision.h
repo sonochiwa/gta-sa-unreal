@@ -14,6 +14,7 @@
 // (MakeDecision 0x606E70 / 0x6040D0 / 0x6007A0, CDecision::Set 0x600570, LoadEventIndices
 // 0x600840); gta-reversed served as the map of names. docs/notes/ped-reactions.ru.md.
 namespace sa {
+struct PedDecisionOwnerServices;
 
 // eEventType values the reactions use.
 namespace ped_event {
@@ -73,12 +74,23 @@ public:
     bool LoadEventIndices(std::string_view text, std::string* error = nullptr);
     // CDecisionMakerTypesFileLoader::LoadDecisionMaker (0x6076B0) for one file's text.
     bool LoadDecisionMaker(std::string_view text, PedDecisionMaker& out, std::string* error = nullptr) const;
-    // CDecisionMakerTypesFileLoader::LoadDefaultDecisionMaker (0x5BF400): the three default ped
-    // decision makers and the eight ped slots (GangMbr, Cop, R_Norm, R_Tough, R_Weak, Fireman,
-    // m_empty, Indoors). `read` returns the text of data/decision/allowed/<name>, false when
-    // the file is missing (the slot stays empty, as in the exe). The group files are not read.
+    // CDecisionMakerTypesFileLoader::LoadDefaultDecisionMaker (0x5BF400), fresh-host data load:
+    // three default ped makers, two default group makers, eight ped slots and two group slots.
+    // `read` returns allowed/<name> text; missing files install default empty makers.
+    // Runtime owners must first be detached with RemoveDecisionMaker's services before reload.
     bool LoadDefaults(const std::function<bool(std::string_view name, std::string& text)>& read,
                       std::string* error = nullptr);
+    std::int32_t AddDecisionMaker(const PedDecisionMaker&,std::uint8_t type,bool forMission); // 0x607050
+    void RemoveDecisionMaker(std::int32_t index,const PedDecisionOwnerServices&); // 0x6043A0
+    void FlushEventResponse(std::int32_t maker,std::int32_t event); // 0x604490
+    void AddEventResponse(std::int32_t maker,std::int32_t event,std::int32_t task,
+                          const std::array<float,4>& probabilities,const std::array<std::int32_t,2>& allowed); // 0x6044C0
+    std::int32_t MakeGroupDecision(std::int32_t maker,bool missionGroup,std::int32_t event,
+                                   PedEventSource source,bool inVehicle,std::int32_t avoid1,std::int32_t avoid2,
+                                   std::int32_t avoid3,std::int32_t seek,CrtRandom&) const; // 0x606F80
+    // Missing files still install a default maker, like the wrapper which ignores loader failure.
+    std::int32_t LoadAndAddDecisionMaker(std::string_view name,std::uint8_t type,bool forMission,
+        const std::function<bool(std::string_view,std::string&)>& read); // 0x607D30
 
     // CDecisionMakerTypes::MakeDecision for a ped (0x606E70): the decision maker by the ped's
     // type (kPlayer: m_plyr; kDefault: m_norm for a mission ped, RANDOM for the others; else a
@@ -90,6 +102,13 @@ public:
     std::array<std::int32_t, ped_event::Total> eventIndices{};
     std::array<PedDecisionMaker, kTypes> makers{};
     PedDecisionMaker defaultRandom, defaultMission, defaultPlayer;
+    PedDecisionMaker defaultRandomGroup, defaultMissionGroup;
+    std::array<bool,kTypes> active{};
+    std::array<std::uint8_t,kTypes> types{};
+    std::array<std::uint16_t,kTypes> scriptReferences=[] {
+        std::array<std::uint16_t,kTypes> refs{};refs.fill(1);return refs;
+    }();
+    std::int32_t count{};
     bool loaded{};
 };
 

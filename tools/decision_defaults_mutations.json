@@ -1,0 +1,10 @@
+{
+  "file": "Source/SaGameCore/Private/PedDecision.cpp",
+  "mutations": [
+    {
+      "name": "register group defaults as ped decision makers",
+      "old": "AddDecisionMaker(maker,1,false)",
+      "new": "AddDecisionMaker(maker,0,false)"
+    }
+  ]
+}

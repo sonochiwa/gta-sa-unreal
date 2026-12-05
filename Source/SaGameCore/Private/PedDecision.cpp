@@ -189,25 +189,37 @@ bool PedDecisionMakers::LoadDecisionMaker(std::string_view text, PedDecisionMake
     return true;
 }
 
+// Extended from Almamu/gtasa-pc-matching (GPL-3.0), Game/Core/Init_overlay.cpp,
+// LoadDefaultDecisionMaker (0x5BF400); revision/proof: decision_maker_lifecycle.ru.md.
 bool PedDecisionMakers::LoadDefaults(const std::function<bool(std::string_view name, std::string& text)>& read,
                                      std::string* error) {
     loaded = false;
     makers = {};
     defaultRandom = defaultMission = defaultPlayer = PedDecisionMaker{};
+    defaultRandomGroup = defaultMissionGroup = PedDecisionMaker{};
+    active.fill(false);types.fill(0);count=0;
     const auto load = [&](std::string_view name, PedDecisionMaker& out) {
         std::string text;
         return !read(name, text) || LoadDecisionMaker(text, out, error);
     };
-    if (!load("RANDOM.ped", defaultRandom) || !load("m_norm.ped", defaultMission) || !load("m_plyr.ped", defaultPlayer)) {
+    if (!load("RANDOM.ped", defaultRandom) || !load("m_norm.ped", defaultMission) || !load("m_plyr.ped", defaultPlayer)
+        || !load("RANDOM.grp", defaultRandomGroup) || !load("MISSION.grp", defaultMissionGroup)) {
         return false;
     }
     // AddDecisionMaker (0x607050) fills the first free slot of the ped half of the table.
     static constexpr std::string_view kSlots[] = {"GangMbr.ped", "Cop.ped", "R_Norm.ped", "R_Tough.ped",
                                                   "R_Weak.ped", "Fireman.ped", "m_empty.ped", "Indoors.ped"};
     for (std::size_t slot = 0; slot < std::size(kSlots); ++slot) {
-        if (!load(kSlots[slot], makers[slot])) {
+        PedDecisionMaker maker;
+        if (!load(kSlots[slot], maker)) {
             return false;
         }
+        AddDecisionMaker(maker,0,false);
+    }
+    for (const auto name : {"RANDOM.grp","RANDOM2.grp"}) {
+        PedDecisionMaker maker;
+        if (!load(name,maker)) { return false; }
+        AddDecisionMaker(maker,1,false);
     }
     loaded = true;
     return true;
