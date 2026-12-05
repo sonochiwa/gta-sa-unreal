@@ -99,6 +99,7 @@ struct SimpleJump : Simple {
 
 // CTaskSimpleHitHead (0x10 bytes).
 struct HitHead : Simple {
+    HitHead();                                                // 0x653060
     ~HitHead() override;                                        // 0x653090
     std::int32_t Type() const override { return task_type::HitHead; }
     bool MakeAbortable(Context& c, int priority, const Event* event) override; // 0x6530F0
