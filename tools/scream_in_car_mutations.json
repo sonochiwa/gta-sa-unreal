@@ -1,0 +1,45 @@
+{
+  "file": "Source/SaGameCore/Private/ScreamInCar.cpp",
+  "mutations": [
+    {
+      "name": "Clone preserves fresh lifecycle state",
+      "old": "    if (task) InitialiseScreamInCar(clone, task, state.vehicle, state.door, s);",
+      "new": "    if (task) { InitialiseScreamInCar(clone, task, state.vehicle, state.door, s); clone = state; }"
+    },
+    {
+      "name": "Vehicle cleanup precedes child deletion",
+      "old": "    if (state.vehicle) s.cleanVehicle(state.vehicle, self);\n    if (state.child) s.deleteChild(state.child);",
+      "new": "    if (state.child) s.deleteChild(state.child);\n    if (state.vehicle) s.cleanVehicle(state.vehicle, self);"
+    },
+    {
+      "name": "Stopped timer restarts at current time",
+      "old": "        state.timer.start = now;",
+      "new": "        state.timer.start = 0;"
+    },
+    {
+      "name": "Deadline includes equality",
+      "old": "state.timer.IsOutOfTime(now) && s.childType(state.child) == 709",
+      "new": "(state.timer.started && now > state.timer.start + state.timer.interval) && s.childType(state.child) == 709"
+    },
+    {
+      "name": "Random threshold includes 512",
+      "old": "(s.random() & 1023u) <= 512u",
+      "new": "(s.random() & 1023u) < 512u"
+    },
+    {
+      "name": "Absent driver bypasses exit queries",
+      "old": "!s.vehicleHasDriver(state.vehicle) || s.canStepOut(state.vehicle)",
+      "new": "s.canStepOut(state.vehicle) || !s.vehicleHasDriver(state.vehicle)"
+    },
+    {
+      "name": "Speech returns the pre-callback child",
+      "old": "        const auto task = state.child;\n        s.say(ped, 347); // CONTEXT_GLOBAL_PAIN_PANIC\n        return task;",
+      "new": "        s.say(ped, 347); // CONTEXT_GLOBAL_PAIN_PANIC\n        return state.child;"
+    },
+    {
+      "name": "Flee factory reads vehicle after allocation",
+      "old": "        const auto task = s.allocateTask(706);\n        if (task) {\n            const auto vehicle = state.vehicle;",
+      "new": "        const auto vehicle = state.vehicle;\n        const auto task = s.allocateTask(706);\n        if (task) {"
+    }
+  ]
+}
