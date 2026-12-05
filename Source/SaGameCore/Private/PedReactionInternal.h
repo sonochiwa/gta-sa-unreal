@@ -134,10 +134,12 @@ struct EvasiveStep : Simple {
 
 // CTaskSimpleEvasiveDive (0x14 bytes).
 struct EvasiveDive : Simple {
+    explicit EvasiveDive(PedThreat vehicle = {}) : vehicle(vehicle) {} // 0x653560
     ~EvasiveDive() override;                                                   // 0x6535D0
     std::int32_t Type() const override { return ped_task::EvasiveDive; }
     bool MakeAbortable(Context& c, int priority, const Event* event) override; // 0x653640
     bool ProcessPed(Context& c) override;                                      // 0x657AC0
+    PedThreat vehicle;
     bool finished{};
     AnimBlendAssociation* anim{};
 };
@@ -243,7 +245,11 @@ struct ComplexEvasiveStep : Complex {
 struct EvasiveDiveAndGetUp : Complex {
     EvasiveDiveAndGetUp(PedThreat vehicle, std::int32_t unconsciousTime, const Vector3& direction, bool achieveHeading)
         : vehicle(vehicle), unconsciousTime(unconsciousTime), direction(direction), achieveHeading(achieveHeading) {} // 0x6536B0
-    std::int32_t Type() const override { return ped_task::EvasiveDiveAndGetUp; }
+    ~EvasiveDiveAndGetUp() override = default; // 0x653740: handles instead of native CEntity references.
+    std::int32_t Type() const override { return ped_task::EvasiveDiveAndGetUp; } // 0x653730
+    std::unique_ptr<EvasiveDiveAndGetUp> Clone() const; // 0x655940
+    std::unique_ptr<Task> CreateSubTask(std::int32_t type) const; // 0x653820
+    std::unique_ptr<Task> ControlSubTask(Context&) override { return nullptr; } // 0x653810: retain sub.
     bool MakeAbortable(Context& c, int priority, const Event* event) override; // 0x6537A0
     std::unique_ptr<Task> CreateNextSubTask(Context& c) override;  // 0x656000
     std::unique_ptr<Task> CreateFirstSubTask(Context& c) override; // 0x6560A0
@@ -251,6 +257,19 @@ struct EvasiveDiveAndGetUp : Complex {
     std::int32_t unconsciousTime{};
     Vector3 direction{};
     bool achieveHeading{};
+};
+
+// CTaskComplexEvasiveCower: turn away from the movement direction, then cower.
+struct EvasiveCower : Complex {
+    EvasiveCower(PedThreat entity, const Vector3& direction) : entity(entity), direction(direction) {} // 0x655460
+    std::int32_t Type() const override { return 512; } // 0x6554D0
+    std::unique_ptr<EvasiveCower> Clone() const; // 0x655CD0
+    std::unique_ptr<Task> CreateSubTask(std::int32_t type) const; // 0x655570
+    std::unique_ptr<Task> CreateNextSubTask(Context&) override; // 0x6556A0
+    std::unique_ptr<Task> CreateFirstSubTask(Context&) override; // 0x6556F0
+    std::unique_ptr<Task> ControlSubTask(Context&) override { return nullptr; } // 0x655700: retain sub.
+    PedThreat entity;
+    Vector3 direction{};
 };
 
 // The tree CEventHandler::SetEventResponseTask puts into a slot for a response.
