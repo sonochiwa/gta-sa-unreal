@@ -15,6 +15,7 @@
 namespace sa {
 
 class CrtRandom;
+struct UserTrackScanServices;
 
 // eAudioFileType: the decoder a user track needs (GetAudioFileType 0x4F31F0, extension table at
 // 0x8CBB28: .ogg 1, .mp3 4, .wav 2, .wma 3, .wmv 3, .aac 4, .m4a 4, .mov 4).
@@ -53,8 +54,8 @@ private:
 // CAEUserRadioTrackManager (0x4F2FB0..0x4F4BA0, the object at 0xB6B970) as far as playing goes: the
 // list of user tracks CAEUserRadioTrackManager::ScanUserTracks left in the user files
 // (sa-utrax.dat: 12 bytes a track, the offset and length of its path in sa-ufiles.dat and its file
-// type), the track the station picks next, and the decoder that plays it. The scan itself (which
-// writes both files) is not ported: the host reads the files a scan of the original left.
+// type), the track the station picks next, and the decoder that plays it. Scan logic is in
+// UserTrackScan.h; the production host still reads existing files until it supplies scan services.
 class SA_CORE_API AudioUserTrackManager {
 public:
     struct Track {
@@ -66,6 +67,11 @@ public:
     // Initialise (0x4F35B0) and ReadUserTracks (0x4F2FD0): the tracks of directory's sa-utrax.dat;
     // returns whether any were read (m_bUserTracksLoaded).
     bool Initialise(const std::filesystem::path& directory);
+    // Explicit synchronous worker/cancel entry points; no implicit file writes on Initialise.
+    // The scan updates its cache files/state/index, not the loaded playback list.
+    std::uint32_t ScanUserTracks(UserTrackScanServices& services);
+    void CancelUserTrackScan(UserTrackScanServices& services, std::uint32_t thread);
+    std::int32_t ScanState() const { return scanState_; }
     // The same over tracks given here (tests); paths come from pathOf instead of sa-ufiles.dat.
     void InitialiseForTests(std::vector<Track> tracks, std::function<std::optional<std::string>(std::int32_t)> pathOf);
 
@@ -105,6 +111,7 @@ private:
     // m_baDecodersSupported by user_track_type.
     std::array<bool, 8> decoders_{false, true, true, false, false, false, false, false};
     bool loggedUnsupported_{};
+    std::int32_t scanState_{};
 };
 
 }
