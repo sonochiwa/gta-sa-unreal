@@ -3,6 +3,21 @@
 #include <cmath>
 
 namespace sa {
+// gtasa-pc-matching b9840f3f, TaskCarAccessories.cpp (GPL-3.0), 0x646410.
+std::int32_t CloseDoorInsideAnimId(std::int32_t door, std::int32_t initialAnimId) {
+    switch (door) {
+    case 8: return 368;
+    case 9: return 370;
+    case 10: return 367;
+    case 11: return 369;
+    default: return initialAnimId;
+    }
+}
+void ComputeCloseDoorInsideAnimation(std::span<const VehicleAnimationGroup> groups, std::int32_t index,
+    std::int32_t door, std::int32_t& group, std::int32_t& anim) {
+    anim = CloseDoorInsideAnimId(door, anim);
+    group = VehicleDataGroupForAnim(groups, index, anim);
+}
 
 std::int32_t CarDoorAnimTimingIndex(CarDoorAnim anim) {
     // GetInOutTimings: mode 0 OPEN_START, 1 OPEN_STOP, 2 CLOSE_START, 3 CLOSE_STOP.

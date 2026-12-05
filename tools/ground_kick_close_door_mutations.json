@@ -1,0 +1,10 @@
+{
+  "file": "Source/SaGameCore/Private/PedTaskAnimations.cpp",
+  "mutations": [
+    {"name":"clone copies stale completion", "old":"if (task) *task = {};", "new":"if (task) { *task = {}; task->finished = true; }"},
+    {"name":"low-priority kick abort detaches animation ownership", "old":"        task.animation->flags |= kAnimBlendAutoRemove;", "new":"        task.animation->SetFinishCallback({});\n        task.animation->flags |= kAnimBlendAutoRemove;"},
+    {"name":"kick restart loses playing flag", "old":"task.animation->flags |= kAnimPlaying;", "new":"task.animation->flags &= static_cast<std::uint16_t>(~kAnimPlaying);"},
+    {"name":"close abort follows reversed true return", "old":"    return false;\n}\n// Dependency callback", "new":"    return priority == 2;\n}\n// Dependency callback"},
+    {"name":"finished callback uses ped instead of null", "old":"FinalDoor(task, groups, index, services, false)", "new":"FinalDoor(task, groups, index, services, true)"}
+  ]
+}
