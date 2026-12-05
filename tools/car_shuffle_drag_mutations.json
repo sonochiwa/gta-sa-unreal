@@ -1,0 +1,8 @@
+{
+  "file": "Source/SaGameCore/Private/CarShuffleDrag.cpp",
+  "mutations": [
+    {"name":"clone_inherits_finished_state","old":"if (copy) InitializeCarShuffle(*copy, task.targetVehicle, task.door, task.lineUpUtility, services);","new":"if (copy) { InitializeCarShuffle(*copy, task.targetVehicle, task.door, task.lineUpUtility, services); copy->finished = task.finished; }"},
+    {"name":"destructor_resets_callback_before_reference_cleanup","old":"if (task.targetVehicle) services.unregisterReference(task);\n    if (task.animation) task.animation->SetFinishCallback(nullptr);","new":"if (task.animation) task.animation->SetFinishCallback(nullptr);\n    if (task.targetVehicle) services.unregisterReference(task);"},
+    {"name":"already_swinging_door_promoted_again","old":"if (status == 0 || status == 2) vehicle.damage->SetDoorStatus(door, status + 1);","new":"if (status <= 2) vehicle.damage->SetDoorStatus(door, status + 1);"}
+  ]
+}
