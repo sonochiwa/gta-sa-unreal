@@ -84,6 +84,15 @@ struct WalkRoundCar {
     SubTask subTask{SubTask::None};
     float heading{};                         // CTaskSimpleAchieveHeading's target
 
+    // Generic task-backend lifecycle state; the current ambient host uses subTask above.
+    std::uint32_t parentTask{}, childTask{};
+    bool routeStoragePresent{true}; // inline route by default; optional host pool resource
+    bool timerStopped{};
+    std::int32_t enterCarStartTime{-1};
+
+    SA_CORE_API float ComputeRoute(const Vector3& pedPosition, const pedgeometry::Entity& car, bool bigCar,
+        const pedgeometry::LineOfSight& lineOfSight); // 0x657B80
+
     // ComputeRouteRoundSmallCar (0x6544F0): the route; returns the ped's distance outside the
     // box side it is on.
     SA_CORE_API float ComputeRouteRoundSmallCar(const Vector3& pedPosition, const pedgeometry::Entity& car,

@@ -1,0 +1,45 @@
+{
+  "file": "Source/SaGameCore/Private/WalkRoundCarLifecycle.cpp",
+  "mutations": [
+    {
+      "name": "zero-extend the signed direction nibble",
+      "old": "return nibble>=8u?static_cast<std::int32_t>(nibble)-16:static_cast<std::int32_t>(nibble);",
+      "new": "return static_cast<std::int32_t>(nibble);"
+    },
+    {
+      "name": "zero-extend the signed movement byte",
+      "old": "return std::bit_cast<std::int8_t>(static_cast<std::uint8_t>(value));",
+      "new": "return static_cast<std::uint8_t>(value);"
+    },
+    {
+      "name": "clear the route before registering the new vehicle",
+      "old": "task.vehicle=vehicle;services.registerReference(task);",
+      "new": "task.route.count=0;task.vehicle=vehicle;services.registerReference(task);"
+    },
+    {
+      "name": "clone the running state instead of constructing a fresh task",
+      "old": "InitializeWalkRoundCar(*clone,source.moveState,source.target,source.vehicle,source.goingForDoor,\n        source.forceDirection,services);",
+      "new": "*clone=source;"
+    },
+    {
+      "name": "release the route before cleaning the vehicle reference",
+      "old": "if (task.vehicle!=-1) { services.cleanReference(task); }\n    if (task.routeStoragePresent) {\n        if (services.releaseRoute) { services.releaseRoute(task); }\n        task.routeStoragePresent=false;\n    }",
+      "new": "if (task.routeStoragePresent) {\n        if (services.releaseRoute) { services.releaseRoute(task); }\n        task.routeStoragePresent=false;\n    }\n    if (task.vehicle!=-1) { services.cleanReference(task); }"
+    },
+    {
+      "name": "snapshot follow-route arguments before allocation",
+      "old": "const auto child=services.allocateFollowRoute();\n    if (!child) { return 0; }\n    services.initializeFollowRoute(child,{MoveByte(task.moveState),task.route,0,services.targetRadius,0.f,true,false,false});",
+      "new": "const auto move=MoveByte(task.moveState);const auto route=task.route;const auto radius=services.targetRadius;\n    const auto child=services.allocateFollowRoute();\n    if (!child) { return 0; }\n    services.initializeFollowRoute(child,{move,route,0,radius,0.f,true,false,false});"
+    },
+    {
+      "name": "advance from FollowRoute instead of AchieveHeading",
+      "old": "return type==902?CreateWalkRoundCarRouteTask(task,services):0;",
+      "new": "return type==905?CreateWalkRoundCarRouteTask(task,services):0;"
+    },
+    {
+      "name": "swap big-car and small-car route dispatch",
+      "old": "return bigCar?ComputeRouteRoundBigCar(ped,car,lineOfSight):ComputeRouteRoundSmallCar(ped,car,lineOfSight);",
+      "new": "return !bigCar?ComputeRouteRoundBigCar(ped,car,lineOfSight):ComputeRouteRoundSmallCar(ped,car,lineOfSight);"
+    }
+  ]
+}
