@@ -1,0 +1,35 @@
+{
+  "file": "Source/SaGameCore/Private/PedWaitConditions.cpp",
+  "mutations": [
+    {
+      "name": "ignore entry-exit transition",
+      "old": "in.entryExitState == 0 && in.actorArea == in.targetArea",
+      "new": "in.actorArea == in.targetArea"
+    },
+    {
+      "name": "ignore collision-disable latch",
+      "old": "else if (!task.collisionDisabled && services.findActiveTask",
+      "new": "else if (services.findActiveTask"
+    },
+    {
+      "name": "lose walking-to-door latch",
+      "old": "else if (task.walkingToDoor) { return true; }",
+      "new": "else if (false) { return true; }"
+    },
+    {
+      "name": "finish player wait when stuck under car",
+      "old": "else if (!in.isPlayer && in.stuckUnderCar)",
+      "new": "else if (in.stuckUnderCar)"
+    },
+    {
+      "name": "copy clone walking progress",
+      "old": "if (task) { InitializePedInCarWait(*task, source.target, services); }",
+      "new": "if (task) { InitializePedInCarWait(*task, source.target, services); task->walkingToDoor = source.walkingToDoor; }"
+    },
+    {
+      "name": "omit second duck control pass",
+      "old": "if (!duck()) { actor.moveState = 1; }",
+      "new": "actor.moveState = 1;"
+    }
+  ]
+}
