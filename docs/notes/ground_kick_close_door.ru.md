@@ -101,7 +101,14 @@ immediate close abort; ped вместо null в callback двери. Исход�
 На исходном base `81116452` core, DLL-interface и все headless targets собраны;
 полный ctest: 396 passed, 4 skipped, 0 failed из 400, 134.64 s. Пропущены
 timecycle, plane, stencil_shadows и occlusion executable comparisons.
-Перед PR main обновил CMake и добавил WorldSlod; результат проверки после
-слияния этого обновления будет записан ниже. Мутации отменены до общих проверок.
+Перед PR main обновил CMake и добавил WorldSlod. На чистой рабочей ветке
+слиты 8 коммитов до `29894e0e`, без конфликтов и без изменения кода этой задачи.
+Повторные configure, core/DLL/all-target build и полный ctest прошли:
+397 passed, 4 skipped, 0 failed из 401, 86.86 s; добавленный world_slod_behavior
+также passed. Пропущены те же четыре content-зависимых сравнения.
+Собственный ground_kick_close_door остаётся 4552 cases / 0 mismatches.
+Мутации отменены до общих проверок; исходник при слиянии не менялся, поэтому
+мутационный набор повторно не запускался. Build/test shell устанавливает
+GIT_CONFIG_COUNT=0 только для процесса, глобальные настройки не менялись.
 Unreal, runtime, performance и визуальные проверки не выполнялись; converted
 content проверки намеренно выключены quick configuration.
