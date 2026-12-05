@@ -1,0 +1,35 @@
+{
+  "file": "Source/SaGameCore/Private/LeaveCarWander.cpp",
+  "mutations": [
+    {
+      "name": "delete subtask before cleaning vehicle reference",
+      "old": "if (state.config.vehicle) { s.cleanReference(state.config.vehicle); }\n    if (state.subTask) { s.deleteTask(state.subTask); }",
+      "new": "if (state.subTask) { s.deleteTask(state.subTask); }\n    if (state.config.vehicle) { s.cleanReference(state.config.vehicle); }"
+    },
+    {
+      "name": "clone active scheduler state",
+      "old": "if (copy) { InitializeLeaveCarWander(*copy,state.config,s); }",
+      "new": "if (copy) { *copy=state; }"
+    },
+    {
+      "name": "force getting out instead of forwarding false",
+      "old": "s.createLeave(state.config,false)",
+      "new": "s.createLeave(state.config,true)"
+    },
+    {
+      "name": "invert first subtask selection",
+      "old": "inVehicle?704:200",
+      "new": "inVehicle?200:704"
+    },
+    {
+      "name": "replace an existing wander default",
+      "old": "s.taskType(defaultTask)!=912",
+      "new": "s.taskType(defaultTask)==912"
+    },
+    {
+      "name": "install wander in wrong primary slot",
+      "old": "s.setDefault(ped,wander,4,false)",
+      "new": "s.setDefault(ped,wander,0,false)"
+    }
+  ]
+}
