@@ -246,7 +246,11 @@ struct SimpleSwim : Simple {
 
 // CTaskComplexInWater (0xC bytes): CTaskSimpleSwim, then a climb out (0x635110 / 0x635200).
 struct ComplexInWater : Complex {
-    std::int32_t Type() const override { return task_type::ComplexInWater; }
+    ComplexInWater() = default; // 0x6350D0
+    ~ComplexInWater() override = default; // 0x635100
+    std::int32_t Type() const override { return task_type::ComplexInWater; } // 0x6350F0
+    std::unique_ptr<ComplexInWater> Clone() const; // 0x6370B0
+    std::unique_ptr<Task> ControlSubTask(Context&) override { return nullptr; } // 0x635420: keep sub
     std::unique_ptr<Task> CreateNextSubTask(Context& c) override;
     std::unique_ptr<Task> CreateFirstSubTask(Context& c) override;
 };
@@ -264,6 +268,7 @@ struct ComplexJump : Complex {
     ComplexJump(std::int32_t forceClimb, bool usePlayerLaunchForce)
         : forceClimb(forceClimb), usePlayerLaunchForce(usePlayerLaunchForce) {} // 0x67A030
     std::int32_t Type() const override { return task_type::ComplexJump; }
+    std::unique_ptr<ComplexJump> Clone() const; // 0x67C5A0
     bool MakeAbortable(Context& c, int priority, const Event* event) override; // 0x67A070
     std::unique_ptr<Task> CreateNextSubTask(Context& c) override;  // 0x67FC00
     std::unique_ptr<Task> CreateFirstSubTask(Context& c) override; // 0x67FD10
