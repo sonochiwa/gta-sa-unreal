@@ -1,0 +1,10 @@
+{
+  "file": "Source/SaGameCore/Private/CarJack.cpp",
+  "mutations": [
+    {"name":"clone copies parent ownership", "old":"    if (clone) InitializeCarSlowDraggedOut(*clone, source.reference.vehicle, source.door, services);", "new":"    if (clone) { InitializeCarSlowDraggedOut(*clone, source.reference.vehicle, source.door, services); clone->reference.parentTask = source.reference.parentTask; }"},
+    {"name":"base runs before lazy reference registration", "old":"    if (!task.reference.vehicle) {\n        task.reference.vehicle = pedVehicle;\n        if (task.reference.vehicle) services.registerReference(task.reference);\n    }\n    const bool completed = drive.process(task.reference);", "new":"    const bool completed = drive.process(task.reference);\n    if (!task.reference.vehicle) {\n        task.reference.vehicle = pedVehicle;\n        if (task.reference.vehicle) services.registerReference(task.reference);\n    }"},
+    {"name":"int32 action tested after byte truncation", "old":"task.reference.vehicle && task.action != 0", "new":"task.reference.vehicle && static_cast<std::uint8_t>(task.action) != 0"},
+    {"name":"timer saturates instead of wrapping", "old":"pilot.tempActionTime = nowMs + task.durationMs;", "new":"pilot.tempActionTime = task.durationMs > 0xFFFFFFFFu - nowMs ? 0xFFFFFFFFu : nowMs + task.durationMs;"},
+    {"name":"refused abort clears running action", "old":"if (aborted && task.reference.vehicle)", "new":"if (task.reference.vehicle)"}
+  ]
+}

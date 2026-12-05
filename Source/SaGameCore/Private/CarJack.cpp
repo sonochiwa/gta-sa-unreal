@@ -1,4 +1,5 @@
 #include "CarJack.h"
+#include "CarAI.h"
 #include "BikeRiderAnims.h"
 #include "CollisionTests.h"
 #include "PlayerControl.h"
@@ -7,6 +8,83 @@
 #include <cmath>
 
 namespace sa {
+// Adapted from gtasa-pc-matching b9840f3f, TaskCarAccessories/TaskCar.{cpp,h}
+// (GPL-3.0), and gta-reversed 7beed6d0, TaskSimpleCarSetPedSlowDraggedOut.cpp /
+// TaskSimpleCarSetTempAction.cpp. docs/notes/car_set_tasks.ru.md.
+// Constructor 0x6483B0; the base CTaskSimple resets the parent.
+void InitializeCarSlowDraggedOut(CarSlowDraggedOutTask& task, std::optional<std::uint32_t> vehicle,
+    std::int32_t door, const CarSetTaskServices& services) {
+    task.reference.parentTask.reset();
+    task.reference.vehicle = vehicle;
+    task.door = door;
+    if (vehicle) services.registerReference(task.reference);
+}
+// Destructor 0x648430: cleanup does not clear the vehicle field.
+void DestroyCarSlowDraggedOut(CarSlowDraggedOutTask& task, const CarSetTaskServices& services) {
+    if (task.reference.vehicle) services.unregisterReference(task.reference);
+}
+// Clone 0x64A0B0: reconstruct, without copying parent ownership.
+CarSlowDraggedOutTask* CloneCarSlowDraggedOut(const CarSlowDraggedOutTask& source, const CarSetTaskServices& services) {
+    auto* clone = services.allocateSlowTask();
+    if (clone) InitializeCarSlowDraggedOut(*clone, source.reference.vehicle, source.door, services);
+    return clone;
+}
+// GetTaskType 0x648410; MakeAbortable 0x648420 is false even for immediate priority.
+std::int32_t CarSlowDraggedOutTaskType() { return 822; }
+bool MakeCarSlowDraggedOutAbortable() { return false; }
+// Constructor 0x63D6F0: CarDrive base is constructed before the derived fields.
+void InitializeCarTempAction(CarTempActionTask& task, std::optional<std::uint32_t> vehicle,
+    std::int32_t action, std::uint32_t durationMs, const CarTempActionDrive& drive) {
+    drive.initialize(task.reference, vehicle);
+    task.action = action;
+    task.durationMs = durationMs;
+}
+// Destructor 0x63D730 delegates all base cleanup (references, utility, animations).
+void DestroyCarTempAction(CarTempActionTask& task, const CarTempActionDrive& drive) { drive.destroy(task.reference); }
+// Clone 0x63DF10 reconstructs the base instead of copying its transient state.
+CarTempActionTask* CloneCarTempAction(const CarTempActionTask& source, const CarTempActionDrive& drive,
+    const CarSetTaskServices& services) {
+    auto* clone = services.allocateTempTask();
+    if (clone) InitializeCarTempAction(*clone, source.reference.vehicle, source.action, source.durationMs, drive);
+    return clone;
+}
+// GetTaskType 0x63D720.
+std::int32_t CarTempActionTaskType() { return 723; }
+// MakeAbortable 0x63D740: a successful base abort clears the action at the current time.
+bool MakeCarTempActionAbortable(CarTempActionTask& task, std::int32_t priority, std::uint32_t nowMs,
+    const CarTempActionDrive& drive, const CarSetTaskServices& services, const void* event) {
+    const bool aborted = drive.makeAbortable(task.reference, priority, event);
+    if (aborted && task.reference.vehicle) {
+        auto& pilot = services.pilot(*task.reference.vehicle);
+        pilot.tempAction = 0;
+        pilot.tempActionTime = nowMs;
+    }
+    return aborted;
+}
+// ProcessPed 0x645370: lazy registration precedes the base call. Action is int32 when
+// tested, then truncated to uint8 only when stored; finish time wraps as uint32.
+bool ProcessCarTempAction(CarTempActionTask& task, std::optional<std::uint32_t> pedVehicle,
+    std::uint32_t nowMs, const CarTempActionDrive& drive, const CarSetTaskServices& services) {
+    if (!task.reference.vehicle) {
+        task.reference.vehicle = pedVehicle;
+        if (task.reference.vehicle) services.registerReference(task.reference);
+    }
+    const bool completed = drive.process(task.reference);
+    if (completed && task.reference.vehicle) {
+        auto& pilot = services.pilot(*task.reference.vehicle);
+        pilot.tempAction = 0;
+        pilot.tempActionTime = nowMs;
+        return true;
+    }
+    if (task.reference.vehicle && task.action != 0) {
+        auto& pilot = services.pilot(*task.reference.vehicle);
+        pilot.tempAction = static_cast<std::uint8_t>(task.action);
+        pilot.tempActionTime = nowMs + task.durationMs;
+        task.action = 0;
+        return false;
+    }
+    return task.reference.vehicle && services.pilot(*task.reference.vehicle).tempAction == 0;
+}
 
 namespace {
 
