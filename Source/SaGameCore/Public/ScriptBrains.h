@@ -14,6 +14,7 @@
 
 #include <array>
 #include <cstdint>
+#include <functional>
 #include <string_view>
 
 namespace sa::scm {
@@ -102,6 +103,16 @@ public:
     void SwitchAllObjectBrainsWithThisId(std::int8_t id, bool active);
     // 0x46AA30 (0x1569100).
     std::int16_t GetIndexOfScriptBrainWithThisName(std::string_view name, std::int8_t type) const;
+    // Matching entries must name valid indices in vm.streamedScriptUsers. The request service
+    // preserves STRFLAG_PRIORITY_LOAD=16; the older ScriptGame request interface has no flags.
+    using PriorityRequest = std::function<void(std::int32_t,std::uint32_t)>;
+    void RequestAttractorScriptBrainWithThisName(ScriptVm&,std::string_view,const PriorityRequest&); // 0x46AA80
+    void MarkAttractorScriptBrainWithThisNameAsNoLongerNeeded(ScriptVm&,std::string_view); // 0x46AAE0
+    bool HasAttractorScriptBrainWithThisNameLoaded(ScriptVm&,std::string_view) const; // 0x46AB20
+    // Attractor start requires a valid ped in world.brains, like the original direct pointer.
+    void StartAttractorScriptBrainWithThisName(ScriptVm&,std::string_view,std::int32_t ped,bool createdAtAttractor); // 0x46B390
+    void StartOrRequestNewStreamedScriptBrainWithThisName(ScriptVm&,std::string_view,bool object,
+                                                        std::int32_t handle,std::int8_t type); // 0x46CED0
 
     // 0x46FF20: an entity just made (CDummyObject::CreateObject with attachType 1, CPopulation::
     // AddToPopulation and CCarGenerator with 0) gets the first brain of its model whose chance

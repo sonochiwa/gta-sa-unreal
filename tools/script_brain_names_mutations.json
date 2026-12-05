@@ -1,0 +1,15 @@
+{
+  "file": "Source/SaGameCore/Private/ScriptBrains.cpp",
+  "mutations": [
+    {
+      "name": "saturate brain user count instead of wrapping",
+      "old": "users=static_cast<std::uint8_t>(users+1u);",
+      "new": "if (users<255) { ++users; }"
+    },
+    {
+      "name": "request attractor script without priority flag",
+      "old": "request(script,16)",
+      "new": "request(script,4)"
+    }
+  ]
+}

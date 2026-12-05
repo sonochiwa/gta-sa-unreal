@@ -84,6 +84,13 @@ public:
     // 0x49BF70 for the player in `player`; `level` as for GetPrice.
     void Buy(std::uint32_t key, std::int32_t level, ShoppingPlayer& player);
     using ModifyStatFn = std::function<void(std::uint16_t, float)>;
+    // Stat id directly, rather than the six-entry changing-stat index. Callback is required.
+    static void IncrementStat2(std::int32_t stat, std::int32_t change, const ModifyStatFn&); // 0x49AFD0
+    using FindSectionFn = std::function<bool(std::int32_t, std::string_view)>;
+    static bool FindSectionInSection(std::int32_t file, std::string_view parent, std::string_view child,
+                                    const FindSectionFn&); // 0x49AF90
+    void SetCurrentProperty(std::uint32_t property); // 0x49B1F0: host handle, 0=null
+    std::uint32_t CurrentProperty() const { return currentProperty_; }
     void IncrementStat(std::int32_t index, std::int32_t change, const ModifyStatFn& modifyStat) const; // 0x49BE70
     void UpdateStats(std::int32_t index, bool increment, const ModifyStatFn& modifyStat) const;       // 0x49BEF0
 
@@ -128,6 +135,7 @@ private:
     std::int32_t numItemsInShop_{};                        // 0xA9A7F0
     bool clothesStored_{};                                 // gClothesHaveBeenStored 0xA97298
     PedClothesDesc storedClothes_{};                       // gStoredClothesState 0xA9A810
+    std::uint32_t currentProperty_{}; // gpCurrentProperty, not reset by Init/ShutdownForRestart
 };
 
 // gPriceMultipliers (0x8A6204) by CTheZones::m_CurrLevel: countryside, LS, SF, LV.

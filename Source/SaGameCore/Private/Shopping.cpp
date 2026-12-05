@@ -7,6 +7,7 @@
 #include "WeaponInfo.h"
 
 #include <cstring>
+#include <bit>
 
 namespace sa {
 namespace {
@@ -149,6 +150,10 @@ bool FindSection(LineFile& file, std::string_view name) {
     return false;
 }
 
+bool FindNestedSection(LineFile& file, std::string_view parent, std::string_view child) {
+    return Shopping::FindSectionInSection(0,parent,child,[&](std::int32_t,std::string_view name) { return FindSection(file,name); });
+}
+
 // CShopping::GetNextSection (0x49AF10): the name of the next "section" line, none at "end".
 bool GetNextSection(LineFile& file, std::string& name) {
     std::string line;
@@ -288,9 +293,7 @@ void Shopping::LoadPrices(std::string_view sectionName) {
     numItemsInShop_ = 0;
     priceSectionLoaded_ = section;
     LineFile file(data_);
-    if (FindSection(file, "prices")) {
-        FindSection(file, sectionName);
-    }
+    FindNestedSection(file,"prices",sectionName);
     std::string line;
     while (file.Next(line)) {
         if (IsSkipped(line)) {
@@ -362,9 +365,7 @@ void Shopping::LoadShop(std::string_view sectionName) {
         return;
     }
     LineFile file(data_);
-    if (FindSection(file, "shops")) {
-        FindSection(file, sectionName);
-    }
+    FindNestedSection(file,"shops",sectionName);
     std::string line;
     while (file.Next(line)) {
         if (IsSkipped(line)) {
@@ -493,11 +494,21 @@ void Shopping::IncrementStat(std::int32_t index, std::int32_t change, const Modi
     }
     constexpr std::uint16_t ids[6] = {0x15, 0x42, 0x50, 0x14F, 0x16, 0xF5};
     const std::uint16_t stat = ids[index];
-    if (stat == 0x42 || stat == 0x50) {
-        change *= 10;
-    }
-    modifyStat(stat, static_cast<float>(change));
+    IncrementStat2(stat,change,modifyStat);
 }
+
+// Adapted from gtasa-pc-matching, Game/Control/shopping.cpp (GPL-3.0).
+void Shopping::IncrementStat2(std::int32_t stat,std::int32_t change,const ModifyStatFn& modifyStat) { // 0x49AFD0
+    if (stat==-1) { return; }
+    if (stat==66 || stat==80) {
+        change=std::bit_cast<std::int32_t>(static_cast<std::uint32_t>(change)*10u);
+    }
+    modifyStat(static_cast<std::uint16_t>(stat),static_cast<float>(change));
+}
+bool Shopping::FindSectionInSection(std::int32_t file,std::string_view parent,std::string_view child,const FindSectionFn& find) { // 0x49AF90
+    return find(file,parent) && find(file,child);
+}
+void Shopping::SetCurrentProperty(std::uint32_t property) { currentProperty_=property; } // 0x49B1F0
 
 // 0x49BEF0
 void Shopping::UpdateStats(std::int32_t index, bool increment, const ModifyStatFn& modifyStat) const {

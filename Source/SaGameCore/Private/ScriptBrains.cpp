@@ -155,6 +155,41 @@ void ScriptBrains::CheckIfNewEntityNeedsScript(ScriptVm& vm, bool object, std::i
     }
 }
 
+// Adapted from Almamu/gtasa-pc-matching, Game/Control/script10.cpp (GPL-3.0).
+// Addresses, source revision and proof: docs/notes/script_runtime_extras.ru.md.
+void ScriptBrains::RequestAttractorScriptBrainWithThisName(ScriptVm& vm,std::string_view name,const PriorityRequest& request) { // 0x46AA80
+    const auto index=GetIndexOfScriptBrainWithThisName(name,kBrainAttractor);
+    if (index<0) { return; }
+    const auto script=brains[static_cast<std::size_t>(index)].streamedScript;
+    if (!vm.world.game->HasStreamedScriptLoaded(script)) { request(script,16); }
+    // The executable reloads the script index after the request callback.
+    const auto current=brains[static_cast<std::size_t>(index)].streamedScript;
+    auto& users=vm.streamedScriptUsers[static_cast<std::size_t>(current)];
+    users=static_cast<std::uint8_t>(users+1u);
+}
+void ScriptBrains::MarkAttractorScriptBrainWithThisNameAsNoLongerNeeded(ScriptVm& vm,std::string_view name) { // 0x46AAE0
+    const auto index=GetIndexOfScriptBrainWithThisName(name,kBrainAttractor);
+    if (index<0) { return; }
+    const auto script=brains[static_cast<std::size_t>(index)].streamedScript;
+    auto& users=vm.streamedScriptUsers[static_cast<std::size_t>(script)];
+    if (users>0) { --users; }
+}
+bool ScriptBrains::HasAttractorScriptBrainWithThisNameLoaded(ScriptVm& vm,std::string_view name) const { // 0x46AB20
+    const auto index=GetIndexOfScriptBrainWithThisName(name,kBrainAttractor);
+    return index>=0 && vm.world.game->HasStreamedScriptLoaded(brains[static_cast<std::size_t>(index)].streamedScript);
+}
+void ScriptBrains::StartAttractorScriptBrainWithThisName(ScriptVm& vm,std::string_view name,std::int32_t handle,bool created) { // 0x46B390
+    const auto& ped=*vm.world.brains->Ped(handle);
+    if (ped.hasScriptBrain || ped.waitingForScriptBrain) { return; }
+    const auto index=GetIndexOfScriptBrainWithThisName(name,kBrainAttractor);
+    if (index>=0) { StartNewStreamedScriptBrain(vm,static_cast<std::uint8_t>(index),false,handle,created); }
+}
+void ScriptBrains::StartOrRequestNewStreamedScriptBrainWithThisName(ScriptVm& vm,std::string_view name,bool object,
+                                                                  std::int32_t handle,std::int8_t type) { // 0x46CED0
+    const auto index=GetIndexOfScriptBrainWithThisName(name,type);
+    if (index>=0) { StartOrRequestNewStreamedScriptBrain(vm,static_cast<std::uint8_t>(index),object,handle,type,true); }
+}
+
 // 0x46CD80.
 void ScriptBrains::StartOrRequestNewStreamedScriptBrain(ScriptVm& vm, std::uint8_t index, bool object,
                                                         std::int32_t handle, std::int8_t attachType,
