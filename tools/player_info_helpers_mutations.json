@@ -1,0 +1,45 @@
+{
+  "file": "Source/SaGameCore/Private/PlayerInfoHelpers.cpp",
+  "mutations": [
+    {
+      "name": "skip reference cleanup and registration for the same target",
+      "old": "if (info.lastTargetVehicle) { services.cleanLastTarget(info); }",
+      "new": "if (info.lastTargetVehicle==vehicle) { return; }\n    if (info.lastTargetVehicle) { services.cleanLastTarget(info); }"
+    },
+    {
+      "name": "use vehicle speed while outside the vehicle",
+      "old": "return ped.inVehicle && ped.vehicle?services.vehicleMotion(ped.vehicle).speed:ped.speed;",
+      "new": "return ped.vehicle?services.vehicleMotion(ped.vehicle).speed:ped.speed;"
+    },
+    {
+      "name": "reset Darkel before publishing mission failure state",
+      "old": "game.playerState=3;game.state=GameLogicState::MissionFailed;game.timeOfLastEvent=now;\n    services.resetDarkel();",
+      "new": "services.resetDarkel();\n    game.playerState=3;game.state=GameLogicState::MissionFailed;game.timeOfLastEvent=now;"
+    },
+    {
+      "name": "cache remote vehicle before remote release callback",
+      "old": "services.takeRemoteControl(causeExplosion);\n    if (causeExplosion) {\n        const auto vehicle=info.remoteVehicle;",
+      "new": "const auto vehicle=info.remoteVehicle;\n    services.takeRemoteControl(causeExplosion);\n    if (causeExplosion) {"
+    },
+    {
+      "name": "keep first eligible stealable object instead of last",
+      "old": "if (value<1000.f) { result=handle; }",
+      "new": "if (!result && value<1000.f) { result=handle; }"
+    },
+    {
+      "name": "stamp scanned stealable objects",
+      "old": "if (value<1000.f) { result=handle; }",
+      "new": "if (value<1000.f) { result=handle; }\n                const_cast<StealableObject&>(object).scanCode=world.scanCode;"
+    },
+    {
+      "name": "include exact squared-radius boundary",
+      "old": "!(DotZyx(offset,offset)<4.5f)",
+      "new": "!(DotZyx(offset,offset)<=4.5f)"
+    },
+    {
+      "name": "wrap scan code without clearing world entity stamps",
+      "old": "world.clearScanCodes();world.scanCode=1;",
+      "new": "world.scanCode=1;"
+    }
+  ]
+}
