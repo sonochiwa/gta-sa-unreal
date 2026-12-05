@@ -1,0 +1,9 @@
+{
+  "file": "Source/SaGameCore/Private/CarAlign.cpp",
+  "mutations": [
+    {"name":"reflect_only_once_like_reversed","old":"Round24(Round24(static_cast<double>(ped.forward.x) - apx) - apx)","new":"Round24(static_cast<double>(ped.forward.x) - apx)"},
+    {"name":"dot_stored_to_float_before_branch","old":"const double alpha = Round24(zy + Round24(static_cast<double>(side.x) * ped.forward.x));","new":"const double alpha = static_cast<float>(Round24(zy + Round24(static_cast<double>(side.x) * ped.forward.x)));"},
+    {"name":"clone_inherits_finished_state","old":"if (copy) InitializeCarAlign(*copy, task.targetVehicle, task.targetDoorPosition, task.door, task.lineUpUtility, services);","new":"if (copy) { InitializeCarAlign(*copy, task.targetVehicle, task.targetDoorPosition, task.door, task.lineUpUtility, services); copy->finished = task.finished; }"},
+    {"name":"upper_dot_boundary_inclusive","old":"alpha < static_cast<double>(0.1f)","new":"alpha <= static_cast<double>(0.1f)"}
+  ]
+}
