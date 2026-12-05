@@ -82,6 +82,7 @@ void GoToPoint::UpdatePoint(const Vector3& point, float newRadius) {
         target = point;
         radius = newRadius;
         circled = 0;
+        newTarget = true;
     }
 }
 
