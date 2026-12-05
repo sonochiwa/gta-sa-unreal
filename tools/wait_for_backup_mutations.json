@@ -1,0 +1,45 @@
+{
+  "file": "Source/SaGameCore/Private/WaitForBackup.cpp",
+  "mutations": [
+    {
+      "name": "register backup before aggressor",
+      "old": "if (task.aggressor) { services.registerReference(task,false); }\n    if (task.backup) { services.registerReference(task,true); }",
+      "new": "if (task.backup) { services.registerReference(task,true); }\n    if (task.aggressor) { services.registerReference(task,false); }"
+    },
+    {
+      "name": "clone copies running timer and parent state",
+      "old": "InitializeWaitForBackup(*clone,source.aggressor,source.backup,source.waitDistance,services);",
+      "new": "*clone=source;"
+    },
+    {
+      "name": "pause rolls random for a vehicle even when not inside it",
+      "old": "if (actor.vehicle && actor.inVehicle) {",
+      "new": "if (actor.vehicle) {"
+    },
+    {
+      "name": "heading update lost when allocation fails",
+      "old": "if (!child) { return 0; }",
+      "new": "if (!child) { if (type==902) { actor.aimingRotation=0.f; } return 0; }"
+    },
+    {
+      "name": "compare backup distance in 3D",
+      "old": "const float squared=dx*dx+dy*dy;",
+      "new": "const float dz=actor.position.z-backup.position.z;\n                    const float squared=dx*dx+dy*dy+dz*dz;"
+    },
+    {
+      "name": "finish at exact distance boundary",
+      "old": "if (!(squared<task.waitDistance*task.waitDistance))",
+      "new": "if (!(squared<=task.waitDistance*task.waitDistance))"
+    },
+    {
+      "name": "use elapsed subtraction instead of wrapping deadline",
+      "old": "expired=input.now>=task.timer.start+task.timer.duration;",
+      "new": "expired=input.now-task.timer.start>=task.timer.duration;"
+    },
+    {
+      "name": "do not restart a stopped active timer",
+      "old": "if (task.timer.stopped) { task.timer.start=input.now;task.timer.stopped=false; }",
+      "new": "if (task.timer.stopped) { task.timer.stopped=false; }"
+    }
+  ]
+}
