@@ -1,0 +1,45 @@
+{
+  "file": "Source/SaGameCore/Private/AttentionQuietEvents.cpp",
+  "mutations": [
+    {
+      "name": "swap partner task lookup priority",
+      "old": "{0x4B2,0x4BF,0x4B3}",
+      "new": "{0x4BF,0x4B2,0x4B3}"
+    },
+    {
+      "name": "replace sentinel position before registering source",
+      "old": "if (event.source) { services.registerReference(event.source); }\n    if (kind==AttentionEventKind::QuietSound && event.heardTime==-1) {\n        event.heardTime=std::bit_cast<std::int32_t>(frame.time);\n        event.heardPosition=services.position(event.source);\n    }",
+      "new": "if (kind==AttentionEventKind::QuietSound && event.heardTime==-1) {\n        event.heardTime=std::bit_cast<std::int32_t>(frame.time);\n        event.heardPosition=services.position(event.source);\n    }\n    if (event.source) { services.registerReference(event.source); }"
+    },
+    {
+      "name": "exclude exact minimum sound level",
+      "old": "if (level < 30.0)",
+      "new": "if (level <= 30.0)"
+    },
+    {
+      "name": "interpret repeat age as unsigned",
+      "old": "elapsed < 2000",
+      "new": "static_cast<std::uint32_t>(elapsed) < 2000u"
+    },
+    {
+      "name": "include exact movement distance in suppression",
+      "old": "|| squared() < 1.0",
+      "new": "|| squared() <= 1.0"
+    },
+    {
+      "name": "reject exact three-decibel rise",
+      "old": "-oldLevel) < 3.0",
+      "new": "-oldLevel) <= 3.0"
+    },
+    {
+      "name": "treat every negative time as the constructor sentinel",
+      "old": "event.heardTime==-1",
+      "new": "event.heardTime<0"
+    },
+    {
+      "name": "store squared attenuation range in float",
+      "old": "const double rangeSquared=Round24(static_cast<double>(range)*range);",
+      "new": "const double rangeSquared=static_cast<float>(Round24(static_cast<double>(range)*range));"
+    }
+  ]
+}
