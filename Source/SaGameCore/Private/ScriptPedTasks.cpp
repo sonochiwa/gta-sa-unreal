@@ -1,6 +1,7 @@
 // The script peds' task records and sequences (ScriptPedTasks.h), from the command cases of
 // gta_sa.exe 1.0 US named in the header.
 #include "ScriptPedTasks.h"
+#include "TaskSequence.h"
 
 namespace sa {
 
@@ -70,6 +71,7 @@ void ScriptPedTaskState::Give(const ScriptPedTask& task, std::uint32_t timeMs) {
     tasks_.assign(1, task);
     sequence_ = repeat_ = false;
     index_ = 0;
+    repeatProgress_ = 0;
     command_ = task.command;
     given_ = start_ = timeMs;
 }
@@ -79,6 +81,7 @@ void ScriptPedTaskState::GiveSequence(const ScriptTaskSequences::Sequence& seque
     sequence_ = true;
     repeat_ = sequence.repeat;
     index_ = tasks_.empty() ? -1 : 0;
+    repeatProgress_ = 0;
     command_ = 0x0618;
     given_ = start_ = timeMs;
     if (tasks_.empty()) {
@@ -90,6 +93,7 @@ void ScriptPedTaskState::Clear() {
     tasks_.clear();
     sequence_ = repeat_ = false;
     index_ = -1;
+    repeatProgress_ = 0;
     command_ = -1;
 }
 
@@ -115,14 +119,17 @@ void ScriptPedTaskState::Finish(std::uint32_t timeMs) {
     if (!Current()) {
         return;
     }
-    ++index_;
     start_ = timeMs;
-    if (index_ >= static_cast<std::int32_t>(tasks_.size())) {
-        if (sequence_ && repeat_) {
-            index_ = 0;
-        } else {
-            Clear();
-        }
+    if (!sequence_) {
+        Clear();
+        return;
+    }
+    // Sequence recipes admitted by ScriptTaskSequences contain at most eight
+    // contiguous tasks. Share the EXE-proven cursor with CTaskComplexSequence.
+    std::array<bool, 8> occupied{};
+    for (std::size_t i = 0; i < tasks_.size() && i < occupied.size(); ++i) occupied[i] = true;
+    if (AdvanceTaskSequence(occupied, repeat_ ? 1 : 0, index_, repeatProgress_) < 0) {
+        Clear();
     }
 }
 
