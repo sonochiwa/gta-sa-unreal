@@ -4,6 +4,7 @@
 #include "FollowCameraMath.h"
 
 #include <cmath>
+#include <new>
 
 // Float operations here round like x87 with the precision control at 24 bits (each result is a
 // float); fsin, fcos, fpatan and pow results stay unrounded until the next operation.
@@ -206,6 +207,27 @@ UseGunTask::~UseGunTask() {
     if (anim) {
         anim->SetDeleteCallback(nullptr);
     }
+}
+
+// Adapted from Almamu/gtasa-pc-matching (GPL-3.0), revision
+// 56dc8a66628fdc55817d1a0b57ecf75c76db7af8, src/Game/Task/TaskAttack.{cpp,h}.
+std::unique_ptr<UseGunTask> UseGunTask::Clone() const { // 0x622F20
+    return std::unique_ptr<UseGunTask>(new (std::nothrow) UseGunTask(
+        hasTarget ? &target : nullptr, targetPosition, lastCommand, burstLength, aimImmediate));
+}
+
+void UseGunTask::Reset(UseGunPed& ped, UseGunHost& host, const UseGunEntity* entity,
+                       const Vector3& position, std::int8_t, std::uint16_t burst) { // 0x624DC0
+    targetPosition = position;
+    burstLength = burst;
+    burstShots = 0;
+    countDown = 0xFF;
+    losBlocked = false;
+    AbortIk(ped, host);
+    armIk = false;
+    lookIk = false;
+    const bool same = entity ? hasTarget && entity->id == target.id : !hasTarget;
+    if (!same) SetTarget(entity);
 }
 
 void UseGunTask::SetTarget(const UseGunEntity* entity) {

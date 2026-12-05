@@ -186,6 +186,12 @@ public:
     UseGunTask(const UseGunTask&) = delete;
     UseGunTask& operator=(const UseGunTask&) = delete;
 
+    std::int32_t Type() const { return 1017; } // 0x61DF20
+    std::unique_ptr<UseGunTask> Clone() const; // 0x622F20: fresh state, next = source last command.
+    // 0x624DC0: command is intentionally unused by the executable.
+    void Reset(UseGunPed& ped, UseGunHost& host, const UseGunEntity* target,
+               const Vector3& position, std::int8_t command, std::uint16_t burstLength);
+
     bool ProcessPed(UseGunPed& ped, const UseGunInputs& in, UseGunHost& host);                 // 0x62A380
     // 0x624ED0: the frame's shots, after the matrices are updated.
     void SetPedPosition(UseGunPed& ped, const UseGunInputs& in, UseGunHost& host);
