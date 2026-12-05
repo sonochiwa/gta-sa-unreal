@@ -279,7 +279,7 @@ void PedIntelligence::RespondToDamage(PedJumpContext& c, PedDamageEvent& e, PedT
         }
         // 0x4C030F / 0x4C062D: any other damage from a ped with a weapon up to 46 (and any damage
         // in a vehicle) gets the personality's answer after its hit reaction (the reaction
-        // animation is the host's; CTaskSimpleBeHit and CTaskSimpleChoking are not ported).
+        // animation is the host's; BeHit is not ported and ChokingTask is not dispatched here).
         if (e.sourceType == DamageSource::Ped &&
             (e.weapon <= weapon_type::Parachute || (ped.pedFlags[0] & PedFlag::kInVehicle) != 0)) {
             RespondToDamageByPersonality(c, e, source, task);
