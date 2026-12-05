@@ -679,25 +679,22 @@ bool EvasiveDiveAndGetUp::MakeAbortable(Context& c, int priority, const Event* e
 }
 
 std::unique_ptr<Task> EvasiveDiveAndGetUp::CreateFirstSubTask(Context&) {
-    if (achieveHeading) {
-        return std::make_unique<AchieveHeading>(std::atan2(-direction.x, direction.y), 2.0f);
-    }
-    return std::make_unique<EvasiveDive>();
+    return CreateSubTask(achieveHeading ? ped_task::AchieveHeading : ped_task::EvasiveDive);
 }
 
 std::unique_ptr<Task> EvasiveDiveAndGetUp::CreateNextSubTask(Context& c) {
     switch (sub->Type()) {
     case ped_task::AchieveHeading:
-        return std::make_unique<EvasiveDive>();
+        return CreateSubTask(ped_task::EvasiveDive);
     case ped_task::EvasiveDive:
-        return std::make_unique<Pause>(unconsciousTime);
+        return CreateSubTask(ped_task::Pause);
     case ped_task::Pause: {
         // The dive ends lying across the heading it began with.
         const float angle = LimitRadianAngle(c.ped.currentRotation - 1.5707964f);
         c.ped.currentRotation = angle;
         c.player.currentRotation = angle;
         SetAimingRotation(c, angle);
-        return std::make_unique<GetUp>();
+        return CreateSubTask(task_type::SimpleGetUp);
     }
     default:
         return nullptr;
