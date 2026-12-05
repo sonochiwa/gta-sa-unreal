@@ -9,6 +9,7 @@
 #include "PlayerControl.h"
 
 #include <cmath>
+#include <new>
 
 namespace sa::jumptask {
 namespace {
@@ -264,6 +265,11 @@ bool RunAnim::ProcessPed(Context& c) {
 }
 
 // --- CTaskSimpleShakeFist -----------------------------------------------------------------
+
+// gtasa-pc-matching b9840f3f, TaskSecondary.h (GPL-3.0). 0x6927B0.
+std::unique_ptr<ShakeFist> ShakeFist::Clone() const {
+    return std::unique_ptr<ShakeFist>(new (std::nothrow) ShakeFist());
+}
 
 ShakeFist::~ShakeFist() {
     if (anim) {

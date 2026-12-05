@@ -112,8 +112,9 @@ struct RunAnim : Simple {
 
 // CTaskSimpleShakeFist (0x10 bytes).
 struct ShakeFist : Simple {
+    std::unique_ptr<ShakeFist> Clone() const; // 0x6927B0: fresh parent/animation/finished state.
     ~ShakeFist() override;                                                     // 0x690BB0
-    std::int32_t Type() const override { return ped_task::ShakeFist; }
+    std::int32_t Type() const override { return ped_task::ShakeFist; } // 0x690BA0
     bool MakeAbortable(Context& c, int priority, const Event* event) override; // 0x690C10
     bool ProcessPed(Context& c) override;                                      // 0x693BA0
     bool finished{};
