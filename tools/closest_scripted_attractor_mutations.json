@@ -1,0 +1,45 @@
+{
+  "file": "Source/SaGameCore/Private/ClosestScriptedAttractor.cpp",
+  "mutations": [
+    {
+      "name": "Query capacity only for a closer candidate",
+      "old": "if (squared < minimum && s.hasEmptySlot(i))",
+      "new": "if (s.hasEmptySlot(i) && squared < minimum)"
+    },
+    {
+      "name": "Distance comparison is strict",
+      "old": "if (squared < minimum && s.hasEmptySlot(i))",
+      "new": "if (squared <= minimum && s.hasEmptySlot(i))"
+    },
+    {
+      "name": "User model list includes the fourth slot",
+      "old": "            for (const auto model : slot.userTypes)\n                if (model == ped.model) { allowed = true; break; }",
+      "new": "            for (std::uint16_t k = 0; k < 3; ++k)\n                if (slot.userTypes[k] == ped.model) { allowed = true; break; }"
+    },
+    {
+      "name": "Ped-type sentinel is minus two",
+      "old": "slot.userTypes[j] == -2 && slot.userPedTypes[j] == ped.type",
+      "new": "slot.userTypes[j] == -1 && slot.userPedTypes[j] == ped.type"
+    },
+    {
+      "name": "Movement is read after interesting-event delivery",
+      "old": "    s.interestingEvent(3, pedHandle);\n    const auto move = state.moveState == 6 ? 6 : state.moveState == 7 ? 7 : 4;",
+      "new": "    const auto move = state.moveState == 6 ? 6 : state.moveState == 7 ? 7 : 4;\n    s.interestingEvent(3, pedHandle);"
+    },
+    {
+      "name": "Clone always constructs fresh walk state",
+      "old": "    if (task) InitialiseClosestScriptedAttractor(clone, false);",
+      "new": "    if (task) { InitialiseClosestScriptedAttractor(clone, false); clone.moveState = 6; }"
+    },
+    {
+      "name": "Compare wide distance before its float store",
+      "old": "if (squared < minimum && s.hasEmptySlot(i))",
+      "new": "if (stored < minimum && s.hasEmptySlot(i))"
+    },
+    {
+      "name": "Scan all 64 effect slots",
+      "old": "i < kScripted2dEffectCount;",
+      "new": "i < kScripted2dEffectCount - 1;"
+    }
+  ]
+}
