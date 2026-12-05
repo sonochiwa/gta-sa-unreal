@@ -138,14 +138,12 @@ def main():
     rng = random.Random(args.seed)
     runner = Runner(args.exe)
     with Fixture(args.fixture) as fixture:
-        shapes = [([0, 0, 0], 3, [-10, 0, 0], [10, 0, 0]),
-                  ([0, 1, 0], 3, [-10, 0, 0], [10, 0, 0]),
-                  ([0, 3, 0], 3, [-10, 0, 0], [10, 0, 0]),
-                  ([0, 4, 0], 3, [-10, 0, 0], [10, 0, 0]),
-                  ([0, 0, 0], 3, [-10, -1, 0], [0, 1, 0]),
-                  ([0, 0, 0], 0, [-10, 0, 0], [10, 0, 0]),
-                  ([0, 0, 0], -3, [-10, 0, 0], [10, 0, 0]),
-                  ([0, 0, 10], 2, [-1, 0, 0], [-1, 0, 0])]
+        # Hand-authored synthetic geometry, not game data: line crossings at different
+        # offsets, a target inside the sphere, degenerate radii and coincident endpoints.
+        shapes = [([0, y, 0], 3, [-10, 0, 0], [10, 0, 0]) for y in (0, 1, 3, 4)]
+        shapes.append(([0, 0, 0], 3, [-10, -1, 0], [0, 1, 0]))
+        shapes.extend(([0, 0, 0], r, [-10, 0, 0], [10, 0, 0]) for r in (0, -3))
+        shapes.append(([0, 0, 10], 2, [-1, 0, 0], [-1, 0, 0]))
         for i in range(384):
             if i < 128:
                 fire, radius, ped, target = shapes[i % len(shapes)]
