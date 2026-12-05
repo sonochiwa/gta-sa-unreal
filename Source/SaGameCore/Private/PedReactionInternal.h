@@ -124,7 +124,8 @@ struct ShakeFist : Simple {
 struct EvasiveStep : Simple {
     explicit EvasiveStep(PedThreat entity) : entity(entity) {} // 0x653160
     ~EvasiveStep() override;                                                   // 0x6531D0
-    std::int32_t Type() const override { return ped_task::EvasiveStep; }
+    std::int32_t Type() const override { return ped_task::EvasiveStep; } // 0x6531C0
+    std::unique_ptr<EvasiveStep> Clone() const; // 0x655810
     bool MakeAbortable(Context& c, int priority, const Event* event) override; // 0x653240
     bool ProcessPed(Context& c) override;                                      // 0x657A60
     PedThreat entity;
@@ -134,10 +135,13 @@ struct EvasiveStep : Simple {
 
 // CTaskSimpleEvasiveDive (0x14 bytes).
 struct EvasiveDive : Simple {
+    explicit EvasiveDive(PedThreat vehicle = {}) : vehicle(vehicle) {} // 0x653560
     ~EvasiveDive() override;                                                   // 0x6535D0
-    std::int32_t Type() const override { return ped_task::EvasiveDive; }
+    std::int32_t Type() const override { return ped_task::EvasiveDive; } // 0x6535C0
+    std::unique_ptr<EvasiveDive> Clone() const; // 0x6558E0
     bool MakeAbortable(Context& c, int priority, const Event* event) override; // 0x653640
     bool ProcessPed(Context& c) override;                                      // 0x657AC0
+    PedThreat vehicle;
     bool finished{};
     AnimBlendAssociation* anim{};
 };

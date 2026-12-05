@@ -29,6 +29,7 @@ struct PedResponse;
 struct PedWander;
 struct PedCombatAttack;
 struct PedCombatProfile;
+namespace jumptask { struct DuckToggleView; }
 
 // eTaskType values (CTask::GetTaskType of each vtable).
 namespace task_type {
@@ -200,6 +201,8 @@ struct PedJumpContext {
     // the ped. Without them a CTaskComplexKillPedOnFoot response makes no tree.
     PedCombatAttack* combat{};
     const PedCombatProfile* combatProfile{};
+    // Required while running CTaskSimpleDuckToggle; per-call view, never captured by a clone.
+    jumptask::DuckToggleView* duckToggle{};
 };
 
 enum class PedJumpStatus : std::uint8_t {
