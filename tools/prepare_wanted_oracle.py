@@ -19,6 +19,7 @@ WANTED, VEHICLE, POS = 0x2010000, 0x2020000, 0x2030000
 TIME, CHEAT, DARKEL, WEATHER, AREA = 0xB7CB84, 0x969171, 0x96A704, 0xC81314, 0xB72914
 MAXLEVEL, MAXCHAOS = 0x8CDEE4, 0x8CDEE8
 FUNCS = {
+    'reset': 0x562400, 'reset_pursuit': 0x561FD0, 'vice': 0x561F30,
     'init': 0x562390, 'update_level': 0x561C90, 'set_max': 0x561E70, 'swat': 0x561F40,
     'fbi': 0x561F60, 'army': 0x561F80, 'helis': 0x561FA0, 'report': 0x562120,
     'crimes_q': 0x562760, 'register': 0x562410, 'immediately': 0x562430, 'set': 0x562470,
@@ -138,7 +139,7 @@ def main():
                 o.apply_world(c)
                 op = rng.choice(['report', 'register', 'immediately', 'immediately', 'update', 'update',
                                  'update', 'update', 'crimes_q', 'set', 'cheat', 'set_max', 'helis',
-                                 'swat', 'fbi', 'army', 'update_level', 'poke'])
+                                 'swat', 'fbi', 'army', 'update_level', 'poke', 'reset', 'reset_pursuit', 'vice'])
                 a = [rng.randint(0, 24), rng.randint(0, 3), int(rng.random() < 0.3), rng.randint(-1, 7)]
                 if op == 'poke':
                     # External writers: script multiplier, back-off flags, parole and chaos.
@@ -168,7 +169,7 @@ def main():
                     result = 0
                 elif op in ('helis',):
                     result = o.call(FUNCS[op], this=WANTED)
-                elif op in ('swat', 'fbi', 'army'):
+                elif op in ('swat', 'fbi', 'army', 'vice'):
                     result = o.call(FUNCS[op], this=WANTED) & 0xFF
                 else:
                     o.call(FUNCS[op], this=WANTED)

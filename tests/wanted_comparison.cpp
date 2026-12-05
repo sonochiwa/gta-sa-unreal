@@ -122,6 +122,12 @@ int main(int argc, char** argv)
             WantedSetMaximumWantedLevel(limits, static_cast<std::int32_t>(a[3]));
         } else if (op == "helis") {
             result = static_cast<std::uint32_t>(WantedNumOfHelisRequired(wanted));
+        } else if (op == "reset") {
+            WantedReset(wanted);
+        } else if (op == "reset_pursuit") {
+            WantedResetPolicePursuit(wanted);
+        } else if (op == "vice") {
+            result = WantedAreMiamiViceRequired(wanted) ? 1u : 0u;
         } else if (op == "swat") {
             result = WantedAreSwatRequired(wanted) ? 1u : 0u;
         } else if (op == "fbi") {
