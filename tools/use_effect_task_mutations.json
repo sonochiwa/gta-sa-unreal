@@ -1,0 +1,45 @@
+{
+  "file": "Source/SaGameCore/Private/UseEffectTask.cpp",
+  "mutations": [
+    {
+      "name": "initialize movement as still instead of walk",
+      "old": "task={};task.effect=effect;task.entity=entity;",
+      "new": "task={};task.moveState=0;task.effect=effect;task.entity=entity;"
+    },
+    {
+      "name": "clone the running state instead of reconstructing",
+      "old": "InitializeUseEffect(*clone,source.effect,source.entity,services);",
+      "new": "*clone=source;"
+    },
+    {
+      "name": "ignore sticky abort unless byte is 255",
+      "old": "if (task.abort) { task.attractor=0; }",
+      "new": "if (task.abort==255) { task.attractor=0; }"
+    },
+    {
+      "name": "clear ownership before child accepts abort",
+      "old": "if (!services.abortChild(task.subTask,ped,priority,event)) { return false; }",
+      "new": "task.attractor=0;task.ped=0;\n    if (!services.abortChild(task.subTask,ped,priority,event)) { return false; }"
+    },
+    {
+      "name": "include exact collision radius equality",
+      "old": "if (dx*dx+dy*dy<2.25f)",
+      "new": "if (dx*dx+dy*dy<=2.25f)"
+    },
+    {
+      "name": "abort for a walking collision ped instead of a still one",
+      "old": "collision.moveState==1",
+      "new": "collision.moveState==4"
+    },
+    {
+      "name": "compare relevant attractor with callback-mutated owner field",
+      "old": "services.relevantAttractor(ped,task.effect,task.entity)==attractor",
+      "new": "services.relevantAttractor(ped,task.effect,task.entity)==task.attractor"
+    },
+    {
+      "name": "clear fields on the urgent Control exit",
+      "old": "return 0; // unlike MakeAbortable, this path retains the task's ped/attractor fields",
+      "new": "task.attractor=0;task.ped=0;return 0; // incorrect extra cleanup"
+    }
+  ]
+}
