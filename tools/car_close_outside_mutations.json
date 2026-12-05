@@ -1,0 +1,10 @@
+{
+  "file": "Source/SaGameCore/Private/CarCloseOutside.cpp",
+  "mutations": [
+    {"name":"ground_boundary_inclusive","old":"road.z < pedphys::Round24","new":"road.z <= pedphys::Round24"},
+    {"name":"engine_fire_starts_after_225","old":"vehicle.damage->GetEngineStatus() >= 225","new":"vehicle.damage->GetEngineStatus() > 225"},
+    {"name":"disabled_pad_suppresses_vehicle_fire","old":")) || vehicle.onFire || engineFire)","new":")) || (pad.disablePlayerControls == 0 && (vehicle.onFire || engineFire)))"},
+    {"name":"clone_inherits_finished_state","old":"if (copy) InitializeCarCloseOutside(*copy, task.targetVehicle, task.door, task.lineUpUtility, services);","new":"if (copy) { InitializeCarCloseOutside(*copy, task.targetVehicle, task.door, task.lineUpUtility, services); copy->finished = task.finished; }"},
+    {"name":"turn_nudge_loses_z_component","old":"vehicle.turnSpeed.z = vehicle.turnSpeed.z + 0.001f;","new":"(void)vehicle.turnSpeed.z;"}
+  ]
+}
