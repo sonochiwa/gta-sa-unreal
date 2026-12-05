@@ -12,6 +12,7 @@
 #include <span>
 #include <cstdint>
 #include <functional>
+#include <optional>
 #include <vector>
 
 // Taking a car that has somebody in it, from the gta_sa.exe 1.0 US disassembly (gta-reversed as
@@ -21,6 +22,50 @@
 // the ped pulled out does next (CEventHandler::ComputeDraggedOutCarResponse).
 // docs/notes/carjack.ru.md.
 namespace sa {
+struct AutoPilot;
+struct CarSetTaskReference {
+    std::optional<std::uint32_t> parentTask, vehicle;
+};
+struct CarSlowDraggedOutTask {
+    CarSetTaskReference reference;
+    std::int32_t door{};
+};
+struct CarTempActionTask {
+    CarSetTaskReference reference;
+    std::int32_t action{};
+    std::uint32_t durationMs{};
+};
+struct CarSetTaskServices {
+    // Stable-state handles and reference callbacks follow WaitPedOutCarServices.
+    std::function<void(CarSetTaskReference&)> registerReference, unregisterReference;
+    std::function<CarSlowDraggedOutTask*()> allocateSlowTask;
+    std::function<CarTempActionTask*()> allocateTempTask;
+    std::function<AutoPilot&(std::uint32_t)> pilot;
+};
+// The caller owns the CarDrive base implementation and its animation/IK state.
+// These are gameplay delegates, not host-service substitutions for the native oracle.
+struct CarTempActionDrive {
+    std::function<void(CarSetTaskReference&, std::optional<std::uint32_t>)> initialize;
+    std::function<void(CarSetTaskReference&)> destroy;
+    std::function<bool(CarSetTaskReference&)> process;
+    std::function<bool(CarSetTaskReference&, std::int32_t, const void* event)> makeAbortable;
+};
+SA_CORE_API void InitializeCarSlowDraggedOut(CarSlowDraggedOutTask&, std::optional<std::uint32_t> vehicle,
+    std::int32_t door, const CarSetTaskServices&);
+SA_CORE_API void DestroyCarSlowDraggedOut(CarSlowDraggedOutTask&, const CarSetTaskServices&);
+SA_CORE_API CarSlowDraggedOutTask* CloneCarSlowDraggedOut(const CarSlowDraggedOutTask&, const CarSetTaskServices&);
+SA_CORE_API std::int32_t CarSlowDraggedOutTaskType();
+SA_CORE_API bool MakeCarSlowDraggedOutAbortable();
+SA_CORE_API void InitializeCarTempAction(CarTempActionTask&, std::optional<std::uint32_t> vehicle,
+    std::int32_t action, std::uint32_t durationMs, const CarTempActionDrive&);
+SA_CORE_API void DestroyCarTempAction(CarTempActionTask&, const CarTempActionDrive&);
+SA_CORE_API CarTempActionTask* CloneCarTempAction(const CarTempActionTask&, const CarTempActionDrive&,
+    const CarSetTaskServices&);
+SA_CORE_API std::int32_t CarTempActionTaskType();
+SA_CORE_API bool MakeCarTempActionAbortable(CarTempActionTask&, std::int32_t priority, std::uint32_t nowMs,
+    const CarTempActionDrive&, const CarSetTaskServices&, const void* event = nullptr);
+SA_CORE_API bool ProcessCarTempAction(CarTempActionTask&, std::optional<std::uint32_t> pedVehicle,
+    std::uint32_t nowMs, const CarTempActionDrive&, const CarSetTaskServices&);
 
 // The door nodes of CCarEnterExit (eCarNodes of an automobile; 18 is the bike's jump-on).
 namespace car_door {
