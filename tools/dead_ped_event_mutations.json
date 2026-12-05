@@ -1,0 +1,30 @@
+{
+  "file": "Source/SaGameCore/Private/DeadPedEvent.cpp",
+  "mutations": [
+    {
+      "name": "drowned_flag_replaces_physical_water_state",
+      "old": "if (subject.inWater) { return false; }",
+      "new": "if (drowned_!=0) { return false; }"
+    },
+    {
+      "name": "distance_ignores_vertical_axis",
+      "old": "const double squared=Round24(Round24(Round24(dz*dz)+Round24(dy*dy))+Round24(dx*dx));",
+      "new": "const double squared=Round24(Round24(dy*dy)+Round24(dx*dx));"
+    },
+    {
+      "name": "stealth_dot_evaluated_in_reverse_order",
+      "old": "const double dot=Round24(Round24(Round24(dz*forward.z)+Round24(dy*forward.y))+Round24(dx*forward.x));",
+      "new": "const double dot=Round24(Round24(Round24(dx*forward.x)+Round24(dy*forward.y))+Round24(dz*forward.z));"
+    },
+    {
+      "name": "normal_notice_boundary_becomes_inclusive",
+      "old": "return distance<normalSquared;",
+      "new": "return distance<=normalSquared;"
+    },
+    {
+      "name": "clone_keeps_runtime_response",
+      "old": "if (allocate) { return allocate(references_,deadPed_,drowned_,timeOfDeath_); }",
+      "new": "if (allocate) { auto clone=allocate(references_,deadPed_,drowned_,timeOfDeath_); if (clone) { clone->response=response; } return clone; }"
+    }
+  ]
+}
