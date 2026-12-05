@@ -6,6 +6,7 @@
 #include "PedCombatInternal.h"
 #include "PedReactionInternal.h"
 #include "RemoveBodyPart.h"
+#include "WaterBikeEvents.h"
 
 #include <algorithm>
 #include <limits>
@@ -550,9 +551,10 @@ void PedIntelligence::HandleEvents(PedJumpContext& c, Frame& f) {
         if (e.kind == Kind::Damage) {
             affects = DamageAffectsPed(c.ped, e.event, e.world);
         } else if (e.kind == Kind::InWater) {
-            // CEventInWater::AffectsPed (0x4B1450): alive, and for other peds not in water already.
-            const bool inWaterTask = ActiveTree() && ActiveTree()->Type() == task_type::ComplexInWater;
-            affects = (jumptask::IsPlayer(c.ped) || !inWaterTask) && c.ped.pedState != 0x36 && c.ped.pedState != 0x37;
+            // CEventInWater::AffectsPed (0x4B13D0), shared with its executable comparison.
+            const PedJumpTask* active = ActiveTree();
+            affects = InWaterAffectsPed(c.ped.pedState != 0x36 && c.ped.pedState != 0x37,
+                                       jumptask::IsPlayer(c.ped), active ? active->Type() : -1);
         } else if (e.kind == Kind::Reaction) {
             affects = ReactionAffectsPed(c, e.reaction);
         } else {

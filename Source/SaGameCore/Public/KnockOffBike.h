@@ -42,6 +42,10 @@ struct KnockOffBikeEvent {
     bool victimDriver{};                  // +0x35 bit 0
     bool forceKnockOff{};                 // +0x35 bit 1
     std::uint8_t type{};                  // +0x36, knock_off_type
+    std::uint32_t vehicle{}, draggingPed{}; // opaque host handles, zero is null
+    std::uint8_t exitDoor{};
+    std::int32_t timeActive{};
+    bool persistent{};
 };
 
 // CPed::GetLocalDirection (0x5DEF60): the quarter (0 front, 1 left, 2 back, 3 right) a 2D
