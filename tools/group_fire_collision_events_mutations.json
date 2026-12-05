@@ -1,0 +1,45 @@
+{
+  "file": "Source/SaGameCore/Private/GroupFireCollisionEvents.cpp",
+  "mutations": [
+    {
+      "name": "omit seventh group follower",
+      "old": "for (const auto& follower : group.followers) {",
+      "new": "for (std::size_t i=0;i<6;++i) { const auto& follower=group.followers[i];"
+    },
+    {
+      "name": "reverse passenger task lookup order",
+      "old": "if (services.findTask(follower.ped,0x2BC)) { return true; }\n        if (services.findTask(follower.ped,0x2CE)) { return true; }",
+      "new": "if (services.findTask(follower.ped,0x2CE)) { return true; }\n        if (services.findTask(follower.ped,0x2BC)) { return true; }"
+    },
+    {
+      "name": "trust vehicle pointer without in-vehicle flag",
+      "old": "follower.vehicle && follower.inVehicle && follower.vehicle==group.leaderVehicle",
+      "new": "follower.vehicle && follower.vehicle==group.leaderVehicle"
+    },
+    {
+      "name": "use player fire task for active slot",
+      "old": "active && *active==250",
+      "new": "active && *active==255"
+    },
+    {
+      "name": "query secondary task before active task",
+      "old": "const auto active=services.activeTaskType(ped);\n    if (active && *active==250) { return false; }\n    const auto secondary=services.secondaryPartialAnimTaskType(ped);\n    if (secondary && *secondary==255) { return false; }",
+      "new": "const auto secondary=services.secondaryPartialAnimTaskType(ped);\n    if (secondary && *secondary==255) { return false; }\n    const auto active=services.activeTaskType(ped);\n    if (active && *active==250) { return false; }"
+    },
+    {
+      "name": "exclude age zero for lean event without ped",
+      "old": "event.persistent || event.accumulatedTime<=0",
+      "new": "event.persistent || event.accumulatedTime<0"
+    },
+    {
+      "name": "keep collision move state as 32 bits",
+      "old": "event.payload.moveState=std::bit_cast<std::int16_t>(static_cast<std::uint16_t>(payload.moveState));",
+      "new": "event.payload.moveState=payload.moveState;"
+    },
+    {
+      "name": "register collision reference before narrowing payload",
+      "old": "event.payload.moveState=std::bit_cast<std::int16_t>(static_cast<std::uint16_t>(payload.moveState));\n    if (HasReference(kind) && event.payload.source) { services.registerReference(event.payload.source); }",
+      "new": "if (HasReference(kind) && event.payload.source) { services.registerReference(event.payload.source); }\n    event.payload.moveState=std::bit_cast<std::int16_t>(static_cast<std::uint16_t>(payload.moveState));"
+    }
+  ]
+}
