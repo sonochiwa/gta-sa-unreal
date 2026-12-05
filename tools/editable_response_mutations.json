@@ -1,0 +1,45 @@
+{
+  "file": "Source/SaGameCore/Private/EditableResponse.cpp",
+  "mutations": [
+    {
+      "name": "Clone must reset base event fields",
+      "old": "    copy->taskType = event.taskType;",
+      "new": "    copy->timeActive = event.timeActive;\n    copy->valid = event.valid;\n    copy->taskType = event.taskType;"
+    },
+    {
+      "name": "Predicate precedes witnessed-byte guard",
+      "old": "s.ped(actor).inVehicle && s.doInformOccupants(event, actor) && event.witnessedFirstHand",
+      "new": "s.ped(actor).inVehicle && event.witnessedFirstHand && s.doInformOccupants(event, actor)"
+    },
+    {
+      "name": "Vehicle delivery releases its temporary copy",
+      "old": "                s.addEvent(target, *copy, false);\n                s.destroy(copy);",
+      "new": "                s.addEvent(target, *copy, false);"
+    },
+    {
+      "name": "Passenger count remains live after callbacks",
+      "old": "        for (std::uint32_t i = 0; i < vehicle.maxPassengers; ++i)",
+      "new": "        const auto count = vehicle.maxPassengers;\n        for (std::uint32_t i = 0; i < count; ++i)"
+    },
+    {
+      "name": "Friend radius is strict",
+      "old": "Round24(zx + Round24(y * y)) < Round24(static_cast<double>(distance) * distance)",
+      "new": "Round24(zx + Round24(y * y)) <= Round24(static_cast<double>(distance) * distance)"
+    },
+    {
+      "name": "Distance retains x87 exponent range",
+      "old": "Round24(zx + Round24(y * y)) < Round24(static_cast<double>(distance) * distance)",
+      "new": "static_cast<float>(Round24(zx + Round24(y * y))) < static_cast<float>(Round24(static_cast<double>(distance) * distance))"
+    },
+    {
+      "name": "Player uses the target respect mask",
+      "old": "(other.respectMask & PedTypes::GetPedFlag(ped.type)) != 0",
+      "new": "(respect & PedTypes::GetPedFlag(other.type)) != 0"
+    },
+    {
+      "name": "Player followers are valid representatives",
+      "old": "        representative = s.groupMember(group, i);",
+      "new": "        { representative = s.groupMember(group, i);\n          if (representative && IsPlayer(s.ped(representative).type)) representative = 0; }"
+    }
+  ]
+}
