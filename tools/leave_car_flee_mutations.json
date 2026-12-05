@@ -1,0 +1,45 @@
+{
+  "file": "Source/SaGameCore/Private/LeaveCarFlee.cpp",
+  "mutations": [
+    {
+      "name": "preserve wait flag in clone",
+      "old": "config.waitUntilSlowed=false;",
+      "new": "config.waitUntilSlowed=state.config.waitUntilSlowed;"
+    },
+    {
+      "name": "disable forced leave",
+      "old": "s.initializeLeave(task,state.config,true)",
+      "new": "s.initializeLeave(task,state.config,false)"
+    },
+    {
+      "name": "query target position before allocation succeeds",
+      "old": "const auto task=s.allocateTask(LeaveCarFleeKind::SmartFlee);\n        if (task) {\n            const auto point=state.config.waitUntilSlowed?s.position(state.config.vehicle):state.config.point;",
+      "new": "const auto point=state.config.waitUntilSlowed?s.position(state.config.vehicle):state.config.point;\n        const auto task=s.allocateTask(LeaveCarFleeKind::SmartFlee);\n        if (task) {"
+    },
+    {
+      "name": "reverse boat offset direction",
+      "old": "vehicle.radius)*-2.0f",
+      "new": "vehicle.radius)*2.0f"
+    },
+    {
+      "name": "store boat z product in float",
+      "old": "const double z=Round24(static_cast<double>(vehicle.forward.z)*scale);",
+      "new": "const float z=static_cast<float>(Round24(static_cast<double>(vehicle.forward.z)*scale));"
+    },
+    {
+      "name": "use wrong boat base type",
+      "old": "vehicle.baseType==5",
+      "new": "vehicle.baseType==4"
+    },
+    {
+      "name": "walk instead of run to boat point",
+      "old": "s.initializeGoTo(task,6,",
+      "new": "s.initializeGoTo(task,4,"
+    },
+    {
+      "name": "force replacement default task",
+      "old": "s.setDefault(ped,wander,4,false)",
+      "new": "s.setDefault(ped,wander,4,true)"
+    }
+  ]
+}
