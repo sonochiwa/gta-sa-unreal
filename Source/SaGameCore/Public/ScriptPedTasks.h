@@ -108,7 +108,7 @@ public:
     // CRunningScript::GivePedScriptedTask: the task replaces whatever the ped did.
     void Give(const ScriptPedTask& task, std::uint32_t timeMs);
     // PERFORM_SEQUENCE_TASK (0x0618): the sequence's tasks one after another (from the start
-    // again when it repeats).
+    // again when it repeats). Recipes hold at most ScriptTaskSequences::kTasks tasks.
     void GiveSequence(const ScriptTaskSequences::Sequence& sequence, std::uint32_t timeMs);
     // CLEAR_CHAR_TASKS / ..._IMMEDIATELY: no task and no record.
     void Clear();
@@ -132,6 +132,7 @@ private:
     std::vector<ScriptPedTask> tasks_;
     bool sequence_{}, repeat_{};
     std::int32_t index_{-1};
+    std::int32_t repeatProgress_{};
     std::int32_t command_{-1};
     std::uint32_t given_{}, start_{};
 };
