@@ -1578,6 +1578,7 @@ bool ASaBootstrapGameMode::UpdatePedCarTask()
     sa::Vector3 Door = sa::GetPositionToOpenCarDoor(CarDoorVehicleOf(*Vehicle, Session), Session.Door);
     const bool bRightDoor = Session.Door == sa::car_door::RightFront;
     const int32 Side = bRightDoor ? 1 : 0; // the RHS anim follows each LHS one
+    const std::int32_t CloseInsideAnim = sa::CloseDoorInsideAnimId(bRightDoor ? sa::car_door::RightFront : sa::car_door::LeftFront, sa::car_anim::CloseDoorLhs + Side);
     const float CarHeading = HeadingOf(Car.matrix);
     // The StartAnim blend deltas: CTaskSimpleCarAlign (0x64AC00), CTaskSimpleCarOpenDoorFromOutside
     // (0x64AD90) and CTaskSimpleCarGetIn (0x64B2D0) blend in at 4; CTaskSimpleCarSlowDragPedOut
@@ -2207,14 +2208,14 @@ bool ASaBootstrapGameMode::UpdatePedCarTask()
             {
                 // CTaskSimpleCarGetIn's end: CCarEnterExit::MakeUndraggedPassengerPedsLeaveCar.
                 StartPassengersLeaving();
-                Begin(ESaCarTask::CloseDoor, sa::car_anim::CloseDoorLhs + Side);
+                Begin(ESaCarTask::CloseDoor, CloseInsideAnim);
             }
         }
         break;
     case ESaCarTask::CloseDoor:
-        LineUpPed(sa::car_anim::CloseDoorLhs + Side); // CTaskSimpleCarCloseDoorFromInside 0x6463F0
-        SetDoor(sa::CarDoorAnim::CloseDoorFromInside, sa::car_anim::CloseDoorLhs + Side);
-        if (AnimDone(PedClump, sa::car_anim::CloseDoorLhs + Side) && bRightDoor &&
+        LineUpPed(CloseInsideAnim); // CTaskSimpleCarCloseDoorFromInside 0x6463F0
+        SetDoor(sa::CarDoorAnim::CloseDoorFromInside, CloseInsideAnim);
+        if (AnimDone(PedClump, CloseInsideAnim) && bRightDoor &&
             (Car.handling.modelFlags & 0x200) == 0)
         {
             // Through the passenger door (0x63F69A): the driver is told to get out, the player
@@ -2226,7 +2227,7 @@ bool ASaBootstrapGameMode::UpdatePedCarTask()
             StartDriverLeaving();
             Begin(ESaCarTask::Shuffle, kCarShuffleAnim);
         }
-        else if (AnimDone(PedClump, sa::car_anim::CloseDoorLhs + Side))
+        else if (AnimDone(PedClump, CloseInsideAnim))
         {
             // CTaskSimpleCarSetPedInAsDriver: the ped leaves the world, the car takes the pad.
             PlayerInVehicle = true;

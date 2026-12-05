@@ -8,6 +8,10 @@
 // The parts of getting into and out of a car that are data and geometry, from the gta_sa.exe
 // 1.0 US disassembly (gta-reversed afbc26d7 as the map of names). docs/notes/vehicle-ingame.ru.md.
 namespace sa {
+// ComputeAnimID 0x646410: an unknown door keeps the caller's initial animation id.
+SA_CORE_API std::int32_t CloseDoorInsideAnimId(std::int32_t door, std::int32_t initialAnimId);
+SA_CORE_API void ComputeCloseDoorInsideAnimation(std::span<const VehicleAnimationGroup>, std::int32_t index,
+    std::int32_t door, std::int32_t& group, std::int32_t& anim);
 
 // The anims of the standard car anim group (stdcaramims, ped.ifp) the driver's door uses.
 namespace car_anim {
@@ -16,7 +20,7 @@ inline constexpr std::int32_t AlignLhs = 351, AlignRhs = 352, OpenLhs = 355, Ope
     CloseRhs = 381;
 }
 
-// The door anims of CVehicle::ProcessOpenDoor (0x6DF3F0) and the in/out timing each reads
+// The door anims of CVehicle::ProcessOpenDoor (0x6D56C0) and the in/out timing each reads
 // (CVehicleAnimGroup timings, the handling.cfg '^' line: start, end pairs).
 enum class CarDoorAnim {
     Open,                // CAR_open_*: OPEN_START, opens between the pair
