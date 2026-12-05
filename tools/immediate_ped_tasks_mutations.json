@@ -1,0 +1,8 @@
+{
+  "file": "Source/SaGameCore/Private/ImmediatePedTasks.cpp",
+  "mutations": [
+    {"name":"clone inherits parent ownership", "old":"    if (clone) InitializeAutoDriver(*clone, source.vehicle, services);", "new":"    if (clone) { InitializeAutoDriver(*clone, source.vehicle, services); clone->parentTask = source.parentTask; }"},
+    {"name":"broken engine is enabled instead of disabled", "old":"(physics.vehicleLowerFlags & 0x200u) != 0", "new":"(physics.vehicleLowerFlags & 0x200u) == 0"},
+    {"name":"road join is omitted and leaves stale route state", "old":"    CarAIMission::JoinCarWithRoadSystem(paths, car, pilot, random);", "new":"    (void)paths; (void)car; (void)random;"}
+  ]
+}
