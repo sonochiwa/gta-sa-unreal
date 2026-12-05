@@ -158,6 +158,11 @@ struct VehicleCollisionEvent {
     std::int32_t moveState{pedmove::Walk}; // +0x30: GetMoveStateFromGoToTask (0x601D70)
     std::int16_t evadeType{};            // +0xE
     std::int8_t walkRoundDirection{};    // +0x31
+    std::uint16_t pieceType{};
+    Vector3 impactPosition{};
+    std::uint32_t vehicle{};             // opaque host handle, zero is null
+    std::int32_t timeActive{};
+    bool valid{};
 };
 
 // CEventVehicleCollision::AffectsPed (0x4B2EE0) for a vehicle without trailers (the port has none:
