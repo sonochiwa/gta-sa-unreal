@@ -1,0 +1,40 @@
+{
+  "file": "Source/SaGameCore/Private/DecisionMakerLifecycle.cpp",
+  "mutations": [
+    {
+      "name": "choose last empty response slot",
+      "old": "for (std::size_t i=0;i<6;++i) {",
+      "new": "for (std::size_t cursor=6;cursor>0;--cursor) { const auto i=cursor-1;"
+    },
+    {
+      "name": "test invalid task marker instead of TASK_NONE in HasResponse",
+      "old": "if (task!=200)",
+      "new": "if (task!=-1)"
+    },
+    {
+      "name": "clamp negative probabilities instead of wrapping low byte",
+      "old": "d < -9223372036854775808.0",
+      "new": "d < 0.0"
+    },
+    {
+      "name": "reset ped owners in forward instead of pool reverse order",
+      "old": "owners.peds[i-1]",
+      "new": "owners.peds[owners.peds.size()-i]"
+    },
+    {
+      "name": "zero-extend signed stats default type",
+      "old": "owners.setPed(ped.handle,ped.statsDefault)",
+      "new": "owners.setPed(ped.handle,static_cast<std::uint8_t>(ped.statsDefault))"
+    },
+    {
+      "name": "restart only last five mission allocation slots",
+      "old": "for (std::int32_t i=10;i<20;++i)",
+      "new": "for (std::int32_t i=15;i<20;++i)"
+    },
+    {
+      "name": "swap mission and random group default makers",
+      "old": "mission?defaultMissionGroup:defaultRandomGroup",
+      "new": "mission?defaultRandomGroup:defaultMissionGroup"
+    }
+  ]
+}
