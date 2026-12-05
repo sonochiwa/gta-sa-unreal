@@ -1,0 +1,40 @@
+{
+  "file": "Source/SaGameCore/Private/TaskSequenceExecution.cpp",
+  "mutations": [
+    {
+      "name": "swap ambient and mission halves",
+      "old": "const std::int32_t first = mission ? 32 : 0;",
+      "new": "const std::int32_t first = mission ? 0 : 32;"
+    },
+    {
+      "name": "test the second task instead of IsEmpty",
+      "old": "!pool.sequences[i].tasks[0]",
+      "new": "!pool.sequences[i].tasks[1]"
+    },
+    {
+      "name": "clear an owned slot before destruction",
+      "old": "if (task) { services.destroyTask(task); }\n        task = 0;",
+      "new": "const auto previous = task;\n        task = 0;\n        if (previous) { services.destroyTask(previous); }"
+    },
+    {
+      "name": "copy clone repeat progress",
+      "old": "task.nestedProgress = source.nestedProgress;",
+      "new": "task.nestedProgress = source.nestedProgress;\n    task.repeatProgress = source.repeatProgress;"
+    },
+    {
+      "name": "reject negative nested progress other than minus one",
+      "old": "task.nestedProgress != -1 && child",
+      "new": "task.nestedProgress >= 0 && child"
+    },
+    {
+      "name": "use greater-or-equal repeat stop",
+      "old": "task.repeatProgress == sequence.repeatMode",
+      "new": "task.repeatProgress >= sequence.repeatMode"
+    },
+    {
+      "name": "ignore damage add-to-event-group flag",
+      "old": "event.type == 9 && event.healthZero && event.addToEventGroup",
+      "new": "event.type == 9 && event.healthZero"
+    }
+  ]
+}
