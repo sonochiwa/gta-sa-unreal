@@ -1,0 +1,45 @@
+{
+  "file": "Source/SaGameCore/Private/AttractorQueueTasks.cpp",
+  "mutations": [
+    {
+      "name": "return queue head instead of tail",
+      "old": "state.arrived.empty()?0:state.arrived.back()",
+      "new": "state.arrived.empty()?0:state.arrived.front()"
+    },
+    {
+      "name": "remove pending task again after it was already issued",
+      "old": "if (!pair.usedTask) { EraseFirst(pending.tasks,task); }",
+      "new": "EraseFirst(pending.tasks,task);"
+    },
+    {
+      "name": "erase all duplicates instead of first occurrence",
+      "old": "const auto it=std::find(values.begin(),values.end(),value);\n    if (it!=values.end()) { values.erase(it); }",
+      "new": "std::erase(values,value);"
+    },
+    {
+      "name": "delete a used task when replacing it",
+      "old": "if (!pair.usedTask && pair.task) {",
+      "new": "if (pair.task) {"
+    },
+    {
+      "name": "delete before removing task from shared pending list",
+      "old": "EraseFirst(pending.tasks,pair.task);\n            // Read the pair again, as the executable does immediately before virtual delete.\n            if (pair.task) { services.deleteTask(pair.task,pair); }",
+      "new": "if (pair.task) { services.deleteTask(pair.task,pair); }\n            EraseFirst(pending.tasks,pair.task);"
+    },
+    {
+      "name": "keep ped task pair while deregistering",
+      "old": "ErasePedPair(state,ped);",
+      "new": "if (state.pairs.empty()) { ErasePedPair(state,ped); }"
+    },
+    {
+      "name": "assign waiting peds the previous arrived count",
+      "old": "request.slot=static_cast<std::int32_t>(state.arrived.size());",
+      "new": "request.slot=static_cast<std::int32_t>(state.arrived.size())-1;"
+    },
+    {
+      "name": "use shelter type instead of scripted type for paired task",
+      "old": "services.type()==7",
+      "new": "services.type()==4"
+    }
+  ]
+}
