@@ -1,0 +1,25 @@
+{
+  "file": "Source/SaGameCore/Private/ScriptRuntimeExtras.cpp",
+  "mutations": [
+    {
+      "name": "choose first free resource slot",
+      "old": "if (entry.type==0) { free=&entry; }",
+      "new": "if (entry.type==0 && !free) { free=&entry; }"
+    },
+    {
+      "name": "remove first matching owner instead of last",
+      "old": "if (entry.owner==owner) { found=&entry; }",
+      "new": "if (entry.owner==owner) { if (!found) { found=&entry; } }"
+    },
+    {
+      "name": "truncate resource type before comparison",
+      "old": "if (entry.index==index && entry.type==type) { return true; }",
+      "new": "if (entry.index==index && entry.type==static_cast<std::uint16_t>(type)) { return true; }"
+    },
+    {
+      "name": "query position before validating searchlight handle",
+      "old": "if (index<0) { return false; }\n    const auto position=services.position(entity);",
+      "new": "const auto position=services.position(entity);\n    if (index<0) { return false; }"
+    }
+  ]
+}

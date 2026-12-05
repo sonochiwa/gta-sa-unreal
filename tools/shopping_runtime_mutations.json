@@ -1,0 +1,15 @@
+{
+  "file": "Source/SaGameCore/Private/Shopping.cpp",
+  "mutations": [
+    {
+      "name": "drop tenfold respect and sex appeal change",
+      "old": "static_cast<std::uint32_t>(change)*10u",
+      "new": "static_cast<std::uint32_t>(change)*1u"
+    },
+    {
+      "name": "ignore every negative stat instead of only minus one",
+      "old": "if (stat==-1) { return; }",
+      "new": "if (stat<0) { return; }"
+    }
+  ]
+}
