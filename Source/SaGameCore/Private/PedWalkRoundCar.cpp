@@ -157,7 +157,7 @@ float WalkRoundCar::ComputeRouteRoundBigCar(const Vector3& p, const Entity& car,
 WalkRoundCar::SubTask WalkRoundCar::CreateFirstSubTask(const Vector3& p, const Vector3& forward, const Entity& car,
                                                        bool bigCar, std::uint32_t now, const LineOfSight& lineOfSight) {
     route.count = 0;
-    const float outside = bigCar ? ComputeRouteRoundBigCar(p, car, lineOfSight) : ComputeRouteRoundSmallCar(p, car, lineOfSight);
+    const float outside = ComputeRoute(p, car, bigCar, lineOfSight);
     if (route.count == 0) {
         subTask = SubTask::None;
         return subTask;
