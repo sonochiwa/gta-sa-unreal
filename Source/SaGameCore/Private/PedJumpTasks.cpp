@@ -9,11 +9,11 @@ constexpr std::uint32_t kInTheAir = PedFlag::kIsInTheAir;
 
 }
 
-Task* LastOf(Task* task) {
+Task* LastOf(Task* task) { // CTaskManager::GetLastTaskOf (0x681970 / 0x681A00)
     Task* last = task;
     while (task) {
         last = task;
-        task = task->IsSimple() ? nullptr : static_cast<Complex*>(task)->sub.get();
+        task = task->GetSubTask();
     }
     return last;
 }

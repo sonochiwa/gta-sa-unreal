@@ -39,6 +39,8 @@ struct Task {
     virtual std::int32_t Type() const = 0;
     virtual bool IsSimple() const = 0;
     virtual bool MakeAbortable(Context& c, int priority, const Event* event) = 0;
+    virtual Task* GetSubTask() const { return nullptr; } // CTaskSimple::GetSubTask
+    virtual void StopTimer(const Event*) {} // CTask::StopTimer (0x421180)
     Complex* parent{};
 };
 
@@ -48,6 +50,7 @@ struct Simple : Task {
 };
 
 struct Complex : Task {
+    Task* GetSubTask() const override { return sub.get(); }
     bool IsSimple() const override { return false; }
     virtual std::unique_ptr<Task> CreateNextSubTask(Context& c) = 0;
     virtual std::unique_ptr<Task> CreateFirstSubTask(Context& c) = 0;
