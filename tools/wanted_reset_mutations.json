@@ -1,0 +1,10 @@
+{
+  "file": "Source/SaGameCore/Private/Wanted.cpp",
+  "mutations": [
+    {
+      "name": "restore former Initialise state replacement",
+      "old": "void WantedInitialise(WantedState& wanted)\n{\n    wanted.chaosLevel = 0;\n    wanted.chaosLevelBeforeParole = 0;\n    wanted.lastTimeWantedDecreased = 0;\n    wanted.lastTimeWantedLevelChanged = 0;\n    wanted.timeOfParole = 0;\n    wanted.multiplier = 1.0f;\n    wanted.numCopsInPursuit = 0;\n    wanted.maxCopsInPursuit = 0;\n    wanted.maxCopCarsInPursuit = 0;\n    wanted.chanceOnRoadBlock = 0;\n    wanted.policeBackOff = false;\n    wanted.policeBackOffGarage = false;\n    wanted.everybodyBackOff = false;\n    wanted.swatRequired = false;\n    wanted.fbiRequired = false;\n    wanted.armyRequired = false;\n    wanted.timeCounting = false;\n    wanted.leavePlayerAlone = false;\n    wanted.wantedLevel = 0;\n    wanted.wantedLevelBeforeParole = 0;\n    wanted.copsInPursuit.fill(0);\n    for (auto& crime : wanted.crimes) { crime.type = 0; }\n}",
+      "new": "void WantedInitialise(WantedState& wanted)\n{\n    const bool leave = wanted.leavePlayerAlone;\n    wanted = WantedState{};\n    wanted.leavePlayerAlone = leave;\n}"
+    }
+  ]
+}

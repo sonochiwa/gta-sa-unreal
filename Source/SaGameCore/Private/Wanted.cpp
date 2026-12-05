@@ -100,13 +100,47 @@ float DistanceSquaredZXY(const float a[3], const float b[3])  // 0x5628E5: (dz2 
 // The displacement loop of SetPursuitCop and RemoveExcessPursuitCops is declared below.
 }  // namespace
 
-// 0x562390. The cop list is cleared too.
+// 0x562390. Adapted from gtasa-pc-matching, Game/Core/Wanted.cpp (GPL-3.0).
+// Clears the cop list and crime types, but keeps chase counters and inactive crime payloads.
 void WantedInitialise(WantedState& wanted)
 {
-    const bool leave = wanted.leavePlayerAlone;  // Initialise does not touch +0x298
-    wanted = WantedState{};
-    wanted.leavePlayerAlone = leave;
+    wanted.chaosLevel = 0;
+    wanted.chaosLevelBeforeParole = 0;
+    wanted.lastTimeWantedDecreased = 0;
+    wanted.lastTimeWantedLevelChanged = 0;
+    wanted.timeOfParole = 0;
+    wanted.multiplier = 1.0f;
+    wanted.numCopsInPursuit = 0;
+    wanted.maxCopsInPursuit = 0;
+    wanted.maxCopCarsInPursuit = 0;
+    wanted.chanceOnRoadBlock = 0;
+    wanted.policeBackOff = false;
+    wanted.policeBackOffGarage = false;
+    wanted.everybodyBackOff = false;
+    wanted.swatRequired = false;
+    wanted.fbiRequired = false;
+    wanted.armyRequired = false;
+    wanted.timeCounting = false;
+    wanted.leavePlayerAlone = false;
+    wanted.wantedLevel = 0;
+    wanted.wantedLevelBeforeParole = 0;
+    wanted.copsInPursuit.fill(0);
+    for (auto& crime : wanted.crimes) { crime.type = 0; }
 }
+
+// These three entry points are adapted from Almamu/gtasa-pc-matching (GPL-3.0),
+// src/Game/Core/Wanted.cpp; revision and exe checks: docs/notes/set_pieces.ru.md.
+// 0x561F30: signed SETGE, including out-of-range levels.
+bool WantedAreMiamiViceRequired(const WantedState& wanted)
+{
+    return wanted.wantedLevel >= 3;
+}
+
+// 0x561FD0 is RET; despite its name it does not clear the list.
+void WantedResetPolicePursuit(WantedState&) {}
+
+// 0x562400 jumps to Initialise; ResetPolicePursuit was optimised away.
+void WantedReset(WantedState& wanted) { WantedInitialise(wanted); }
 
 bool WantedPoliceBackOff(const WantedState& wanted)
 {

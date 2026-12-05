@@ -112,6 +112,9 @@ struct PresenceVehicle {
 };
 
 SA_CORE_API void WantedInitialise(WantedState& wanted);                           // 0x562390
+SA_CORE_API bool WantedAreMiamiViceRequired(const WantedState& wanted); // 0x561F30
+SA_CORE_API void WantedResetPolicePursuit(WantedState& wanted); // 0x561FD0, native no-op
+SA_CORE_API void WantedReset(WantedState& wanted); // 0x562400
 SA_CORE_API void WantedUpdateWantedLevel(WantedState& wanted, const WantedLimits& limits,
                                          const WantedWorld& world, WantedEvents& events);  // 0x561C90
 SA_CORE_API void WantedSetMaximumWantedLevel(WantedLimits& limits, std::int32_t level); // 0x561E70

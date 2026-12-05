@@ -1,0 +1,30 @@
+{
+  "file": "Source/SaGameCore/Private/SetPieces.cpp",
+  "mutations": [
+    {
+      "name": "round coordinates instead of truncating",
+      "old": "static_cast<std::int64_t>(scaled)",
+      "new": "static_cast<std::int64_t>(std::round(scaled))"
+    },
+    {
+      "name": "swap generation2 and helper1",
+      "old": "order{4, 5, 8, 9, 6, 7, 10, 11}",
+      "new": "order{4, 5, 6, 7, 8, 9, 10, 11}"
+    },
+    {
+      "name": "round batch end upward",
+      "old": "i < (batch + 1) * state.count / 8",
+      "new": "i < ((batch + 1) * state.count + 7) / 8"
+    },
+    {
+      "name": "omit the last inactive save record",
+      "old": "i < state.pieces.size(); ++i) {\n        const auto& p",
+      "new": "i + 1 < state.pieces.size(); ++i) {\n        const auto& p"
+    },
+    {
+      "name": "clean reference before mission scan",
+      "old": "if (ped.createdBy == 2) { services.scanEntities(); }\n        if (closest) { services.cleanReference(closest); }",
+      "new": "if (closest) { services.cleanReference(closest); }\n        if (ped.createdBy == 2) { services.scanEntities(); }"
+    }
+  ]
+}
