@@ -1,0 +1,45 @@
+{
+  "file": "Source/SaGameCore/Private/UseScriptedBrain.cpp",
+  "mutations": [
+    {
+      "name": "clear store task before deleting it",
+      "old": "if (entry.task) { services.deleteTask(entry.task); }\n        entry.task=0;",
+      "new": "entry.task=0;\n        if (task) { services.deleteTask(task); }"
+    },
+    {
+      "name": "skip first ped match when its task is null",
+      "old": "if (entry.ped==ped) { return entry.task; }",
+      "new": "if (entry.ped==ped && entry.task) { return entry.task; }"
+    },
+    {
+      "name": "omit last brain store entry",
+      "old": "for (const auto& entry : store.entries) { if (entry.ped==ped) { return entry.task; } }",
+      "new": "for (std::size_t i=0;i<47;++i) { const auto& entry=store.entries[i];if (entry.ped==ped) { return entry.task; } }"
+    },
+    {
+      "name": "forget abort latch for use-effect command",
+      "old": "state.aborting=true;",
+      "new": "state.aborting=false;"
+    },
+    {
+      "name": "check finish-brain before clearing stored original",
+      "old": "ClearPerformed(state,store,services);\n    if (services.taskType(state.subTask)==1801) { return 0; }",
+      "new": "if (services.taskType(state.subTask)==1801) { return 0; }\n    ClearPerformed(state,store,services);"
+    },
+    {
+      "name": "use immediate instead of urgent replacement abort",
+      "old": "services.abortTask(state.subTask,ped,1,0)",
+      "new": "services.abortTask(state.subTask,ped,2,0)"
+    },
+    {
+      "name": "publish replacement before abort succeeds",
+      "old": "if (!services.abortTask(state.subTask,ped,1,0)) { return state.subTask; }",
+      "new": "state.performedTask=task;\n    if (!services.abortTask(state.subTask,ped,1,0)) { return state.subTask; }"
+    },
+    {
+      "name": "clone current scheduler state instead of constructing fresh",
+      "old": "if (copy) { InitializeScriptedBrainTask(*copy,state.name.data()); }",
+      "new": "if (copy) { *copy=state; }"
+    }
+  ]
+}
