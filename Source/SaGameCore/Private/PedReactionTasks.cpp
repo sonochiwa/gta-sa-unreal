@@ -682,13 +682,13 @@ std::unique_ptr<Task> EvasiveDiveAndGetUp::CreateFirstSubTask(Context&) {
     if (achieveHeading) {
         return std::make_unique<AchieveHeading>(std::atan2(-direction.x, direction.y), 2.0f);
     }
-    return std::make_unique<EvasiveDive>();
+    return std::make_unique<EvasiveDive>(vehicle);
 }
 
 std::unique_ptr<Task> EvasiveDiveAndGetUp::CreateNextSubTask(Context& c) {
     switch (sub->Type()) {
     case ped_task::AchieveHeading:
-        return std::make_unique<EvasiveDive>();
+        return std::make_unique<EvasiveDive>(vehicle);
     case ped_task::EvasiveDive:
         return std::make_unique<Pause>(unconsciousTime);
     case ped_task::Pause: {
