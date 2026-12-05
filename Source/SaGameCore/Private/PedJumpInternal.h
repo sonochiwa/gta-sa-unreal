@@ -211,6 +211,13 @@ struct SimpleDie : Simple {
     bool drown{}, drownStart{}; // CTaskSimpleDrown (0x2C bytes): m_bShouldExecute
 };
 
+struct SimpleDieInCar final : SimpleDie {
+    SimpleDieInCar(std::int32_t group, std::int32_t anim); // 0x62FC20
+    std::int32_t Type() const override; // 0x62FC60
+    std::unique_ptr<SimpleDieInCar> Clone(bool allocationAvailable=true) const; // 0x635EF0
+    bool ProcessPed(Context& c) override; // 0x6398F0: uses SimpleDie
+};
+
 // CTaskComplexDie (0x2C bytes) without the vehicle, drowning-in-car and fall-to-death branches.
 struct ComplexDie : Complex {
     ComplexDie(std::int32_t weapon, std::int32_t group, std::int32_t animId, float blendDelta, float speed) // 0x630040
