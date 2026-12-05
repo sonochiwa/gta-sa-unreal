@@ -1,6 +1,7 @@
 // The in-air event of CPedIntelligence::Process and the task slots the fall uses, from the
 // gta_sa.exe 1.0 US disassembly.
 #include "PedFall.h"
+#include "EventGroupQueue.h"
 
 #include "PedJumpInternal.h"
 #include "PedCombatInternal.h"
@@ -565,7 +566,7 @@ void PedIntelligence::HandleEvents(PedJumpContext& c, Frame& f) {
     }
     for (GroupEvent& e : group_) { // TickEvents
         if (e.timeActive != kRemoved) {
-            ++e.timeActive;
+            TickEventTime(e.timeActive);
         }
     }
     if (lastAborted != 0) {
