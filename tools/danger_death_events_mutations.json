@@ -1,0 +1,30 @@
+{
+  "file": "Source/SaGameCore/Private/DangerDeathEvents.cpp",
+  "mutations": [
+    {
+      "name": "danger_includes_vertical_distance",
+      "old": "const double distance=Round24(Round24(dx*dx)+Round24(dy*dy));",
+      "new": "const double distance=Round24(Round24(dx*dx)+Round24(dy*dy)+(static_cast<double>(a.z)-b.z)*(static_cast<double>(a.z)-b.z));"
+    },
+    {
+      "name": "radius_comparison_becomes_strict_and_ordered",
+      "old": "return !(distance>radiusSquared);",
+      "new": "return distance<radiusSquared;"
+    },
+    {
+      "name": "vehicle_driver_is_not_the_source",
+      "old": "if ((entity.type&7)==2 && entity.driver) { return entity.driver; }",
+      "new": "if ((entity.type&7)==2 && entity.driver) { return entity_; }"
+    },
+    {
+      "name": "radius_square_loses_x87_exponent_range",
+      "old": "const double radiusSquared=Round24(static_cast<double>(radius)*radius);",
+      "new": "const double radiusSquared=static_cast<float>(static_cast<double>(radius)*radius);"
+    },
+    {
+      "name": "death_clone_loses_original_timestamp",
+      "old": "clone.timeOfDeath=source.timeOfDeath;",
+      "new": "clone.timeOfDeath=0;"
+    }
+  ]
+}
