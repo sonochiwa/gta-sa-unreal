@@ -1,0 +1,45 @@
+{
+  "file": "Source/SaGameCore/Private/PedOnFire.cpp",
+  "mutations": [
+    {
+      "name": "Water uses touching-water instead of submerged flag",
+      "old": "c.ped.physicalFlags & PedPhysicalFlag::kSubmergedInWater",
+      "new": "c.ped.physicalFlags & PedPhysicalFlag::kTouchingWater"
+    },
+    {
+      "name": "Missing fire finishes despite child abort refusal",
+      "old": "if (c.fire == None) return world.AbortChild(task.subTask, c.ped) ? None : current;",
+      "new": "if (c.fire == None) return (static_cast<void>(world.AbortChild(task.subTask, c.ped)), None);"
+    },
+    {
+      "name": "Flee task incorrectly enables screaming",
+      "old": "request.safeDistance = 1000.0f;",
+      "new": "request.scream = true;\n        request.safeDistance = 1000.0f;"
+    },
+    {
+      "name": "Damage guard tests invulnerability instead of fireproof",
+      "old": "c.ped.physicalFlags & 0x80000u",
+      "new": "c.ped.physicalFlags & 0x400000u"
+    },
+    {
+      "name": "Death transition checks forceDeath instead of healthZero",
+      "old": "!damage.response.healthZero",
+      "new": "!damage.response.forceDeath"
+    },
+    {
+      "name": "Kill credit uses flamethrower instead of molotov",
+      "old": "entityStartedFire, 0x12);",
+      "new": "entityStartedFire, 0x25);"
+    },
+    {
+      "name": "Kill starter is cached before child allocation",
+      "old": "const auto next = CreateSubTask(Die, world);\n    // The EXE rereads the fire and starter after constructing the death task, even on allocation failure.\n    world.RegisterKill(c.ped, c.fires.fires[static_cast<std::size_t>(c.fire)].entityStartedFire, 0x12);",
+      "new": "const auto starter = c.fires.fires[static_cast<std::size_t>(c.fire)].entityStartedFire;\n    const auto next = CreateSubTask(Die, world);\n    world.RegisterKill(c.ped, starter, 0x12);"
+    },
+    {
+      "name": "Destructor loses child ownership cleanup",
+      "old": "if (task.subTask != None) world.DeleteChild(task.subTask);",
+      "new": "static_cast<void>(world);"
+    }
+  ]
+}
