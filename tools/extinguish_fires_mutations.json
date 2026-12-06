@@ -1,0 +1,30 @@
+{
+  "file": "Source/SaGameCore/Private/ExtinguishFires.cpp",
+  "mutations": [
+    {
+      "name": "Task rejects exactly 20 meters",
+      "old": "return distance > 20.0f * 20.0f ? None : fire;",
+      "new": "return distance >= 20.0f * 20.0f ? None : fire;"
+    },
+    {
+      "name": "Task changes squared-distance addition order",
+      "old": "const float zx = zz + xx;\n    const float distance = zx + yy;",
+      "new": "const float zx = xx + yy;\n    const float distance = zx + zz;"
+    },
+    {
+      "name": "Extinguisher weapon guard uses the wrong weapon",
+      "old": "c.activeWeapon == 0x2A",
+      "new": "c.activeWeapon == 0x29"
+    },
+    {
+      "name": "Retarget loses the parent fire update",
+      "old": "task.fire = fire;\n            world.RetargetGoTo",
+      "new": "world.RetargetGoTo"
+    },
+    {
+      "name": "Gun child abort refusal is ignored",
+      "old": "GetNearestFire(c) != task.fire && world.AbortChild(task.subTask)",
+      "new": "GetNearestFire(c) != task.fire && (static_cast<void>(world.AbortChild(task.subTask)), true)"
+    }
+  ]
+}
