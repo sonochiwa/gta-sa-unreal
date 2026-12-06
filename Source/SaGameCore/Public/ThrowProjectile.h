@@ -51,6 +51,8 @@ public:
     ~ThrowProjectileTask();
     ThrowProjectileTask(const ThrowProjectileTask&) = delete;
     ThrowProjectileTask& operator=(const ThrowProjectileTask&) = delete;
+    std::int32_t Type() const { return 1018; } // 0x61F6F0
+    std::unique_ptr<ThrowProjectileTask> Clone(std::uint32_t nowMs) const; // 0x623030: fresh throw state/time.
 
     // 0x62AF50: true when the task is over.
     bool ProcessPed(ThrowPed& ped, const AnimManager& anims, const WeaponInfoTable& weapons, std::uint32_t nowMs,
