@@ -1,0 +1,45 @@
+{
+  "file": "Source/SaGameCore/Private/EnterCarDriverTimed.cpp",
+  "mutations": [
+    {
+      "name": "Pause preserves unsigned remaining-time wrap",
+      "old": "        state.timer.interval -= s.now() - state.timer.start;",
+      "new": "        const auto elapsed = s.now() - state.timer.start;\n        state.timer.interval = state.timer.interval > elapsed ? state.timer.interval - elapsed : 0;"
+    },
+    {
+      "name": "Temporary events do not pause StopTimer",
+      "old": "    if (!s.temporaryEvent(event)) Pause(state, s);",
+      "new": "    if (s.temporaryEvent(event)) Pause(state, s);"
+    },
+    {
+      "name": "Urgent and immediate aborts both pause",
+      "old": "(priority == 1 || priority == 2)",
+      "new": "(priority == 2)"
+    },
+    {
+      "name": "Ped vehicle flag is read after child abort",
+      "old": "    if (!state.vehicle) return 0;\n    bool expired = false;\n    if (state.timer.started) {\n        if (state.timerStopped) {\n            state.timer.start = s.now();\n            state.timerStopped = false;\n        }\n        expired = state.timer.IsOutOfTime(s.now());\n    }\n    if (expired && s.abortChild(state.child, ped, 1, 0) && !s.pedInVehicle(ped) && !s.vehicleHasDriver(state.vehicle)) {\n        const auto task = s.allocate(EnterCarDriverAllocation::SetPedInAsDriver);\n        s.constructSetPedInAsDriver(task, state.vehicle);\n        s.setWarping(task);\n        return task;\n    }",
+      "new": "    if (!state.vehicle) return 0;\n    const bool wasInVehicle = s.pedInVehicle(ped);\n    bool expired = false;\n    if (state.timer.started) {\n        if (state.timerStopped) {\n            state.timer.start = s.now();\n            state.timerStopped = false;\n        }\n        expired = state.timer.IsOutOfTime(s.now());\n    }\n    if (expired && s.abortChild(state.child, ped, 1, 0) && !wasInVehicle && !s.vehicleHasDriver(state.vehicle)) {\n        const auto task = s.allocate(EnterCarDriverAllocation::SetPedInAsDriver);\n        s.constructSetPedInAsDriver(task, state.vehicle);\n        s.setWarping(task);\n        return task;\n    }"
+    },
+    {
+      "name": "Warp flag is set after driver constructor",
+      "old": "        s.setWarping(task);",
+      "new": "        static_cast<void>(task);"
+    },
+    {
+      "name": "First reads movement after child construction",
+      "old": "    s.constructEnterCar(task, state.vehicle);\n    s.setMoveState(task, state.moveState);",
+      "new": "    const auto movement = state.moveState;\n    s.constructEnterCar(task, state.vehicle);\n    s.setMoveState(task, movement);"
+    },
+    {
+      "name": "Clone resets the running timer",
+      "old": "    clone.moveState = state.moveState;",
+      "new": "    clone.moveState = state.moveState;\n    clone.timer = state.timer;\n    clone.timerStopped = state.timerStopped;"
+    },
+    {
+      "name": "Resume restarts at the live current time",
+      "old": "            state.timer.start = s.now();",
+      "new": "            state.timer.start = 0;"
+    }
+  ]
+}
