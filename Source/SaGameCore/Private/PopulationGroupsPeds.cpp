@@ -10,6 +10,8 @@ bool PopulationGroups::ArePedStatsCompatible(int first, int second) {
     if (excluded(first) || excluded(second)) return false;
     return (first != 18 && first != 24) || second == 18 || second == 24;
 }
+// CPopulation::IsSunbather (0x611760), with host-resolved model properties.
+// Almamu/gtasa-pc-matching, src/Game/Peds/Population.cpp (GPL-3.0).
 bool PopulationGroups::IsSunbather(const PopulationModel& model) {
     return model.pedStat == 38 || model.pedStat == 39;
 }

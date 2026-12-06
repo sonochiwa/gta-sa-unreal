@@ -1,0 +1,45 @@
+{
+  "file": "Source/SaGameCore/Private/PopulationHelpers.cpp",
+  "mutations": [
+    {
+      "name": "Count a ped twice instead of honoring its counted flag",
+      "old": "if (counted == adding) return;",
+      "new": "static_cast<void>(counted == adding);"
+    },
+    {
+      "name": "Clamp removal at zero instead of wrapping uint32",
+      "old": "if (counter) *counter += adding ? 1u : 0xFFFFFFFFu;",
+      "new": "if (counter && (adding || *counter != 0)) *counter += adding ? 1u : 0xFFFFFFFFu;"
+    },
+    {
+      "name": "Keep the full gang argument instead of its signed low word",
+      "old": "const auto index = std::bit_cast<std::int16_t>(static_cast<std::uint16_t>(gang));",
+      "new": "const auto index = gang;"
+    },
+    {
+      "name": "Allow restricted attractors at hour eight",
+      "old": "return hour > 8 && hour < 20;",
+      "new": "return hour >= 8 && hour < 20;"
+    },
+    {
+      "name": "Always choose a Freeway biker instead of preserving the no-driver third",
+      "old": "return choice == 0 ? 247 : choice == 1 ? 248 : -1;",
+      "new": "return choice == 0 ? 247 : 248;"
+    },
+    {
+      "name": "Drop the driver streaming force-load flag",
+      "old": "services.requestModel(model, 10u);",
+      "new": "services.requestModel(model, 2u);"
+    },
+    {
+      "name": "Release the texture dictionary before the model",
+      "old": "services.setModelDeletable(model);\n        services.setTxdDeletable(model);",
+      "new": "services.setTxdDeletable(model);\n        services.setModelDeletable(model);"
+    },
+    {
+      "name": "Requery the cab after a release callback changes its cached driver",
+      "old": "services.setTxdDeletable(model);",
+      "new": "services.setTxdDeletable(car == 420 || car == 438 ? services.defaultCabDriver() : model);"
+    }
+  ]
+}
