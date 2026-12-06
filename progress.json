@@ -1,1448 +1,688 @@
 {
- "generated": "2026-12-06 21:52",
- "commit": "8207414",
+ "generated": "2026-12-06",
  "coverage": {
   "total": 9218,
   "cited": 4810,
   "areas": [
    {
     "name": "Ped tasks (AI)",
-    "total": 2270,
-    "cited": 1183
+    "percent": 52.1
    },
    {
     "name": "Peds, vehicles, objects",
-    "total": 934,
-    "cited": 497
+    "percent": 53.2
    },
    {
     "name": "Audio",
-    "total": 770,
-    "cited": 397
+    "percent": 51.6
    },
    {
     "name": "Other game systems",
-    "total": 567,
-    "cited": 219
+    "percent": 38.6
    },
    {
     "name": "Peds and population",
-    "total": 536,
-    "cited": 349
+    "percent": 65.1
    },
    {
     "name": "Ped events",
-    "total": 434,
-    "cited": 329
+    "percent": 75.8
    },
    {
     "name": "Streaming and loading",
-    "total": 396,
-    "cited": 111
+    "percent": 28.0
    },
    {
     "name": "Traffic and vehicles",
-    "total": 347,
-    "cited": 182
+    "percent": 52.4
    },
    {
     "name": "World rendering",
-    "total": 334,
-    "cited": 163
+    "percent": 48.8
    },
    {
     "name": "HUD and menus",
-    "total": 288,
-    "cited": 155
+    "percent": 53.8
    },
    {
     "name": "Missions, saves, replays",
-    "total": 280,
-    "cited": 189
+    "percent": 67.5
    },
    {
     "name": "Effects",
-    "total": 267,
-    "cited": 101
+    "percent": 37.8
    },
    {
     "name": "World and game loop",
-    "total": 218,
-    "cited": 124
+    "percent": 56.9
    },
    {
     "name": "Input and cheats",
-    "total": 217,
-    "cited": 176
+    "percent": 81.1
    },
    {
     "name": "Model info",
-    "total": 204,
-    "cited": 33
+    "percent": 16.2
    },
    {
     "name": "Weapons and damage",
-    "total": 195,
-    "cited": 142
+    "percent": 72.8
    },
    {
     "name": "Camera",
-    "total": 183,
-    "cited": 76
+    "percent": 41.5
    },
    {
     "name": "Collision",
-    "total": 130,
-    "cited": 55
+    "percent": 42.3
    },
    {
     "name": "Animation",
-    "total": 128,
-    "cited": 48
+    "percent": 37.5
    },
    {
     "name": "Interiors",
-    "total": 117,
-    "cited": 3
+    "percent": 2.6
    },
    {
     "name": "Script commands",
-    "total": 113,
-    "cited": 57
+    "percent": 50.4
    },
    {
     "name": "Math and core",
-    "total": 100,
-    "cited": 88
+    "percent": 88.0
    },
    {
     "name": "Other",
-    "total": 62,
-    "cited": 62
+    "percent": 100.0
    },
    {
     "name": "Menus",
-    "total": 26,
-    "cited": 14
+    "percent": 53.8
    },
    {
     "name": "Ped attractors",
-    "total": 26,
-    "cited": 25
+    "percent": 96.2
    },
    {
     "name": "Decision makers",
-    "total": 23,
-    "cited": 23
+    "percent": 100.0
    },
    {
     "name": "Conversations",
-    "total": 18,
-    "cited": 0
+    "percent": 0.0
    },
    {
     "name": "Text",
-    "total": 18,
-    "cited": 4
+    "percent": 22.2
    },
    {
     "name": "Plants and grass",
-    "total": 17,
-    "cited": 5
+    "percent": 29.4
    }
-  ],
-  "complete_classes": [
-   {
-    "name": "Cheat",
-    "total": 72,
-    "cited": 72
-   },
-   {
-    "name": "GangWars",
-    "total": 35,
-    "cited": 35
-   },
-   {
-    "name": "Matrix",
-    "total": 33,
-    "cited": 33
-   },
-   {
-    "name": "Wanted",
-    "total": 33,
-    "cited": 33
-   },
-   {
-    "name": "Shopping",
-    "total": 30,
-    "cited": 30
-   },
-   {
-    "name": "VehicleRecording",
-    "total": 29,
-    "cited": 29
-   },
-   {
-    "name": "CullZones",
-    "total": 22,
-    "cited": 22
-   },
-   {
-    "name": "TaskSimpleUseGun",
-    "total": 21,
-    "cited": 21
-   },
-   {
-    "name": "IKChain",
-    "total": 20,
-    "cited": 20
-   },
-   {
-    "name": "TaskManager",
-    "total": 20,
-    "cited": 20
-   },
-   {
-    "name": "PedGroupMembership",
-    "total": 19,
-    "cited": 19
-   },
-   {
-    "name": "TagManager",
-    "total": 19,
-    "cited": 19
-   }
-  ],
-  "skipped_areas": [
-   "Memory",
-   "Pipelines",
-   "Plugins",
-   "Pools",
-   "RenderWare"
-  ],
-  "names_from": "7beed6d0"
+  ]
  },
- "checks": {
-  "oracles": 348,
-  "tests": 437
- },
- "scenarios": {
-  "count": 261,
-  "kinds": {
-   "logic": 179,
-   "visual": 76,
-   "perf": 6
-  },
-  "nightly": {
-   "date": "2026-12-02",
-   "run": 206,
-   "failed": 4
-  }
- },
- "bugs": {
-  "fixed": 253,
-  "partial": 5,
-  "open": 87,
-  "closed": 5
- },
- "adrs": 212,
  "story": {
   "missions": [
    {
-    "mission": "INTRO",
-    "title": "",
-    "commands": 148,
-    "ready": 78,
-    "in_vm": 100
+    "name": "INTRO",
+    "ready": 78
    },
    {
-    "mission": "INTRO1",
-    "title": "Big Smoke",
-    "commands": 197,
-    "ready": 77,
-    "in_vm": 100
+    "name": "Big Smoke",
+    "ready": 77
    },
    {
-    "mission": "INTRO2",
-    "title": "Ryder",
-    "commands": 193,
-    "ready": 73,
-    "in_vm": 100
+    "name": "Ryder",
+    "ready": 73
    },
    {
-    "mission": "SWEET1",
-    "title": "Tagging up Turf",
-    "commands": 174,
-    "ready": 77,
-    "in_vm": 100
+    "name": "Tagging up Turf",
+    "ready": 77
    },
    {
-    "mission": "SWEET1B",
-    "title": "Cleaning the Hood",
-    "commands": 175,
-    "ready": 66,
-    "in_vm": 100
+    "name": "Cleaning the Hood",
+    "ready": 66
    },
    {
-    "mission": "SWEET3",
-    "title": "Drive-thru",
-    "commands": 165,
-    "ready": 75,
-    "in_vm": 100
+    "name": "Drive-thru",
+    "ready": 75
    },
    {
-    "mission": "SWEET2",
-    "title": "Nines and AK's",
-    "commands": 185,
-    "ready": 71,
-    "in_vm": 100
+    "name": "Nines and AK's",
+    "ready": 71
    },
    {
-    "mission": "SWEET4",
-    "title": "Drive-By",
-    "commands": 207,
-    "ready": 63,
-    "in_vm": 86
+    "name": "Drive-By",
+    "ready": 63
    },
    {
-    "mission": "HOODS5",
-    "title": "Sweet's Girl",
-    "commands": 234,
-    "ready": 61,
-    "in_vm": 81
+    "name": "Sweet's Girl",
+    "ready": 61
    },
    {
-    "mission": "SWEET6",
-    "title": "Cesar Vialpando",
-    "commands": 244,
-    "ready": 62,
-    "in_vm": 76
+    "name": "Cesar Vialpando",
+    "ready": 62
    },
    {
-    "mission": "SWEET7",
-    "title": "Los Sepulcros",
-    "commands": 202,
-    "ready": 65,
-    "in_vm": 87
+    "name": "Los Sepulcros",
+    "ready": 65
    },
    {
-    "mission": "TWAR7",
-    "title": "OG Loc",
-    "commands": 241,
-    "ready": 59,
-    "in_vm": 81
+    "name": "OG Loc",
+    "ready": 59
    },
    {
-    "mission": "SMOKE2",
-    "title": "Running Dog",
-    "commands": 184,
-    "ready": 70,
-    "in_vm": 92
+    "name": "Running Dog",
+    "ready": 70
    },
    {
-    "mission": "SMOKE3",
-    "title": "Wrong Side of the Tracks",
-    "commands": 221,
-    "ready": 57,
-    "in_vm": 81
+    "name": "Wrong Side of the Tracks",
+    "ready": 57
    },
    {
-    "mission": "DRUGS1",
-    "title": "Just Business",
-    "commands": 261,
-    "ready": 61,
-    "in_vm": 80
+    "name": "Just Business",
+    "ready": 61
    },
    {
-    "mission": "GUNS1",
-    "title": "Home Invasion",
-    "commands": 269,
-    "ready": 57,
-    "in_vm": 81
+    "name": "Home Invasion",
+    "ready": 57
    },
    {
-    "mission": "RYDER3",
-    "title": "Catalyst",
-    "commands": 262,
-    "ready": 56,
-    "in_vm": 76
+    "name": "Catalyst",
+    "ready": 56
    },
    {
-    "mission": "RYDER2",
-    "title": "Robbing Uncle Sam",
-    "commands": 327,
-    "ready": 54,
-    "in_vm": 71
+    "name": "Robbing Uncle Sam",
+    "ready": 54
    },
    {
-    "mission": "MUSIC1",
-    "title": "Life's a Beach",
-    "commands": 214,
-    "ready": 61,
-    "in_vm": 80
+    "name": "Life's a Beach",
+    "ready": 61
    },
    {
-    "mission": "MUSIC2",
-    "title": "Madd Dogg's Rhymes",
-    "commands": 148,
-    "ready": 66,
-    "in_vm": 86
+    "name": "Madd Dogg's Rhymes",
+    "ready": 66
    },
    {
-    "mission": "MUSIC3",
-    "title": "Management Issues",
-    "commands": 222,
-    "ready": 57,
-    "in_vm": 77
+    "name": "Management Issues",
+    "ready": 57
    },
    {
-    "mission": "MUSIC5",
-    "title": "House Party",
-    "commands": 178,
-    "ready": 62,
-    "in_vm": 83
+    "name": "House Party",
+    "ready": 62
    },
    {
-    "mission": "CPRACE",
-    "title": "High Stakes, Low-rider",
-    "commands": 276,
-    "ready": 57,
-    "in_vm": 73
+    "name": "High Stakes, Low-rider",
+    "ready": 57
    },
    {
-    "mission": "CRASH1",
-    "title": "Burning Desire",
-    "commands": 260,
-    "ready": 52,
-    "in_vm": 74
+    "name": "Burning Desire",
+    "ready": 52
    },
    {
-    "mission": "DRUGS3",
-    "title": "Gray Imports",
-    "commands": 208,
-    "ready": 58,
-    "in_vm": 78
+    "name": "Gray Imports",
+    "ready": 58
    },
    {
-    "mission": "CRASH4",
-    "title": "Doberman",
-    "commands": 111,
-    "ready": 62,
-    "in_vm": 86
+    "name": "Doberman",
+    "ready": 62
    },
    {
-    "mission": "CESAR1",
-    "title": "",
-    "commands": 111,
-    "ready": 74,
-    "in_vm": 94
+    "name": "CESAR1",
+    "ready": 74
    },
    {
-    "mission": "DRUGS4",
-    "title": "Reuniting the Families",
-    "commands": 318,
-    "ready": 53,
-    "in_vm": 73
+    "name": "Reuniting the Families",
+    "ready": 53
    },
    {
-    "mission": "LA1FIN2",
-    "title": "The Green Sabre",
-    "commands": 239,
-    "ready": 64,
-    "in_vm": 81
+    "name": "The Green Sabre",
+    "ready": 64
    },
    {
-    "mission": "DUAL",
-    "title": "",
-    "commands": 109,
-    "ready": 72,
-    "in_vm": 83
+    "name": "DUAL",
+    "ready": 72
    },
    {
-    "mission": "SHTR",
-    "title": "",
-    "commands": 89,
-    "ready": 66,
-    "in_vm": 85
+    "name": "SHTR",
+    "ready": 66
    },
    {
-    "mission": "GRAV",
-    "title": "",
-    "commands": 114,
-    "ready": 73,
-    "in_vm": 87
+    "name": "GRAV",
+    "ready": 73
    },
    {
-    "mission": "OTB",
-    "title": "",
-    "commands": 79,
-    "ready": 65,
-    "in_vm": 78
+    "name": "OTB",
+    "ready": 65
    },
    {
-    "mission": "POOL2",
-    "title": "",
-    "commands": 243,
-    "ready": 53,
-    "in_vm": 70
+    "name": "POOL2",
+    "ready": 53
    },
    {
-    "mission": "LOWR",
-    "title": "",
-    "commands": 187,
-    "ready": 63,
-    "in_vm": 76
+    "name": "LOWR",
+    "ready": 63
    },
    {
-    "mission": "ZERO5",
-    "title": "",
-    "commands": 91,
-    "ready": 57,
-    "in_vm": 74
+    "name": "ZERO5",
+    "ready": 57
    },
    {
-    "mission": "BCRASH1",
-    "title": "Badlands",
-    "commands": 163,
-    "ready": 67,
-    "in_vm": 82
+    "name": "Badlands",
+    "ready": 67
    },
    {
-    "mission": "CATALIN",
-    "title": "",
-    "commands": 95,
-    "ready": 80,
-    "in_vm": 97
+    "name": "CATALIN",
+    "ready": 80
    },
    {
-    "mission": "CAT1",
-    "title": "Local Liquor Store",
-    "commands": 260,
-    "ready": 63,
-    "in_vm": 79
+    "name": "Local Liquor Store",
+    "ready": 63
    },
    {
-    "mission": "CAT2",
-    "title": "Small Town Bank",
-    "commands": 267,
-    "ready": 57,
-    "in_vm": 78
+    "name": "Small Town Bank",
+    "ready": 57
    },
    {
-    "mission": "CAT3",
-    "title": "Tanker Commander",
-    "commands": 187,
-    "ready": 67,
-    "in_vm": 84
+    "name": "Tanker Commander",
+    "ready": 67
    },
    {
-    "mission": "CAT4",
-    "title": "Against All Odds",
-    "commands": 203,
-    "ready": 55,
-    "in_vm": 80
+    "name": "Against All Odds",
+    "ready": 55
    },
    {
-    "mission": "CATCUT",
-    "title": "",
-    "commands": 55,
-    "ready": 84,
-    "in_vm": 100
+    "name": "CATCUT",
+    "ready": 84
    },
    {
-    "mission": "TRUTH1",
-    "title": "Body Harvest",
-    "commands": 167,
-    "ready": 64,
-    "in_vm": 84
+    "name": "Body Harvest",
+    "ready": 64
    },
    {
-    "mission": "TRUTH2",
-    "title": "Are you going to San Fierro?",
-    "commands": 187,
-    "ready": 63,
-    "in_vm": 81
+    "name": "Are you going to San Fierro?",
+    "ready": 63
    },
    {
-    "mission": "BCESAR4",
-    "title": "Wu Zi Mu",
-    "commands": 77,
-    "ready": 84,
-    "in_vm": 94
+    "name": "Wu Zi Mu",
+    "ready": 84
    },
    {
-    "mission": "GARAG1",
-    "title": "Wear Flowers in your Hair",
-    "commands": 194,
-    "ready": 60,
-    "in_vm": 86
+    "name": "Wear Flowers in your Hair",
+    "ready": 60
    },
    {
-    "mission": "DECON",
-    "title": "Deconstruction",
-    "commands": 250,
-    "ready": 60,
-    "in_vm": 78
+    "name": "Deconstruction",
+    "ready": 60
    },
    {
-    "mission": "SCRASH3",
-    "title": "555 WE TIP",
-    "commands": 232,
-    "ready": 62,
-    "in_vm": 83
+    "name": "555 WE TIP",
+    "ready": 62
    },
    {
-    "mission": "SCRASH2",
-    "title": "Snail Trail",
-    "commands": 183,
-    "ready": 71,
-    "in_vm": 83
+    "name": "Snail Trail",
+    "ready": 71
    },
    {
-    "mission": "WUZI1",
-    "title": "Mountain Cloud Boys",
-    "commands": 260,
-    "ready": 58,
-    "in_vm": 80
+    "name": "Mountain Cloud Boys",
+    "ready": 58
    },
    {
-    "mission": "FARLIE4",
-    "title": "Ran Fa Li",
-    "commands": 135,
-    "ready": 71,
-    "in_vm": 87
+    "name": "Ran Fa Li",
+    "ready": 71
    },
    {
-    "mission": "DRIV6",
-    "title": "Lure",
-    "commands": 161,
-    "ready": 72,
-    "in_vm": 89
+    "name": "Lure",
+    "ready": 72
    },
    {
-    "mission": "WUZI2",
-    "title": "Amphibious Assault",
-    "commands": 228,
-    "ready": 68,
-    "in_vm": 82
+    "name": "Amphibious Assault",
+    "ready": 68
    },
    {
-    "mission": "WUZI5",
-    "title": "The Da Nang Thang",
-    "commands": 218,
-    "ready": 59,
-    "in_vm": 77
+    "name": "The Da Nang Thang",
+    "ready": 59
    },
    {
-    "mission": "SYN1",
-    "title": "Photo Opportunity",
-    "commands": 169,
-    "ready": 67,
-    "in_vm": 88
+    "name": "Photo Opportunity",
+    "ready": 67
    },
    {
-    "mission": "SYN2",
-    "title": "Jizzy",
-    "commands": 286,
-    "ready": 60,
-    "in_vm": 77
+    "name": "Jizzy",
+    "ready": 60
    },
    {
-    "mission": "SYN3",
-    "title": "Outrider",
-    "commands": 193,
-    "ready": 67,
-    "in_vm": 87
+    "name": "Outrider",
+    "ready": 67
    },
    {
-    "mission": "SYND4",
-    "title": "Ice Cold Killa",
-    "commands": 191,
-    "ready": 63,
-    "in_vm": 82
+    "name": "Ice Cold Killa",
+    "ready": 63
    },
    {
-    "mission": "SYN6",
-    "title": "Toreno's Last Flight",
-    "commands": 167,
-    "ready": 65,
-    "in_vm": 84
+    "name": "Toreno's Last Flight",
+    "ready": 65
    },
    {
-    "mission": "SYN7",
-    "title": "Yay Ka-Boom-Boom",
-    "commands": 199,
-    "ready": 63,
-    "in_vm": 84
+    "name": "Yay Ka-Boom-Boom",
+    "ready": 63
    },
    {
-    "mission": "SYN5",
-    "title": "Pier 69",
-    "commands": 245,
-    "ready": 52,
-    "in_vm": 76
+    "name": "Pier 69",
+    "ready": 52
    },
    {
-    "mission": "DRIV2",
-    "title": "T-Bone Mendez",
-    "commands": 199,
-    "ready": 64,
-    "in_vm": 82
+    "name": "T-Bone Mendez",
+    "ready": 64
    },
    {
-    "mission": "DRIV3",
-    "title": "Mike Toreno",
-    "commands": 184,
-    "ready": 65,
-    "in_vm": 83
+    "name": "Mike Toreno",
+    "ready": 65
    },
    {
-    "mission": "STEAL1",
-    "title": "Zeroing In",
-    "commands": 168,
-    "ready": 75,
-    "in_vm": 88
+    "name": "Zeroing In",
+    "ready": 75
    },
    {
-    "mission": "STEAL2",
-    "title": "Test Drive",
-    "commands": 206,
-    "ready": 63,
-    "in_vm": 83
+    "name": "Test Drive",
+    "ready": 63
    },
    {
-    "mission": "STEAL4",
-    "title": "Customs Fast Track",
-    "commands": 256,
-    "ready": 58,
-    "in_vm": 78
+    "name": "Customs Fast Track",
+    "ready": 58
    },
    {
-    "mission": "STEAL5",
-    "title": "Puncture Wounds",
-    "commands": 162,
-    "ready": 60,
-    "in_vm": 81
+    "name": "Puncture Wounds",
+    "ready": 60
    },
    {
-    "mission": "DSKOOL",
-    "title": "Back to School",
-    "commands": 223,
-    "ready": 53,
-    "in_vm": 75
+    "name": "Back to School",
+    "ready": 53
    },
    {
-    "mission": "ZERO1",
-    "title": "Air Raid",
-    "commands": 197,
-    "ready": 57,
-    "in_vm": 76
+    "name": "Air Raid",
+    "ready": 57
    },
    {
-    "mission": "ZERO2",
-    "title": "Supply Lines...",
-    "commands": 149,
-    "ready": 64,
-    "in_vm": 83
+    "name": "Supply Lines...",
+    "ready": 64
    },
    {
-    "mission": "ZERO4",
-    "title": "New Model Army",
-    "commands": 212,
-    "ready": 56,
-    "in_vm": 71
+    "name": "New Model Army",
+    "ready": 56
    },
    {
-    "mission": "TORENO1",
-    "title": "Monster",
-    "commands": 145,
-    "ready": 68,
-    "in_vm": 86
+    "name": "Monster",
+    "ready": 68
    },
    {
-    "mission": "TORENO2",
-    "title": "Highjack",
-    "commands": 201,
-    "ready": 59,
-    "in_vm": 79
+    "name": "Highjack",
+    "ready": 59
    },
    {
-    "mission": "DES3",
-    "title": "Interdiction",
-    "commands": 269,
-    "ready": 60,
-    "in_vm": 76
+    "name": "Interdiction",
+    "ready": 60
    },
    {
-    "mission": "DESERT4",
-    "title": "Verdant Meadows",
-    "commands": 42,
-    "ready": 90,
-    "in_vm": 100
+    "name": "Verdant Meadows",
+    "ready": 90
    },
    {
-    "mission": "DESERT6",
-    "title": "N.O.E.",
-    "commands": 156,
-    "ready": 63,
-    "in_vm": 81
+    "name": "N.O.E.",
+    "ready": 63
    },
    {
-    "mission": "DESERT9",
-    "title": "Stowaway",
-    "commands": 265,
-    "ready": 59,
-    "in_vm": 79
+    "name": "Stowaway",
+    "ready": 59
    },
    {
-    "mission": "MAF4",
-    "title": "Black Project",
-    "commands": 196,
-    "ready": 59,
-    "in_vm": 79
+    "name": "Black Project",
+    "ready": 59
    },
    {
-    "mission": "DES10",
-    "title": "Green Goo",
-    "commands": 111,
-    "ready": 66,
-    "in_vm": 85
+    "name": "Green Goo",
+    "ready": 66
    },
    {
-    "mission": "DESERT5",
-    "title": "Learning to Fly",
-    "commands": 248,
-    "ready": 59,
-    "in_vm": 79
+    "name": "Learning to Fly",
+    "ready": 59
    },
    {
-    "mission": "CASINO1",
-    "title": "Fender Ketchup",
-    "commands": 174,
-    "ready": 70,
-    "in_vm": 84
+    "name": "Fender Ketchup",
+    "ready": 70
    },
    {
-    "mission": "CASINO2",
-    "title": "Explosive Situation",
-    "commands": 206,
-    "ready": 62,
-    "in_vm": 83
+    "name": "Explosive Situation",
+    "ready": 62
    },
    {
-    "mission": "CASINO3",
-    "title": "You've had your Chips",
-    "commands": 168,
-    "ready": 60,
-    "in_vm": 85
+    "name": "You've had your Chips",
+    "ready": 60
    },
    {
-    "mission": "CASINO7",
-    "title": "Fish in a Barrel",
-    "commands": 37,
-    "ready": 89,
-    "in_vm": 100
+    "name": "Fish in a Barrel",
+    "ready": 89
    },
    {
-    "mission": "CASINO4",
-    "title": "Don Peyote",
-    "commands": 220,
-    "ready": 61,
-    "in_vm": 82
+    "name": "Don Peyote",
+    "ready": 61
    },
    {
-    "mission": "CASINO5",
-    "title": "Intensive Care",
-    "commands": 188,
-    "ready": 73,
-    "in_vm": 88
+    "name": "Intensive Care",
+    "ready": 73
    },
    {
-    "mission": "CASINO6",
-    "title": "The Meat Business",
-    "commands": 260,
-    "ready": 62,
-    "in_vm": 79
+    "name": "The Meat Business",
+    "ready": 62
    },
    {
-    "mission": "CASINO9",
-    "title": "Freefall",
-    "commands": 224,
-    "ready": 68,
-    "in_vm": 83
+    "name": "Freefall",
+    "ready": 68
    },
    {
-    "mission": "CASIN10",
-    "title": "Saint Mark's Bistro",
-    "commands": 219,
-    "ready": 66,
-    "in_vm": 84
+    "name": "Saint Mark's Bistro",
+    "ready": 66
    },
    {
-    "mission": "VCRASH1",
-    "title": "Misappropriation",
-    "commands": 159,
-    "ready": 69,
-    "in_vm": 79
+    "name": "Misappropriation",
+    "ready": 69
    },
    {
-    "mission": "VCR2",
-    "title": "High Noon",
-    "commands": 142,
-    "ready": 70,
-    "in_vm": 88
+    "name": "High Noon",
+    "ready": 70
    },
    {
-    "mission": "DOC2",
-    "title": "Madd Dogg",
-    "commands": 175,
-    "ready": 62,
-    "in_vm": 82
+    "name": "Madd Dogg",
+    "ready": 62
    },
    {
-    "mission": "HEIST1",
-    "title": "Architectural Espionage",
-    "commands": 203,
-    "ready": 58,
-    "in_vm": 79
+    "name": "Architectural Espionage",
+    "ready": 58
    },
    {
-    "mission": "HEIST3",
-    "title": "Key to her Heart",
-    "commands": 197,
-    "ready": 69,
-    "in_vm": 91
+    "name": "Key to her Heart",
+    "ready": 69
    },
    {
-    "mission": "HEIST2",
-    "title": "Dam and Blast",
-    "commands": 211,
-    "ready": 60,
-    "in_vm": 82
+    "name": "Dam and Blast",
+    "ready": 60
    },
    {
-    "mission": "HEIST4",
-    "title": "Cop Wheels",
-    "commands": 187,
-    "ready": 62,
-    "in_vm": 83
+    "name": "Cop Wheels",
+    "ready": 62
    },
    {
-    "mission": "HEIST5",
-    "title": "Up, Up and Away!",
-    "commands": 197,
-    "ready": 64,
-    "in_vm": 80
+    "name": "Up, Up and Away!",
+    "ready": 64
    },
    {
-    "mission": "HEIST9",
-    "title": "Breaking the Bank at Caligula's",
-    "commands": 285,
-    "ready": 55,
-    "in_vm": 77
+    "name": "Breaking the Bank at Caligula's",
+    "ready": 55
    },
    {
-    "mission": "MANSIO1",
-    "title": "A Home In The Hills",
-    "commands": 275,
-    "ready": 59,
-    "in_vm": 80
+    "name": "A Home In The Hills",
+    "ready": 59
    },
    {
-    "mission": "MANSIO2",
-    "title": "Vertical Bird",
-    "commands": 263,
-    "ready": 59,
-    "in_vm": 76
+    "name": "Vertical Bird",
+    "ready": 59
    },
    {
-    "mission": "MANSIO3",
-    "title": "Home Coming",
-    "commands": 158,
-    "ready": 68,
-    "in_vm": 87
+    "name": "Home Coming",
+    "ready": 68
    },
    {
-    "mission": "MANSON5",
-    "title": "Cut Throat Business",
-    "commands": 182,
-    "ready": 70,
-    "in_vm": 88
+    "name": "Cut Throat Business",
+    "ready": 70
    },
    {
-    "mission": "GROVE1",
-    "title": "Beat Down on B Dup",
-    "commands": 173,
-    "ready": 63,
-    "in_vm": 82
+    "name": "Beat Down on B Dup",
+    "ready": 63
    },
    {
-    "mission": "GROVE2",
-    "title": "Grove 4 Life",
-    "commands": 130,
-    "ready": 69,
-    "in_vm": 91
+    "name": "Grove 4 Life",
+    "ready": 69
    },
    {
-    "mission": "RIOT1",
-    "title": "Riot",
-    "commands": 116,
-    "ready": 73,
-    "in_vm": 95
+    "name": "Riot",
+    "ready": 73
    },
    {
-    "mission": "RIOT2",
-    "title": "Los Desperados",
-    "commands": 199,
-    "ready": 58,
-    "in_vm": 79
+    "name": "Los Desperados",
+    "ready": 58
    },
    {
-    "mission": "FINALEA",
-    "title": "",
-    "commands": 231,
-    "ready": 55,
-    "in_vm": 79
+    "name": "FINALEA",
+    "ready": 55
    },
    {
-    "mission": "FINALEB",
-    "title": "",
-    "commands": 140,
-    "ready": 65,
-    "in_vm": 84
+    "name": "FINALEB",
+    "ready": 65
    },
    {
-    "mission": "FINALEC",
-    "title": "End Of The Line",
-    "commands": 252,
-    "ready": 63,
-    "in_vm": 81
+    "name": "End Of The Line",
+    "ready": 63
    },
    {
-    "mission": "SHRANGE",
-    "title": "",
-    "commands": 140,
-    "ready": 66,
-    "in_vm": 84
+    "name": "SHRANGE",
+    "ready": 66
    },
    {
-    "mission": "GYMLS",
-    "title": "",
-    "commands": 97,
-    "ready": 63,
-    "in_vm": 88
+    "name": "GYMLS",
+    "ready": 63
    },
    {
-    "mission": "GYMSF",
-    "title": "",
-    "commands": 90,
-    "ready": 67,
-    "in_vm": 91
+    "name": "GYMSF",
+    "ready": 67
    },
    {
-    "mission": "GYMLV",
-    "title": "",
-    "commands": 93,
-    "ready": 67,
-    "in_vm": 91
+    "name": "GYMLV",
+    "ready": 67
    },
    {
-    "mission": "TRUCK",
-    "title": "",
-    "commands": 130,
-    "ready": 68,
-    "in_vm": 79
+    "name": "TRUCK",
+    "ready": 68
    },
    {
-    "mission": "QUARRY",
-    "title": "",
-    "commands": 191,
-    "ready": 58,
-    "in_vm": 73
+    "name": "QUARRY",
+    "ready": 58
    },
    {
-    "mission": "BOAT",
-    "title": "",
-    "commands": 178,
-    "ready": 56,
-    "in_vm": 77
+    "name": "BOAT",
+    "ready": 56
    },
    {
-    "mission": "BSKOOL",
-    "title": "",
-    "commands": 164,
-    "ready": 59,
-    "in_vm": 77
+    "name": "BSKOOL",
+    "ready": 59
    },
    {
-    "mission": "TAXIODD",
-    "title": "",
-    "commands": 150,
-    "ready": 65,
-    "in_vm": 77
+    "name": "TAXIODD",
+    "ready": 65
    },
    {
-    "mission": "AMBULAN",
-    "title": "",
-    "commands": 128,
-    "ready": 66,
-    "in_vm": 77
+    "name": "AMBULAN",
+    "ready": 66
    },
    {
-    "mission": "FIRETRU",
-    "title": "",
-    "commands": 138,
-    "ready": 62,
-    "in_vm": 77
+    "name": "FIRETRU",
+    "ready": 62
    },
    {
-    "mission": "COPCAR",
-    "title": "",
-    "commands": 174,
-    "ready": 60,
-    "in_vm": 69
+    "name": "COPCAR",
+    "ready": 60
    },
    {
-    "mission": "BURGJB",
-    "title": "",
-    "commands": 144,
-    "ready": 61,
-    "in_vm": 77
+    "name": "BURGJB",
+    "ready": 61
    },
    {
-    "mission": "FREIGHT",
-    "title": "",
-    "commands": 86,
-    "ready": 72,
-    "in_vm": 81
+    "name": "FREIGHT",
+    "ready": 72
    },
    {
-    "mission": "PIMP",
-    "title": "",
-    "commands": 132,
-    "ready": 67,
-    "in_vm": 83
+    "name": "PIMP",
+    "ready": 67
    },
    {
-    "mission": "BLOOD",
-    "title": "",
-    "commands": 178,
-    "ready": 54,
-    "in_vm": 84
+    "name": "BLOOD",
+    "ready": 54
    },
    {
-    "mission": "KICKSTA",
-    "title": "",
-    "commands": 120,
-    "ready": 68,
-    "in_vm": 86
+    "name": "KICKSTA",
+    "ready": 68
    },
    {
-    "mission": "TRIA",
-    "title": "",
-    "commands": 177,
-    "ready": 62,
-    "in_vm": 76
+    "name": "TRIA",
+    "ready": 62
    },
    {
-    "mission": "BCOUR",
-    "title": "",
-    "commands": 147,
-    "ready": 63,
-    "in_vm": 84
+    "name": "BCOUR",
+    "ready": 63
    },
    {
-    "mission": "MTBIKER",
-    "title": "",
-    "commands": 179,
-    "ready": 64,
-    "in_vm": 78
+    "name": "MTBIKER",
+    "ready": 64
    },
    {
-    "mission": "STUNT",
-    "title": "BMX",
-    "commands": 79,
-    "ready": 80,
-    "in_vm": 89
+    "name": "BMX",
+    "ready": 80
    },
    {
-    "mission": "BUYPRO1",
-    "title": "",
-    "commands": 36,
-    "ready": 75,
-    "in_vm": 94
+    "name": "BUYPRO1",
+    "ready": 75
    }
   ],
   "updated": "2026-12-01"
  },
- "activity": {
-  "days": [
-   {
-    "date": "2026-10-26",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-10-27",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-10-28",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-10-29",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-10-30",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-10-31",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-11-01",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-11-02",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-11-03",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-11-04",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-11-05",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-11-06",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-11-07",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-11-08",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-11-09",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-11-10",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-11-11",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-11-12",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-11-13",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-11-14",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-11-15",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-11-16",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-11-17",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-11-18",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-11-19",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-11-20",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-11-21",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-11-22",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-11-23",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-11-24",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-11-25",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-11-26",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-11-27",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-11-28",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-11-29",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-11-30",
-    "merges": 0,
-    "commits": 0
-   },
-   {
-    "date": "2026-12-01",
-    "merges": 0,
-    "commits": 15
-   },
-   {
-    "date": "2026-12-02",
-    "merges": 85,
-    "commits": 177
-   },
-   {
-    "date": "2026-12-03",
-    "merges": 54,
-    "commits": 123
-   },
-   {
-    "date": "2026-12-04",
-    "merges": 70,
-    "commits": 118
-   },
-   {
-    "date": "2026-12-05",
-    "merges": 6,
-    "commits": 72
-   },
-   {
-    "date": "2026-12-06",
-    "merges": 9,
-    "commits": 60
-   }
-  ],
-  "total_commits": 897,
-  "total_merges": 326,
-  "started": "2026-12-01"
- },
- "setup": {
-  "quick_min": 6,
-  "full_hours": 1,
-  "full_disk_gb": 31,
-  "quick_tests": 284,
-  "quick_compares": 105,
-  "measured": "2026-12-02",
-  "installs_min": 30
- },
  "history": [
   {
    "date": "2026-11-30",
-   "cited": 2996,
-   "oracles": 153,
-   "scenarios": 203
+   "cited": 2996
   },
   {
    "date": "2026-12-01",
-   "cited": 3007,
-   "oracles": 155,
-   "scenarios": 206
+   "cited": 3007
   },
   {
    "date": "2026-12-02",
-   "cited": 3254,
-   "oracles": 202,
-   "scenarios": 236
+   "cited": 3254
   },
   {
    "date": "2026-12-03",
-   "cited": 3402,
-   "oracles": 217,
-   "scenarios": 240
+   "cited": 3402
   },
   {
    "date": "2026-12-04",
-   "cited": 3741,
-   "oracles": 247,
-   "scenarios": 261
+   "cited": 3741
   },
   {
    "date": "2026-12-05",
-   "cited": 3741,
-   "oracles": 247,
-   "scenarios": 261
+   "cited": 3741
   },
   {
    "date": "2026-12-06",
-   "cited": 4810,
-   "oracles": 348,
-   "scenarios": 261
+   "cited": 4810
   }
  ]
 }
