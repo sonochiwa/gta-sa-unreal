@@ -1,0 +1,45 @@
+{
+  "file": "Source/SaGameCore/Private/FacialTask.cpp",
+  "mutations": [
+    {
+      "name": "Move the chew threshold from strictly above seventy to at least seventy",
+      "old": "* 100.f) > 70;",
+      "new": "* 100.f) >= 70;"
+    },
+    {
+      "name": "Clone the source state instead of constructing a fresh task",
+      "old": "result.Initialise(random);",
+      "new": "result = *this; static_cast<void>(random.Next());"
+    },
+    {
+      "name": "Forward urgent aborts instead of only immediate aborts",
+      "old": "return priority == 2 && services.abort(child, ped, 2, event);",
+      "new": "return priority >= 1 && services.abort(child, ped, 2, event);"
+    },
+    {
+      "name": "Keep the consumed queued facial request",
+      "old": "const auto type = queuedRequest;\n        queuedRequest = -1;",
+      "new": "const auto type = queuedRequest;"
+    },
+    {
+      "name": "Clear stopAll even when the child refuses the urgent abort",
+      "old": "if (stopAll && services.abort(child, ped.ped, 1, 0)) {",
+      "new": "if (stopAll && (stopAll = false, services.abort(child, ped.ped, 1, 0))) {"
+    },
+    {
+      "name": "Clear the stopped timer flag when renewing the same facial request",
+      "old": "state.timerStarted = true;",
+      "new": "state.timerStarted = true; state.timerStopped = false;"
+    },
+    {
+      "name": "Capture the requested duration before the allocation callback",
+      "old": "const std::int32_t& duration)",
+      "new": "std::int32_t duration)"
+    },
+    {
+      "name": "Cancel the current request rather than the queued request during chat",
+      "old": "queuedRequest = -1;\n        talkingLastFrame = true;",
+      "new": "request = -1;\n        talkingLastFrame = true;"
+    }
+  ]
+}

@@ -754,7 +754,7 @@ std::int16_t AudioPedSpeechEntity::Say(std::int16_t context, std::uint32_t start
 }
 
 void AudioPedSpeechEntity::StopCurrentSpeech() {
-    // 0x4E3FB0. The facial task (CTaskComplexFacial) is not ported.
+    // 0x4E3FB0. FacialTask::StopAll is ported; speech-to-task host wiring remains pending.
     if (!initialised_ || !playingSpeech_) {
         return;
     }

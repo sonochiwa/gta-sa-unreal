@@ -203,7 +203,8 @@ SA_CORE_API void SlowDragPedOutSpeech(std::int16_t vehicleTypeForAudio, bool vic
 
 // CAEPedSpeechAudioEntity (0x4E3520..0x4E69E0) from the executable: the player, pain and the
 // general, emergency, gang and GFD voices. Conversations (Request*Conversation), scripted speech,
-// special peds' voices (GetVoiceAndTypeForSpecialPed) and the facial task are not ported.
+// special peds' voices (GetVoiceAndTypeForSpecialPed) are not ported. FacialTask is ported
+// separately; the speech-to-task host integration is not wired here yet.
 class SA_CORE_API AudioPedSpeechEntity final : public AudioEntity {
 public:
     // Initialise (0x4E68D0) for a ped of the given audio type and voice (the player: kPlayer, -1).
