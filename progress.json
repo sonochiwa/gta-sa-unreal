@@ -2,15 +2,15 @@
  "generated": "2026-12-06",
  "coverage": {
   "total": 9218,
-  "cited": 4810,
+  "cited": 4937,
   "areas": [
    {
     "name": "Ped tasks (AI)",
-    "percent": 52.1
+    "percent": 57.2
    },
    {
     "name": "Peds, vehicles, objects",
-    "percent": 53.2
+    "percent": 53.5
    },
    {
     "name": "Audio",
@@ -18,11 +18,11 @@
    },
    {
     "name": "Other game systems",
-    "percent": 38.6
+    "percent": 39.0
    },
    {
     "name": "Peds and population",
-    "percent": 65.1
+    "percent": 65.5
    },
    {
     "name": "Ped events",
@@ -30,11 +30,11 @@
    },
    {
     "name": "Streaming and loading",
-    "percent": 28.0
+    "percent": 28.3
    },
    {
     "name": "Traffic and vehicles",
-    "percent": 52.4
+    "percent": 52.7
    },
    {
     "name": "World rendering",
@@ -78,7 +78,7 @@
    },
    {
     "name": "Animation",
-    "percent": 37.5
+    "percent": 39.8
    },
    {
     "name": "Interiors",
@@ -682,7 +682,7 @@
   },
   {
    "date": "2026-12-06",
-   "cited": 4810
+   "cited": 4937
   }
  ]
 }
