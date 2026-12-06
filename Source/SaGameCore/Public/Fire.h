@@ -144,6 +144,9 @@ public:
     void Update(FireWorld& world);
     std::uint32_t GetNumFiresInRange(const Vector3& position, float range) const;
     std::uint32_t GetNumOfFires() const;
+    // CFireManager::FindNearestFire (0x538F40): XY distance, first slot on ties; skips burning peds.
+    std::int32_t FindNearestFire(const Vector3& position, bool requireUnattended, bool requireNonScript,
+                               FireWorld& world) const;
 
     void UpdateCreepingFire(std::uint32_t frameCounter);                          // CCreepingFire::Update
     bool TryToStartFireAtCoors(const Vector3& position, std::int8_t generations, bool unused, bool scriptFire,

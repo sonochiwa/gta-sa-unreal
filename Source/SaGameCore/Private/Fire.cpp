@@ -2,6 +2,7 @@
 
 #include <bit>
 #include <cmath>
+#include <limits>
 
 // Ported from the gta_sa.exe 1.0 US disassembly. The game runs the x87 at single precision, so
 // every operation rounds to float in the order written here.
@@ -521,6 +522,29 @@ void FireManager::SetWorldOnFire(const Vector3& position, float radius, std::int
     if (world.TestSphereAgainstWorld(position, radius) && GetNumFiresInRange(position, 2.0f) == 0) {
         StartFire(position, 0.8f, true, -1, 7000, 100, true, world);
     }
+}
+
+// Adapted from gtasa-pc-matching, src/Game/Core/Fire.cpp (GPL-3.0), revision
+// b9840f3f9d4783aeb12f178732f70dabe4159495. 0x538F40.
+std::int32_t FireManager::FindNearestFire(const Vector3& position, bool requireUnattended,
+                                        bool requireNonScript, FireWorld& world) const {
+    float bestDistance = std::numeric_limits<float>::max();
+    std::int32_t best = -1;
+    for (std::int32_t i = 0; i < 60; ++i) {
+        const auto& fire = fires[static_cast<std::size_t>(i)];
+        if (!fire.Active() || (requireNonScript && (fire.flags & fire_flag::CreatedByScript)) ||
+            (requireUnattended && (fire.flags & fire_flag::BeingExtinguished))) continue;
+        FireEntity entity;
+        if (fire.entityOnFire != -1 && world.Read(fire.entityOnFire, entity) && entity.type == 3) continue;
+        const float x = fire.position.x - position.x, y = fire.position.y - position.y;
+        const float xx = x * x, yy = y * y;
+        const float distance = xx + yy;
+        if (distance < bestDistance) {
+            bestDistance = distance;
+            best = i;
+        }
+    }
+    return best;
 }
 
 float FireDamage(float timeStep, float multiplier) { return timeStep * multiplier * 500.0f * 0.001f; }

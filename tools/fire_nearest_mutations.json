@@ -1,0 +1,20 @@
+{
+  "file": "Source/SaGameCore/Private/Fire.cpp",
+  "mutations": [
+    {
+      "name": "Nearest manager incorrectly includes Z distance",
+      "old": "const float distance = xx + yy;",
+      "new": "const float z = fire.position.z - position.z;\n        const float distance = xx + yy + z * z;"
+    },
+    {
+      "name": "Nearest manager excludes objects instead of burning peds",
+      "old": "world.Read(fire.entityOnFire, entity) && entity.type == 3",
+      "new": "world.Read(fire.entityOnFire, entity) && entity.type == 4"
+    },
+    {
+      "name": "Nearest ties choose the last slot",
+      "old": "if (distance < bestDistance) {",
+      "new": "if (distance <= bestDistance) {"
+    }
+  ]
+}
