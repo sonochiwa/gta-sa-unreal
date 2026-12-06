@@ -1,0 +1,45 @@
+{
+  "file": "Source/SaGameCore/Private/WorldPlayerQueries.cpp",
+  "mutations": [
+    {
+      "name": "Return a remote vehicle while its ped is not marked in a vehicle",
+      "old": "if (!slot.ped || !slot.inVehicle) return nullptr;",
+      "new": "if (!slot.ped) return nullptr;"
+    },
+    {
+      "name": "Use the selected player's vehicle instead of the focused player's centre vehicle",
+      "old": "if (const auto vehicle = Vehicle(-1, false)) return vehicle->Position();",
+      "new": "if (const auto vehicle = Vehicle(player, false)) return vehicle->Position();"
+    },
+    {
+      "name": "Reverse the matrix heading quadrant by dropping the forward-x negation",
+      "old": "-static_cast<double>(entity->matrix.forward.x)",
+      "new": "static_cast<double>(entity->matrix.forward.x)"
+    },
+    {
+      "name": "Return the interior centre directly without mapping through the entry-exit stack",
+      "old": "return interiors.PositionRelativeToOutside(Centre(player));",
+      "new": "static_cast<void>(interiors); return Centre(player);"
+    },
+    {
+      "name": "Walk the dummy pool forwards instead of backwards",
+      "old": "const auto& slot = slots[i - 1];",
+      "new": "const auto& slot = slots[slots.size() - i];"
+    },
+    {
+      "name": "Ignore the actual ground height after querying it",
+      "old": "const Vector3 probe{matrix.position.x, matrix.position.y, matrix.position.z + height};\n        matrix.position.z = services.groundZ(probe) - model.minZ;",
+      "new": "const Vector3 probe{matrix.position.x, matrix.position.y, matrix.position.z + height};\n        static_cast<void>(services.groundZ(probe)); matrix.position.z = -model.minZ;"
+    },
+    {
+      "name": "Choose the highest lamp sphere instead of the lowest sphere below the sentinel",
+      "old": "if (centre.z < best.z) best = centre;",
+      "new": "if (centre.z > best.z) best = centre;"
+    },
+    {
+      "name": "Collapse the buoy's two rounded products into an algebraically similar product",
+      "old": "matrix.position.z = (6.f - .5f * height) + .2f * height;",
+      "new": "matrix.position.z = 6.f - .3f * height;"
+    }
+  ]
+}
