@@ -3,6 +3,7 @@
 #include "PedJumpInternal.h"
 #include "PedReactions.h"
 #include "PedWander.h"
+#include "HeadingSecondaryArrest.h"
 
 #include <vector>
 
@@ -87,10 +88,14 @@ struct Pause : Simple {
 struct AchieveHeading : Simple {
     AchieveHeading(float heading, float rate = 0.5f, float tolerance = 0.2f) // 0x667E20
         : heading(heading), rate(rate), tolerance(tolerance) {}
-    std::int32_t Type() const override { return ped_task::AchieveHeading; }
+    std::int32_t Type() const override { return ped_task::AchieveHeading; } // 0x667E60
+    std::unique_ptr<AchieveHeading> Clone() const; // 0x66CCF0
+    void SetUpIK(HeadingIkInputs in, HeadingIkHost& host); // 0x667F20
+    void QuitIK(bool isLooking, HeadingIkHost& host); // 0x667E80
     bool MakeAbortable(Context& c, int priority, const Event* event) override; // 0x667EB0
     bool ProcessPed(Context& c) override;                                      // 0x668060
     float heading{}, rate{}, tolerance{};
+    bool doingIk{};
 };
 
 // CTaskSimpleAnim with CTaskSimpleRunAnim (0x20 bytes) and CTaskSimpleRunTimedAnim (0x34 bytes):
