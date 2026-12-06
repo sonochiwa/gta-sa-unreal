@@ -1,0 +1,45 @@
+{
+  "file": "Source/SaGameCore/Private/HitPedWithCar.cpp",
+  "mutations": [
+    {
+      "name": "Hurt threshold incorrectly includes equality",
+      "old": "t.impulse > (player ? 10.0f : 6.0f)",
+      "new": "t.impulse >= (player ? 10.0f : 6.0f)"
+    },
+    {
+      "name": "Negative ped types are incorrectly treated as players",
+      "old": "const bool player = ped.type == 0 || ped.type == 1;\n    return t.impulse > (player ? 20.0f : 12.0f);",
+      "new": "const bool player = ped.type <= 1;\n    return t.impulse > (player ? 20.0f : 12.0f);"
+    },
+    {
+      "name": "Vertical injury includes the exact normal threshold",
+      "old": "ped.damageNormalZ < -0.8f",
+      "new": "ped.damageNormalZ <= -0.8f"
+    },
+    {
+      "name": "Evasive direction loses the left-side negation",
+      "old": "case 1: return {m.right.x * -1.0f,m.right.y * -1.0f,m.right.z * -1.0f};",
+      "new": "case 1: return m.right;"
+    },
+    {
+      "name": "Child deletion runs before vehicle reference cleanup",
+      "old": "if (t.vehicle != None) world.CleanUpVehicle(t.vehicle);\n    if (t.subTask != None) world.DeleteChild(t.subTask);",
+      "new": "if (t.subTask != None) world.DeleteChild(t.subTask);\n    if (t.vehicle != None) world.CleanUpVehicle(t.vehicle);"
+    },
+    {
+      "name": "Fall animation is selected after the allocator callback",
+      "old": "if (type == Fall) {\n        switch (t.hitSide) {\n        case 0: q.animId = 26; break;\n        case 1: q.animId = 25; break;\n        case 2: q.animId = 24; break;\n        case 3: q.animId = 27; break;\n        }\n    }\n    const auto child = world.AllocateChild(type);\n    if (child == None) return None;",
+      "new": "const auto child = world.AllocateChild(type);\n    if (child == None) return None;\n    if (type == Fall) {\n        switch (t.hitSide) {\n        case 0: q.animId = 26; break;\n        case 1: q.animId = 25; break;\n        case 2: q.animId = 24; break;\n        case 3: q.animId = 27; break;\n        }\n    }"
+    },
+    {
+      "name": "Hurt next-step reverses the will-kill result",
+      "old": "world.HurtChildWillKill(t.subTask) ? None : CreateSubTask(t,Fall,world)",
+      "new": "world.HurtChildWillKill(t.subTask) ? CreateSubTask(t,Fall,world) : None"
+    },
+    {
+      "name": "Clone preserves modified down time instead of reconstructing it",
+      "old": "Construct(copy,t.vehicle,t.impulse,world);\n    return true;",
+      "new": "Construct(copy,t.vehicle,t.impulse,world);\n    copy.downTime = t.downTime;\n    return true;"
+    }
+  ]
+}
