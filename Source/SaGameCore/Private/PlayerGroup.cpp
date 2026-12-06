@@ -1,4 +1,5 @@
 #include "PlayerGroup.h"
+#include "GoToStandStill.h"
 
 #include "Weather.h" // DistToLine (CCollision::DistToLine 0x417610)
 
@@ -291,9 +292,7 @@ GangFollowerSeek GangFollowerSeekStep(GangFollowerState& state, const GangLeader
         state.offset = {lx, ly, 0.0f}; // 0x662DCB: the offset becomes leader - ped
     }
     // 0x668250 with radius 5 and, for a sprinting seek, 10.
-    const float px = out.point.x - pedPosition.x, py = out.point.y - pedPosition.y;
-    const float squared = px * px + py * py;
-    out.moveState = squared < 5.0f * 5.0f ? 4 : squared < 10.0f * 10.0f ? 6 : 7;
+    out.moveState = gotostand::SelectMoveState(pedPosition, out.point, 5.0f, 10.0f);
     return out;
 }
 

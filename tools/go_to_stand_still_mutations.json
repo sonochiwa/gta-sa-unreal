@@ -1,0 +1,45 @@
+{
+  "file": "Source/SaGameCore/Private/GoToStandStill.cpp",
+  "mutations": [
+    {
+      "name": "SetTarget incorrectly fixes the PC self-radius comparison",
+      "old": "std::isnan(t.radius)",
+      "new": "t.radius != radius"
+    },
+    {
+      "name": "Walking exact-stop clamp uses the running minimum",
+      "old": "move > 4 ? 1.0f : 0.5f",
+      "new": "move >= 4 ? 1.0f : 0.5f"
+    },
+    {
+      "name": "Constructor treats the entire overshoot byte as bool",
+      "old": "(overshoot & 1)",
+      "new": "(overshoot != 0)"
+    },
+    {
+      "name": "Move-state walk boundary includes equality",
+      "old": "distance < run*run",
+      "new": "distance <= run*run"
+    },
+    {
+      "name": "Exact stop uses blend 16 below the extracted-speed threshold",
+      "old": "if (ped.extractedVelocityY < 0.01f) delta = 8.0f;",
+      "new": "if (ped.extractedVelocityY < 0.01f) delta = 16.0f;"
+    },
+    {
+      "name": "Tracking sets the overshoot bit instead of dont-complete",
+      "old": "world.GoToChild(child).flags |= 0x10;",
+      "new": "world.GoToChild(child).flags |= 0x08;"
+    },
+    {
+      "name": "Parent success copies the child overshoot bit",
+      "old": "(world.GoToChild(t.subTask).flags & 4) << 2",
+      "new": "(world.GoToChild(t.subTask).flags & 8) << 1"
+    },
+    {
+      "name": "New target restarts even after child abort refusal",
+      "old": "if (world.AbortChild(t.subTask)) return CreateFirstSubTask(t,ped,world);",
+      "new": "if ((static_cast<void>(world.AbortChild(t.subTask)), true)) return CreateFirstSubTask(t,ped,world);"
+    }
+  ]
+}
