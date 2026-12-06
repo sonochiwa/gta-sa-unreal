@@ -2,7 +2,7 @@
  "generated": "2026-12-06",
  "coverage": {
   "total": 9218,
-  "cited": 4937,
+  "cited": 4938,
   "areas": [
    {
     "name": "Ped tasks (AI)",
@@ -26,7 +26,7 @@
    },
    {
     "name": "Ped events",
-    "percent": 75.8
+    "percent": 76.0
    },
    {
     "name": "Streaming and loading",
@@ -682,7 +682,7 @@
   },
   {
    "date": "2026-12-06",
-   "cited": 4937
+   "cited": 4938
   }
  ]
 }
