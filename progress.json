@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-06 21:37",
- "commit": "3eaa733",
+ "generated": "2026-12-06 21:52",
+ "commit": "8207414",
  "coverage": {
   "total": 9218,
   "cited": 4810,
@@ -245,7 +245,7 @@
   "open": 87,
   "closed": 5
  },
- "adrs": 211,
+ "adrs": 212,
  "story": {
   "missions": [
    {
@@ -1388,8 +1388,8 @@
     "commits": 60
    }
   ],
-  "total_commits": 895,
-  "total_merges": 325,
+  "total_commits": 897,
+  "total_merges": 326,
   "started": "2026-12-01"
  },
  "setup": {
