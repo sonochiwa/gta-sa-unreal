@@ -1,0 +1,45 @@
+{
+  "file": "Source/SaGameCore/Private/StealCarTask.cpp",
+  "mutations": [
+    {
+      "name": "Original-driver slot retains its post-cleanup value",
+      "old": "    if (type == 701) {\n        if (state.originalDriver) s.cleanReference(state.originalDriver, self, StealCarReference::OriginalDriver);",
+      "new": "    if (type == 701) {\n        if (state.originalDriver) s.cleanReference(state.originalDriver, self, StealCarReference::OriginalDriver);\n        state.originalDriver = 0;"
+    },
+    {
+      "name": "Missing-target Next passes no actor to Finished",
+      "old": "    if (!state.vehicle) return CreateStealCarSubTask(state, self, 1302, 0, s);",
+      "new": "    if (!state.vehicle) return CreateStealCarSubTask(state, self, 1302, ped, s);"
+    },
+    {
+      "name": "Control returns the child captured before callbacks",
+      "old": "    return current;",
+      "new": "    static_cast<void>(current);\n    return state.child;"
+    },
+    {
+      "name": "Create AutoDriver before mugging speech",
+      "old": "        const auto task = CreateStealCarSubTask(state, self, 827, 0, s);\n        if (s.ped(ped).type == 20) s.say(ped, 146);\n        if (state.originalDriver && s.ped(state.originalDriver).type != 0 && s.ped(state.originalDriver).type != 1)\n            s.say(state.originalDriver, 145);\n",
+      "new": "        if (s.ped(ped).type == 20) s.say(ped, 146);\n        if (state.originalDriver && s.ped(state.originalDriver).type != 0 && s.ped(state.originalDriver).type != 1)\n            s.say(state.originalDriver, 145);\n        const auto task = CreateStealCarSubTask(state, self, 827, 0, s);\n"
+    },
+    {
+      "name": "Read criminal type after the flee factory",
+      "old": "        const auto task = CreateStealCarSubTask(state, self, 726, 0, s);\n        if (s.ped(ped).type == 20) {",
+      "new": "        const bool criminal = s.ped(ped).type == 20;\n        const auto task = CreateStealCarSubTask(state, self, 726, 0, s);\n        if (criminal) {"
+    },
+    {
+      "name": "Final cruise uses the actor current vehicle",
+      "old": "            s.vehicle(s.ped(ped).vehicle).mission = 1;\n            s.vehicle(s.ped(ped).vehicle).cruiseSpeed = 10;",
+      "new": "            s.vehicle(state.vehicle).mission = 1;\n            s.vehicle(state.vehicle).cruiseSpeed = 10;"
+    },
+    {
+      "name": "Clone resets driver reference and timer",
+      "old": "    if (task) InitialiseStealCarTask(clone, task, state.vehicle, s);",
+      "new": "    if (task) { InitialiseStealCarTask(clone, task, state.vehicle, s); clone.originalDriver = state.originalDriver; clone.timer = state.timer; clone.timerStopped = state.timerStopped; }"
+    },
+    {
+      "name": "Timeout includes deadline equality",
+      "old": "state.timer.IsOutOfTime(s.now()) && s.abortChild",
+      "new": "s.now() > state.timer.start + state.timer.interval && s.abortChild"
+    }
+  ]
+}
