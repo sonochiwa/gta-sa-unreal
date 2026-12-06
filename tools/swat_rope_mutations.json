@@ -1,0 +1,45 @@
+{
+  "file": "Source/SaGameCore/Private/SwatRope.cpp",
+  "mutations": [
+    {
+      "name": "Abort includes health exactly 20",
+      "old": "ped.health < 20.0f",
+      "new": "ped.health <= 20.0f"
+    },
+    {
+      "name": "Landing includes the exact two-meter boundary",
+      "old": "aboveGround < ground.z",
+      "new": "aboveGround <= ground.z"
+    },
+    {
+      "name": "Missing rope asks the scene again instead of aborting",
+      "old": "} else if (world.AbortChild(task.subTask, ped, 1, None)) {\n        return CreateSubTask(TaskNone, ped, world);",
+      "new": "} else if (world.FindCoorsAlongRope(task.ropeId, task.positionAlongRope, position)) {\n        return CreateSubTask(TaskNone, ped, world);"
+    },
+    {
+      "name": "Denied landing abort incorrectly continues descending",
+      "old": "if (world.AbortChild(task.subTask, ped, 1, None)) return CreateSubTask(TaskNone, ped, world);\n        return current;",
+      "new": "if (world.AbortChild(task.subTask, ped, 1, None)) return CreateSubTask(TaskNone, ped, world);"
+    },
+    {
+      "name": "Rope progress combines the multiply and add in float64",
+      "old": "const float distanceStep = timeStep * 0.003f;\n    task.positionAlongRope = AddX87(distanceStep, task.positionAlongRope);",
+      "new": "const float distanceStep = timeStep * 0.003f;\n    if ((std::bit_cast<std::uint32_t>(timeStep) & 0x7F800000u) < 0x7F800000u &&\n        (std::bit_cast<std::uint32_t>(task.positionAlongRope) & 0x7F800000u) < 0x7F800000u)\n        task.positionAlongRope = static_cast<float>(static_cast<double>(timeStep) * 0.003f + task.positionAlongRope);\n    else task.positionAlongRope = AddX87(distanceStep, task.positionAlongRope);"
+    },
+    {
+      "name": "Release clears unrelated ped flags",
+      "old": "if (clearStanding) ped.pedFlags &= ~std::uint32_t{1};",
+      "new": "if (clearStanding) ped.pedFlags = 0;"
+    },
+    {
+      "name": "Scalar delete tests the whole byte",
+      "old": "if (deleteFlags & 1) world.FreeTask();",
+      "new": "if (deleteFlags != 0) world.FreeTask();"
+    },
+    {
+      "name": "Equal NaN payloads keep a negative accumulator instead of choosing positive",
+      "old": "return std::bit_cast<float>((a < b ? a : b) | 0x00400000u);",
+      "new": "return Quiet(accumulator);"
+    }
+  ]
+}
