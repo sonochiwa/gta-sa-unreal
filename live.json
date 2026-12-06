@@ -1,0 +1,80 @@
+{
+ "openPr": 0,
+ "mergedPr": 175,
+ "free": 393,
+ "claimed": 1,
+ "review": 0,
+ "merges": [
+  {
+   "n": 736,
+   "title": "Port throw controller, fresh projectile clones and tired task lifecycle",
+   "url": "https://github.com/sonochiwa/gta-sa-unreal-dev/pull/736",
+   "who": "yoruhaku",
+   "at": "2026-12-06T21:36:50Z"
+  },
+  {
+   "n": 703,
+   "title": "Port attention and quiet sound events",
+   "url": "https://github.com/sonochiwa/gta-sa-unreal-dev/pull/703",
+   "who": "sonochiwa",
+   "at": "2026-12-06T21:36:50Z"
+  },
+  {
+   "n": 699,
+   "title": "Port set-piece management and vehicle scanning; match Wanted reset",
+   "url": "https://github.com/sonochiwa/gta-sa-unreal-dev/pull/699",
+   "who": "sonochiwa",
+   "at": "2026-12-06T21:36:50Z"
+  },
+  {
+   "n": 696,
+   "title": "Port CarAlign lifecycle and native heading correction",
+   "url": "https://github.com/sonochiwa/gta-sa-unreal-dev/pull/696",
+   "who": "sonochiwa",
+   "at": "2026-12-06T21:36:50Z"
+  },
+  {
+   "n": 693,
+   "title": "Port the interior chair seating task",
+   "url": "https://github.com/sonochiwa/gta-sa-unreal-dev/pull/693",
+   "who": "yoruhaku",
+   "at": "2026-12-06T21:36:50Z"
+  },
+  {
+   "n": 746,
+   "title": "Port vehicle auxiliary state and component callbacks",
+   "url": "https://github.com/sonochiwa/gta-sa-unreal-dev/pull/746",
+   "who": "sonochiwa",
+   "at": "2026-12-06T21:36:49Z"
+  },
+  {
+   "n": 730,
+   "title": "Port slow dragged-out task lifecycle and fix line-up signed zero",
+   "url": "https://github.com/sonochiwa/gta-sa-unreal-dev/pull/730",
+   "who": "yoruhaku",
+   "at": "2026-12-06T21:36:49Z"
+  },
+  {
+   "n": 726,
+   "title": "Complete water and bike events and share the live water filter",
+   "url": "https://github.com/sonochiwa/gta-sa-unreal-dev/pull/726",
+   "who": "yoruhaku",
+   "at": "2026-12-06T21:36:49Z"
+  },
+  {
+   "n": 725,
+   "title": "Port car fall-out animation task and door callback",
+   "url": "https://github.com/sonochiwa/gta-sa-unreal-dev/pull/725",
+   "who": "sonochiwa",
+   "at": "2026-12-06T21:36:49Z"
+  },
+  {
+   "n": 719,
+   "title": "Port potential obstacle and player group command events",
+   "url": "https://github.com/sonochiwa/gta-sa-unreal-dev/pull/719",
+   "who": "yoruhaku",
+   "at": "2026-12-06T21:36:49Z"
+  }
+ ],
+ "at": "2026-12-06T21:50:01+00:00"
+}
