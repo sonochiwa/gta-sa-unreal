@@ -1,4 +1,5 @@
 #include "TrafficOccupants.h"
+#include "PopulationHelpers.h"
 
 #include <algorithm>
 
@@ -55,8 +56,8 @@ PedModelChoice VehiclePed(const TrafficOccupantInputs& in, const TrafficCrew& cr
         return {groups.ChooseCivilianOccupation(in.civilian, cycle, zones), -1};
     default:
         if (in.rating >= 14 && in.rating <= 23)
-            return {groups.ChooseGangOccupation(unsigned(in.rating - 14), in.worldZone,
-                                               in.gangOverride[in.rating - 14], random),
+            return {ChoosePopulationGangOccupation(in.rating - 14, in.worldZone,
+                                                    in.gangOverride[in.rating - 14], groups, random),
                     in.rating - 7, true};
         return {TrafficOccupants::ChooseCivilianOccupationForVehicle(in, crew, cycle, zones, groups),
                 -1, true};
@@ -67,23 +68,7 @@ PedModelChoice VehiclePed(const TrafficOccupantInputs& in, const TrafficCrew& cr
 int TrafficOccupants::FindSpecificDriverModelForCar(int model, unsigned level,
                                                     const PopulationGroups& groups,
                                                     CrtRandom& random) {
-    switch (model) {
-    case 409:
-        return 255;
-    case 423:
-        return 264;
-    case 428:
-        return 71;
-    case 448:
-        return 155;
-    case 481:
-        return 23;
-    case 463: {
-        const int choice = int((float(random.Next()) * (1.f / 32768.f)) * 3.f);
-        return choice == 0 ? 247 : choice == 1 ? 248 : -1;
-    }
-    case 420:
-    case 438: {
+    return FindPopulationDriverModel(model, [&] {
         constexpr std::array models{262, 261, 220, 234, 182, 206};
         cabDriverIndex = std::clamp(cabDriverIndex, 0, 5);
         const auto* last = groups.Model(models[cabDriverIndex]);
@@ -91,18 +76,18 @@ int TrafficOccupants::FindSpecificDriverModelForCar(int model, unsigned level,
             cabDriverIndex =
                 int(level * 2) - int((float(random.Next()) * (1.f / 32768.f)) * -2.f) - 2;
         return models[cabDriverIndex];
-    }
-    default:
-        return -1;
-    }
+    }, random);
 }
 
 std::vector<int> TrafficOccupants::LoadSpecificDriverModelsForCar(int model, unsigned level,
                                                                   const PopulationGroups& groups,
                                                                   CrtRandom& random) {
-    if (model == 463) return {247, 248};
-    const int driver = FindSpecificDriverModelForCar(model, level, groups, random);
-    return driver >= 0 ? std::vector<int>{driver} : std::vector<int>{};
+    std::vector<int> models;
+    PopulationDriverServices services;
+    services.defaultCabDriver = [&] { return FindSpecificDriverModelForCar(420, level, groups, random); };
+    services.requestModel = [&](std::int32_t driver, std::uint32_t) { models.push_back(driver); };
+    LoadPopulationDriverModels(model, services);
+    return models;
 }
 
 int TrafficOccupants::ChooseCivilianOccupationForVehicle(const TrafficOccupantInputs& in,

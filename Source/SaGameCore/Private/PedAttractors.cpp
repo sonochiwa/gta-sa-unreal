@@ -1,4 +1,5 @@
 #include "PedAttractors.h"
+#include "PopulationHelpers.h"
 
 #include "PlayerControl.h"
 #include "PedPhysicsInternal.h"
@@ -285,8 +286,7 @@ std::int32_t GeneratePedsAtAttractors(const GenerateAtAttractorsInputs& inputs, 
             }
             const PedAttractorEffect& fx = entity.effects[static_cast<std::size_t>(effect)];
             // 0x615A3A: ATM, seat, stop and park only after 8 and before 20 h.
-            if ((fx.attractorType == 0 || fx.attractorType == 1 || fx.attractorType == 2 || fx.attractorType == 8) &&
-                (inputs.hour <= 8 || inputs.hour >= 20)) {
+            if (!IsPopulationEffectTimeCorrect(static_cast<std::uint8_t>(fx.attractorType), inputs.hour)) {
                 continue;
             }
             if ((fx.flags & 1) != 0 && !(entity.isObject && entity.enableDisabledAttractors)) {
