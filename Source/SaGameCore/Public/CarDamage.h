@@ -125,6 +125,8 @@ struct CarDamageState {
     float burnTimer{};                         // +0x8E4
     bool fireParticle{};                       // m_pFireParticle (+0x57C) is set
     std::uint16_t bombTimer{};                 // +0x4DE
+    std::int32_t bombOwner{-1};                // +0x4CC: host entity handle, -1 is null
+    std::int32_t fireSlot{-1};                 // +0x490: FireManager index, -1 is null
     std::int32_t whoDetonatedMe{-1};           // +0x4E0
     std::int32_t explosionVictim{-1};          // +0x928: the entity blamed for the fire
     std::int32_t lastDamageEntity{-1};         // +0x50C

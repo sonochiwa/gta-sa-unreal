@@ -716,7 +716,8 @@ void VehiclePhysicsWorld::ProcessVehicleControl(VehiclePhysicsState& car, const 
     car.autoFlags &= ~0x40;
     car.vehicleFlags &= ~VehicleFlag::kWarnedPeds;
     car.vehicleLowerFlags &= ~VehicleFlag::kRestingOnPhysical;
-    // The driver is in: bDriverLastFrame (bombs are not ported).
+    // The driver is in: bDriverLastFrame. VehicleAuxiliary ports bomb activation; this path
+    // does not yet supply its CarDamageState to ActivateVehicleBombWhenEntered.
     car.vehicleLowerFlags |= VehicleFlag::kDriverLastFrame;
     // 0x6B19B7: ALL_CARS_HAVE_NITRO (or the taxi boost, not ported) installs a nitro that never
     // runs out of boosts.
@@ -730,7 +731,7 @@ void VehiclePhysicsWorld::ProcessVehicleControl(VehiclePhysicsState& car, const 
         ProcessAI(c, input, extraFlags);
     }
     // CAutomobile::VehicleDamage (CarDamage.h); model controls (tanks, tow trucks, hydraulics,
-    // nitro) and car bombs are not ported.
+    // nitro) and car-bomb lifecycle integration are not wired here.
     if (vehicleDamage) {
         vehicleDamage(car);
     }

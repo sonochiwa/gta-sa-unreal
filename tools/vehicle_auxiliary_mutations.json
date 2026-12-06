@@ -1,0 +1,45 @@
+{
+  "file": "Source/SaGameCore/Private/VehicleAuxiliary.cpp",
+  "mutations": [
+    {
+      "name": "Count an unchanged law-enforcer state as another transition",
+      "old": "if (current == (state != 0)) return;",
+      "new": "static_cast<void>(current);"
+    },
+    {
+      "name": "Leave the script-owned fire flag set before extinguishing",
+      "old": "fires.fires[static_cast<std::size_t>(damage.fireSlot)].flags &= ~fire_flag::CreatedByScript;",
+      "new": "static_cast<void>(fires.fires[static_cast<std::size_t>(damage.fireSlot)].flags);"
+    },
+    {
+      "name": "Raise a wrecked vehicle's health while extinguishing it",
+      "old": "if (car.status != 5) car.health = car.health > 300.f ? car.health : 300.f;",
+      "new": "car.health = car.health > 300.f ? car.health : 300.f;"
+    },
+    {
+      "name": "Truncate the timed bomb fuse to a byte instead of its native word",
+      "old": "damage.bombTimer = 7000;",
+      "new": "damage.bombTimer = static_cast<std::uint8_t>(7000);"
+    },
+    {
+      "name": "Retrigger the ignition bomb even when the driver was already present",
+      "old": "if (!(car.vehicleLowerFlags & VehicleFlag::kDriverLastFrame) && (damage.bombAndLights & 7) == 5) {",
+      "new": "if ((damage.bombAndLights & 7) == 5) {"
+    },
+    {
+      "name": "Collapse the RC ceiling's two rounded operations into one subtraction",
+      "old": "return (height - 1000.f) + 500.f;",
+      "new": "return height - 500.f;"
+    },
+    {
+      "name": "Preserve unrelated atomic flags instead of writing exactly zero or four",
+      "old": "if (atomic.id & 3) atomic.objectFlags = (atomic.id & 3) == selection ? 4 : 0;",
+      "new": "if (atomic.id & 3) atomic.objectFlags = static_cast<std::uint8_t>((atomic.objectFlags & ~4u) | ((atomic.id & 3) == selection ? 4u : 0u));"
+    },
+    {
+      "name": "Clamp component alpha instead of truncating to its low byte",
+      "old": "material.color[3] = static_cast<std::uint8_t>(alpha);",
+      "new": "material.color[3] = alpha < 0 ? 0 : alpha > 255 ? 255 : static_cast<std::uint8_t>(alpha);"
+    }
+  ]
+}
