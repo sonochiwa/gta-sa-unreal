@@ -1,0 +1,45 @@
+{
+  "file": "Source/SaGameCore/Private/BikeJacked.cpp",
+  "mutations": [
+    {
+      "name": "Clone narrows the stored driver byte to bool",
+      "old": "Construct(copy, task.vehicle, task.door, task.downTime, task.draggingPed, task.wasDriver, world);",
+      "new": "Construct(copy, task.vehicle, task.door, task.downTime, task.draggingPed, task.wasDriver != 0, world);"
+    },
+    {
+      "name": "Immediate abort incorrectly detaches the finish callback",
+      "old": "if (task.animation) task.animation->blendDelta = -1000.0f;",
+      "new": "if (task.animation) { task.animation->blendDelta = -1000.0f; task.animation->callback = Callback::Default; task.animation->callbackTask = nullptr; }"
+    },
+    {
+      "name": "Finish callback chooses a rear door instead of right-front",
+      "old": "task.door == 10 || task.door == 8 ? 0x69 : 0x6A",
+      "new": "task.door == 10 || task.door == 11 ? 0x69 : 0x6A"
+    },
+    {
+      "name": "Dragging time includes exactly 0.3 seconds",
+      "old": "draggingAnimation->currentTime > 0.3f",
+      "new": "draggingAnimation->currentTime >= 0.3f"
+    },
+    {
+      "name": "Speech coin flip puts 512 into the wrong branch",
+      "old": "(world.RandomNumber() & 1023) > 512",
+      "new": "(world.RandomNumber() & 1023) >= 512"
+    },
+    {
+      "name": "Animation search loses right-side priority",
+      "old": "draggingAnimation = world.FindAnimation(task.draggingPed, 0x16D);",
+      "new": "draggingAnimation = world.FindAnimation(task.draggingPed, 0x16C);"
+    },
+    {
+      "name": "Driver flag tests the entire byte instead of its low bit",
+      "old": "(task.wasDriver & 1) != 0",
+      "new": "task.wasDriver != 0"
+    },
+    {
+      "name": "Finish animation is cleared before the event is queued",
+      "old": "world.AddKnockOffEvent(ped, event);\n        task.finishAnimation = NoAnimation;",
+      "new": "task.finishAnimation = NoAnimation;\n        world.AddKnockOffEvent(ped, event);"
+    }
+  ]
+}
