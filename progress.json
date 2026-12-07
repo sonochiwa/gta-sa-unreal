@@ -2,7 +2,7 @@
  "generated": "2026-12-07",
  "coverage": {
   "total": 9218,
-  "cited": 5785,
+  "cited": 5839,
   "areas": [
    {
     "name": "Ped tasks (AI)",
@@ -18,11 +18,11 @@
    },
    {
     "name": "Other game systems",
-    "percent": 39.7
+    "percent": 40.4
    },
    {
     "name": "Peds and population",
-    "percent": 70.5
+    "percent": 73.5
    },
    {
     "name": "Ped events",
@@ -30,11 +30,11 @@
    },
    {
     "name": "Streaming and loading",
-    "percent": 28.8
+    "percent": 29.3
    },
    {
     "name": "Traffic and vehicles",
-    "percent": 57.6
+    "percent": 59.1
    },
    {
     "name": "World rendering",
@@ -42,7 +42,7 @@
    },
    {
     "name": "HUD and menus",
-    "percent": 54.2
+    "percent": 63.2
    },
    {
     "name": "Missions, saves, replays",
@@ -54,7 +54,7 @@
    },
    {
     "name": "World and game loop",
-    "percent": 57.3
+    "percent": 57.8
    },
    {
     "name": "Input and cheats",
@@ -686,7 +686,7 @@
   },
   {
    "date": "2026-12-07",
-   "cited": 5785
+   "cited": 5839
   }
  ]
 }
