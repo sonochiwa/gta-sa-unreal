@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-06",
+ "generated": "2026-12-07",
  "coverage": {
   "total": 9218,
-  "cited": 4939,
+  "cited": 4947,
   "areas": [
    {
     "name": "Ped tasks (AI)",
-    "percent": 57.2
+    "percent": 57.5
    },
    {
     "name": "Peds, vehicles, objects",
@@ -683,6 +683,10 @@
   {
    "date": "2026-12-06",
    "cited": 4939
+  },
+  {
+   "date": "2026-12-07",
+   "cited": 4947
   }
  ]
 }
