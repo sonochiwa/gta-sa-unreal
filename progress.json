@@ -2,11 +2,11 @@
  "generated": "2026-12-07",
  "coverage": {
   "total": 9218,
-  "cited": 4956,
+  "cited": 4965,
   "areas": [
    {
     "name": "Ped tasks (AI)",
-    "percent": 57.9
+    "percent": 58.3
    },
    {
     "name": "Peds, vehicles, objects",
@@ -82,7 +82,7 @@
    },
    {
     "name": "Interiors",
-    "percent": 2.6
+    "percent": 3.4
    },
    {
     "name": "Script commands",
@@ -686,7 +686,7 @@
   },
   {
    "date": "2026-12-07",
-   "cited": 4956
+   "cited": 4965
   }
  ]
 }
