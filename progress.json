@@ -2,15 +2,15 @@
  "generated": "2026-12-07",
  "coverage": {
   "total": 9218,
-  "cited": 5514,
+  "cited": 5622,
   "areas": [
    {
     "name": "Ped tasks (AI)",
-    "percent": 74.4
+    "percent": 78.9
    },
    {
     "name": "Peds, vehicles, objects",
-    "percent": 55.7
+    "percent": 56.1
    },
    {
     "name": "Audio",
@@ -22,7 +22,7 @@
    },
    {
     "name": "Peds and population",
-    "percent": 67.7
+    "percent": 67.9
    },
    {
     "name": "Ped events",
@@ -50,7 +50,7 @@
    },
    {
     "name": "Effects",
-    "percent": 38.2
+    "percent": 38.6
    },
    {
     "name": "World and game loop",
@@ -686,7 +686,7 @@
   },
   {
    "date": "2026-12-07",
-   "cited": 5514
+   "cited": 5622
   }
  ]
 }
