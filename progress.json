@@ -2,11 +2,11 @@
  "generated": "2026-12-07",
  "coverage": {
   "total": 9218,
-  "cited": 4965,
+  "cited": 5041,
   "areas": [
    {
     "name": "Ped tasks (AI)",
-    "percent": 58.3
+    "percent": 60.4
    },
    {
     "name": "Peds, vehicles, objects",
@@ -70,7 +70,7 @@
    },
    {
     "name": "Camera",
-    "percent": 41.5
+    "percent": 56.8
    },
    {
     "name": "Collision",
@@ -686,7 +686,7 @@
   },
   {
    "date": "2026-12-07",
-   "cited": 4965
+   "cited": 5041
   }
  ]
 }
