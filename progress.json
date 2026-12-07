@@ -2,19 +2,19 @@
  "generated": "2026-12-07",
  "coverage": {
   "total": 9218,
-  "cited": 5041,
+  "cited": 5274,
   "areas": [
    {
     "name": "Ped tasks (AI)",
-    "percent": 60.4
+    "percent": 64.8
    },
    {
     "name": "Peds, vehicles, objects",
-    "percent": 53.6
+    "percent": 54.8
    },
    {
     "name": "Audio",
-    "percent": 51.6
+    "percent": 51.7
    },
    {
     "name": "Other game systems",
@@ -22,11 +22,11 @@
    },
    {
     "name": "Peds and population",
-    "percent": 65.5
+    "percent": 67.0
    },
    {
     "name": "Ped events",
-    "percent": 76.0
+    "percent": 100.0
    },
    {
     "name": "Streaming and loading",
@@ -34,11 +34,11 @@
    },
    {
     "name": "Traffic and vehicles",
-    "percent": 52.7
+    "percent": 53.6
    },
    {
     "name": "World rendering",
-    "percent": 48.8
+    "percent": 49.1
    },
    {
     "name": "HUD and menus",
@@ -50,7 +50,7 @@
    },
    {
     "name": "Effects",
-    "percent": 37.8
+    "percent": 38.2
    },
    {
     "name": "World and game loop",
@@ -62,7 +62,7 @@
    },
    {
     "name": "Model info",
-    "percent": 16.2
+    "percent": 16.7
    },
    {
     "name": "Weapons and damage",
@@ -70,7 +70,7 @@
    },
    {
     "name": "Camera",
-    "percent": 56.8
+    "percent": 57.4
    },
    {
     "name": "Collision",
@@ -78,7 +78,7 @@
    },
    {
     "name": "Animation",
-    "percent": 39.8
+    "percent": 40.6
    },
    {
     "name": "Interiors",
@@ -686,7 +686,7 @@
   },
   {
    "date": "2026-12-07",
-   "cited": 5041
+   "cited": 5274
   }
  ]
 }
