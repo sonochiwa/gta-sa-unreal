@@ -2,7 +2,7 @@
  "generated": "2026-12-07",
  "coverage": {
   "total": 9218,
-  "cited": 5747,
+  "cited": 5753,
   "areas": [
    {
     "name": "Ped tasks (AI)",
@@ -10,7 +10,7 @@
    },
    {
     "name": "Peds, vehicles, objects",
-    "percent": 56.2
+    "percent": 56.4
    },
    {
     "name": "Audio",
@@ -22,7 +22,7 @@
    },
    {
     "name": "Peds and population",
-    "percent": 68.3
+    "percent": 68.7
    },
    {
     "name": "Ped events",
@@ -30,7 +30,7 @@
    },
    {
     "name": "Streaming and loading",
-    "percent": 28.5
+    "percent": 28.8
    },
    {
     "name": "Traffic and vehicles",
@@ -54,7 +54,7 @@
    },
    {
     "name": "World and game loop",
-    "percent": 56.9
+    "percent": 57.3
    },
    {
     "name": "Input and cheats",
@@ -686,7 +686,7 @@
   },
   {
    "date": "2026-12-07",
-   "cited": 5747
+   "cited": 5753
   }
  ]
 }
