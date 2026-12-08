@@ -1,16 +1,16 @@
 {
- "generated": "2026-12-07",
+ "generated": "2026-12-08",
  "coverage": {
   "total": 9218,
-  "cited": 5839,
+  "cited": 5874,
   "areas": [
    {
     "name": "Ped tasks (AI)",
-    "percent": 84.1
+    "percent": 85.6
    },
    {
     "name": "Peds, vehicles, objects",
-    "percent": 56.6
+    "percent": 56.7
    },
    {
     "name": "Audio",
@@ -22,7 +22,7 @@
    },
    {
     "name": "Peds and population",
-    "percent": 73.5
+    "percent": 73.7
    },
    {
     "name": "Ped events",
@@ -34,7 +34,7 @@
    },
    {
     "name": "Traffic and vehicles",
-    "percent": 59.1
+    "percent": 59.4
    },
    {
     "name": "World rendering",
@@ -687,6 +687,10 @@
   {
    "date": "2026-12-07",
    "cited": 5839
+  },
+  {
+   "date": "2026-12-08",
+   "cited": 5874
   }
  ]
 }
