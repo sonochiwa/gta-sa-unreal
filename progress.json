@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-12",
+ "generated": "2026-12-13",
  "coverage": {
   "total": 9218,
-  "cited": 7658,
+  "cited": 9125,
   "areas": [
    {
     "name": "Ped tasks (AI)",
@@ -14,15 +14,15 @@
    },
    {
     "name": "Audio",
-    "percent": 84.8
+    "percent": 100.0
    },
    {
     "name": "Other game systems",
-    "percent": 58.9
+    "percent": 100.0
    },
    {
     "name": "Peds and population",
-    "percent": 97.9
+    "percent": 99.8
    },
    {
     "name": "Ped events",
@@ -30,31 +30,31 @@
    },
    {
     "name": "Streaming and loading",
-    "percent": 36.9
+    "percent": 93.9
    },
    {
     "name": "Traffic and vehicles",
-    "percent": 80.4
+    "percent": 100.0
    },
    {
     "name": "World rendering",
-    "percent": 58.1
+    "percent": 100.0
    },
    {
     "name": "HUD and menus",
-    "percent": 67.0
+    "percent": 99.3
    },
    {
     "name": "Missions, saves, replays",
-    "percent": 91.1
+    "percent": 99.6
    },
    {
     "name": "Effects",
-    "percent": 39.3
+    "percent": 100.0
    },
    {
     "name": "World and game loop",
-    "percent": 90.8
+    "percent": 100.0
    },
    {
     "name": "Input and cheats",
@@ -62,23 +62,23 @@
    },
    {
     "name": "Model info",
-    "percent": 18.6
+    "percent": 100.0
    },
    {
     "name": "Weapons and damage",
-    "percent": 84.1
+    "percent": 93.8
    },
    {
     "name": "Camera",
-    "percent": 91.3
+    "percent": 100.0
    },
    {
     "name": "Collision",
-    "percent": 43.8
+    "percent": 100.0
    },
    {
     "name": "Animation",
-    "percent": 40.6
+    "percent": 100.0
    },
    {
     "name": "Interiors",
@@ -98,7 +98,7 @@
    },
    {
     "name": "Menus",
-    "percent": 53.8
+    "percent": 100.0
    },
    {
     "name": "Ped attractors",
@@ -114,7 +114,7 @@
    },
    {
     "name": "Text",
-    "percent": 27.8
+    "percent": 94.4
    },
    {
     "name": "Plants and grass",
@@ -653,7 +653,7 @@
     "ready": 94
    }
   ],
-  "updated": "2026-12-12"
+  "updated": "2026-12-13"
  },
  "history": [
   {
@@ -695,6 +695,10 @@
   {
    "date": "2026-12-12",
    "cited": 7658
+  },
+  {
+   "date": "2026-12-13",
+   "cited": 9125
   }
  ]
 }
