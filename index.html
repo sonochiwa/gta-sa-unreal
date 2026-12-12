@@ -61,14 +61,22 @@ h1.name { font: 400 clamp(40px, 6vw, 76px)/1.02 var(--display); margin: 0 0 12px
 .btn.discord { background: var(--graphite); color: #fff; border-color: transparent; }
 .btn:hover { filter: brightness(1.08); }
 
-.gauge { display: grid; gap: 10px; margin-top: 20px; }
-.gauge .big { font: 400 clamp(64px, 10vw, 104px)/.95 var(--display); font-variant-numeric: tabular-nums; color: var(--ink); }
+.stage { border: 1px solid var(--rule); border-radius: 12px; padding: 20px; min-width: 0; }
+.stage-label { font: 600 13px var(--mono); letter-spacing: .05em; text-transform: uppercase; margin: 0 0 6px; }
+.stage h2 { font-size: 24px; text-transform: none; margin-bottom: 12px; }
+.stage-game { background: var(--graphite); color: #fff; }
+.stage-game .stage-label { color: #b6d6c9; }
+.stage-game p:last-child { color: #d3d8df; margin: 0; font-size: 15px; line-height: 1.5; }
+.stage-game a { display: inline-block; color: #b6d6c9; margin-top: 14px; font-size: 14px; }
+.gauge { display: grid; gap: 10px; }
+.gauge .big { font: 400 clamp(64px, 9vw, 88px)/.95 var(--display); font-variant-numeric: tabular-nums; color: inherit; }
 .gauge .big em { font-style: normal; color: var(--accent); margin-left: .08em; }
 .gauge .what { font: 600 17px/1.3 var(--head); margin: 0; }
-.gauge .sub { font: 13px var(--mono); color: var(--muted); }
+.gauge .sub { font: 13px/1.5 var(--mono); color: #d3d8df; }
+.readiness-method { border-top: 1px solid #53616b; padding-top: 16px; margin: 18px 0 12px; font-size: 15px; }
+.readiness-pending { color: #d3d8df; font-size: 14px; }
 .meter { height: 16px; background: var(--track); border-radius: 99px; overflow: hidden; position: relative; }
 .meter > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
-.delta { display: inline-block; font: 600 12px var(--mono); color: var(--accent-ink); background: var(--accent-soft); padding: 2px 8px; border-radius: 99px; }
 
 @media (max-width: 560px) { .stat b { font-size: 28px; } }
 .stat { background: var(--bg2); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; display: grid; gap: 2px; align-content: start; position: relative; overflow: hidden; }
@@ -98,18 +106,7 @@ h3 { font: 600 18px/1.25 var(--head); margin: 0; letter-spacing: .02em; }
 .bar .num b { color: var(--ink); font-weight: 600; }
 @media (max-width: 560px) { .bar { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; } .bar .label { grid-column: 1 / -1; } .bar .track { grid-column: 1; } }
 
-/* Missions */
 .mstats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 18px; }
-.cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(26px, 1fr)); gap: 4px; }
-.cells i { aspect-ratio: 1; border-radius: 4px; display: block; background: var(--track); }
-.cells i:hover { outline: 2px solid var(--ink); outline-offset: 1px; }
-.b0 { background: var(--track) !important; } .b1 { background: #c9cfd8 !important; } .b2 { background: color-mix(in srgb, var(--accent) 35%, #fff) !important; }
-.b3 { background: color-mix(in srgb, var(--accent) 68%, #fff) !important; } .b4 { background: var(--accent) !important; }
-.legend { display: flex; align-items: center; gap: 6px 14px; font: 12px var(--mono); color: var(--muted); margin-top: 14px; flex-wrap: wrap; }
-.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
-details.all { margin-top: 16px; }
-details.all summary { cursor: pointer; font: 600 14px var(--head); letter-spacing: .05em; text-transform: uppercase; color: var(--accent-ink); }
-details.all .bars { margin-top: 14px; max-height: 520px; overflow: auto; padding-right: 6px; }
 
 /* Community */
 .discord-card { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; background: var(--graphite); color: #fff; border: 0; }
@@ -125,7 +122,7 @@ footer p { margin: 0; max-width: 90ch; }
 <header class="top">
   <div class="wrap">
     <nav aria-label="Sections">
-      <a href="#coverage" data-t="navCoverage"></a><a href="#mechanics" data-t="navMechanics"></a><a href="#missions" data-t="navMissions"></a><a href="#community" data-t="navCommunity"></a>
+      <a href="#readiness" data-t="navCoverage"></a><a href="#mechanics" data-t="navMechanics"></a><a href="#community" data-t="navCommunity"></a>
     </nav>
     <div class="tools">
       <div class="seg" role="group" aria-label="Language">
@@ -147,23 +144,29 @@ footer p { margin: 0; max-width: 90ch; }
             <a class="btn discord" href="https://discord.gg/HjSBQMXbyy"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9 0 13.6.3 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8.5 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg><span data-t="ctaDiscord"></span></a>
           </div>
         </div>
-        <div class="gauge">
-          <div class="big" id="pct"></div>
-          <p class="what" data-t="gaugeWhat"></p>
-          <div class="meter" role="img" id="meterBox"><i id="meter"></i></div>
-          <div class="sub"><span id="gaugeSub"></span> <span class="delta" id="delta" hidden></span></div>
-        </div>
+        <section class="stage stage-game" aria-labelledby="gameStageTitle">
+          <p class="stage-label" data-t="gameStageLabel"></p>
+          <h2 id="gameStageTitle" data-t="gameStageTitle"></h2>
+          <div class="gauge">
+            <div class="big" id="pct"></div>
+            <p class="what" data-t="gaugeWhat"></p>
+            <div class="meter" role="img" id="meterBox"><i id="meter"></i></div>
+            <div class="sub" id="gaugeSub"></div>
+          </div>
+          <p class="readiness-method" data-t="readinessMethod"></p>
+          <p class="readiness-pending" id="readinessPending"></p>
+          <a href="#mechanics" data-t="gameStageLink"></a>
+        </section>
       </div>
       <div class="stamp" id="stamp"></div>
-      <p class="note" data-t="coverageCaution"></p>
       <p class="note" id="loadStatus" hidden></p>
     </div>
   </div>
 
   <div class="wrap">
-    <section class="block" id="coverage">
-      <div class="sec-head"><span class="num">01</span><h2 data-t="covTitle"></h2><p data-t="covLead"></p></div>
-      <div class="panel"><div class="bars" id="areas"></div></div>
+    <section class="block" id="readiness">
+      <div class="sec-head"><span class="num">01</span><h2 data-t="readinessTitle"></h2><p data-t="readinessLead"></p></div>
+      <div class="panel"><div class="bars" id="areas"></div><p class="note" data-t="readinessPendingNote"></p></div>
     </section>
 
     <section class="block" id="mechanics">
@@ -175,18 +178,8 @@ footer p { margin: 0; max-width: 90ch; }
       </div>
     </section>
 
-    <section class="block" id="missions">
-      <div class="sec-head"><span class="num">03</span><h2 data-t="misTitle"></h2><p data-t="misLead"></p></div>
-      <div class="panel">
-        <div class="mstats" id="mstats"></div>
-        <div class="cells" id="cells" role="img"></div>
-        <div class="legend" id="misLegend"></div>
-        <details class="all"><summary id="misAll"></summary><div class="bars" id="story"></div></details>
-      </div>
-    </section>
-
     <section class="block" id="community">
-      <div class="sec-head"><span class="num">04</span><h2 data-t="comTitle"></h2></div>
+      <div class="sec-head"><span class="num">03</span><h2 data-t="comTitle"></h2></div>
       <div class="panel discord-card">
         <div><h3 data-t="discordTitle"></h3><p data-t="discordText"></p></div>
         <a class="btn primary" href="https://discord.gg/HjSBQMXbyy">discord.gg/HjSBQMXbyy</a>
@@ -202,92 +195,95 @@ footer p { margin: 0; max-width: 90ch; }
 <script>
 // The page's numbers: embedded when the page is generated; null only in the raw template, which
 // then fetches progress.json next to it.
-let DATA = {"generated": "2026-12-13", "coverage": {"total": 9215, "cited": 9215, "areas": [{"name": "Ped tasks (AI)", "percent": 100.0}, {"name": "Peds, vehicles, objects", "percent": 100.0}, {"name": "Audio", "percent": 100.0}, {"name": "Other game systems", "percent": 100.0}, {"name": "Peds and population", "percent": 100.0}, {"name": "Ped events", "percent": 100.0}, {"name": "Streaming and loading", "percent": 100.0}, {"name": "Traffic and vehicles", "percent": 100.0}, {"name": "World rendering", "percent": 100.0}, {"name": "HUD and menus", "percent": 100.0}, {"name": "Missions, saves, replays", "percent": 100.0}, {"name": "Effects", "percent": 100.0}, {"name": "World and game loop", "percent": 100.0}, {"name": "Input and cheats", "percent": 100.0}, {"name": "Model info", "percent": 100.0}, {"name": "Weapons and damage", "percent": 100.0}, {"name": "Camera", "percent": 100.0}, {"name": "Collision", "percent": 100.0}, {"name": "Animation", "percent": 100.0}, {"name": "Interiors", "percent": 100.0}, {"name": "Script commands", "percent": 100.0}, {"name": "Math and core", "percent": 100.0}, {"name": "Other", "percent": 100.0}, {"name": "Menus", "percent": 100.0}, {"name": "Ped attractors", "percent": 100.0}, {"name": "Decision makers", "percent": 100.0}, {"name": "Text", "percent": 100.0}, {"name": "Conversations", "percent": 100.0}, {"name": "Plants and grass", "percent": 100.0}]}, "story": {"missions": [{"name": "INTRO", "ready": 91}, {"name": "Big Smoke", "ready": 88}, {"name": "Ryder", "ready": 83}, {"name": "Tagging up Turf", "ready": 87}, {"name": "Cleaning the Hood", "ready": 82}, {"name": "Drive-thru", "ready": 84}, {"name": "Nines and AK's", "ready": 81}, {"name": "Drive-By", "ready": 82}, {"name": "Sweet's Girl", "ready": 79}, {"name": "Cesar Vialpando", "ready": 85}, {"name": "Los Sepulcros", "ready": 84}, {"name": "OG Loc", "ready": 82}, {"name": "Running Dog", "ready": 83}, {"name": "Wrong Side of the Tracks", "ready": 75}, {"name": "Just Business", "ready": 78}, {"name": "Home Invasion", "ready": 82}, {"name": "Catalyst", "ready": 77}, {"name": "Robbing Uncle Sam", "ready": 73}, {"name": "Life's a Beach", "ready": 80}, {"name": "Madd Dogg's Rhymes", "ready": 84}, {"name": "Management Issues", "ready": 79}, {"name": "House Party", "ready": 82}, {"name": "High Stakes, Low-rider", "ready": 80}, {"name": "Burning Desire", "ready": 75}, {"name": "Gray Imports", "ready": 75}, {"name": "Doberman", "ready": 83}, {"name": "CESAR1", "ready": 87}, {"name": "Reuniting the Families", "ready": 71}, {"name": "The Green Sabre", "ready": 82}, {"name": "DUAL", "ready": 97}, {"name": "SHTR", "ready": 96}, {"name": "GRAV", "ready": 96}, {"name": "OTB", "ready": 91}, {"name": "POOL2", "ready": 77}, {"name": "LOWR", "ready": 83}, {"name": "ZERO5", "ready": 73}, {"name": "Badlands", "ready": 81}, {"name": "CATALIN", "ready": 88}, {"name": "Local Liquor Store", "ready": 80}, {"name": "Small Town Bank", "ready": 75}, {"name": "Tanker Commander", "ready": 81}, {"name": "Against All Odds", "ready": 74}, {"name": "CATCUT", "ready": 93}, {"name": "Body Harvest", "ready": 79}, {"name": "Are you going to San Fierro?", "ready": 81}, {"name": "Wu Zi Mu", "ready": 86}, {"name": "Wear Flowers in your Hair", "ready": 75}, {"name": "Deconstruction", "ready": 75}, {"name": "555 WE TIP", "ready": 81}, {"name": "Snail Trail", "ready": 87}, {"name": "Mountain Cloud Boys", "ready": 75}, {"name": "Ran Fa Li", "ready": 90}, {"name": "Lure", "ready": 84}, {"name": "Amphibious Assault", "ready": 76}, {"name": "The Da Nang Thang", "ready": 77}, {"name": "Photo Opportunity", "ready": 80}, {"name": "Jizzy", "ready": 81}, {"name": "Outrider", "ready": 83}, {"name": "Ice Cold Killa", "ready": 79}, {"name": "Toreno's Last Flight", "ready": 83}, {"name": "Yay Ka-Boom-Boom", "ready": 80}, {"name": "Pier 69", "ready": 74}, {"name": "T-Bone Mendez", "ready": 77}, {"name": "Mike Toreno", "ready": 82}, {"name": "Zeroing In", "ready": 91}, {"name": "Test Drive", "ready": 83}, {"name": "Customs Fast Track", "ready": 75}, {"name": "Puncture Wounds", "ready": 81}, {"name": "Back to School", "ready": 78}, {"name": "Air Raid", "ready": 77}, {"name": "Supply Lines...", "ready": 77}, {"name": "New Model Army", "ready": 73}, {"name": "Monster", "ready": 88}, {"name": "Highjack", "ready": 78}, {"name": "Interdiction", "ready": 77}, {"name": "Verdant Meadows", "ready": 100}, {"name": "N.O.E.", "ready": 83}, {"name": "Stowaway", "ready": 72}, {"name": "Black Project", "ready": 73}, {"name": "Green Goo", "ready": 82}, {"name": "Learning to Fly", "ready": 82}, {"name": "Fender Ketchup", "ready": 83}, {"name": "Explosive Situation", "ready": 79}, {"name": "You've had your Chips", "ready": 77}, {"name": "Fish in a Barrel", "ready": 95}, {"name": "Don Peyote", "ready": 79}, {"name": "Intensive Care", "ready": 83}, {"name": "The Meat Business", "ready": 76}, {"name": "Freefall", "ready": 79}, {"name": "Saint Mark's Bistro", "ready": 82}, {"name": "Misappropriation", "ready": 87}, {"name": "High Noon", "ready": 84}, {"name": "Madd Dogg", "ready": 81}, {"name": "Architectural Espionage", "ready": 73}, {"name": "Key to her Heart", "ready": 86}, {"name": "Dam and Blast", "ready": 78}, {"name": "Cop Wheels", "ready": 79}, {"name": "Up, Up and Away!", "ready": 79}, {"name": "Breaking the Bank at Caligula's", "ready": 76}, {"name": "A Home In The Hills", "ready": 76}, {"name": "Vertical Bird", "ready": 75}, {"name": "Home Coming", "ready": 82}, {"name": "Cut Throat Business", "ready": 83}, {"name": "Beat Down on B Dup", "ready": 82}, {"name": "Grove 4 Life", "ready": 85}, {"name": "Riot", "ready": 89}, {"name": "Los Desperados", "ready": 80}, {"name": "FINALEA", "ready": 74}, {"name": "FINALEB", "ready": 81}, {"name": "End Of The Line", "ready": 81}, {"name": "SHRANGE", "ready": 79}, {"name": "GYMLS", "ready": 78}, {"name": "GYMSF", "ready": 82}, {"name": "GYMLV", "ready": 81}, {"name": "TRUCK", "ready": 92}, {"name": "QUARRY", "ready": 80}, {"name": "BOAT", "ready": 79}, {"name": "BSKOOL", "ready": 85}, {"name": "TAXIODD", "ready": 89}, {"name": "AMBULAN", "ready": 90}, {"name": "FIRETRU", "ready": 88}, {"name": "COPCAR", "ready": 91}, {"name": "BURGJB", "ready": 87}, {"name": "FREIGHT", "ready": 90}, {"name": "PIMP", "ready": 86}, {"name": "BLOOD", "ready": 75}, {"name": "KICKSTA", "ready": 86}, {"name": "TRIA", "ready": 82}, {"name": "BCOUR", "ready": 80}, {"name": "MTBIKER", "ready": 84}, {"name": "BMX", "ready": 90}, {"name": "BUYPRO1", "ready": 94}], "updated": "2026-12-12"}, "history": [{"date": "2026-11-30", "cited": 2996}, {"date": "2026-12-01", "cited": 3007}, {"date": "2026-12-02", "cited": 3254}, {"date": "2026-12-03", "cited": 3402}, {"date": "2026-12-04", "cited": 3741}, {"date": "2026-12-05", "cited": 3741}, {"date": "2026-12-06", "cited": 4939}, {"date": "2026-12-07", "cited": 5839}, {"date": "2026-12-08", "cited": 5942}, {"date": "2026-12-12", "cited": 7658}, {"date": "2026-12-13", "cited": 9215}], "mechanics": {"total": 75, "published": 75, "free": 7, "blocked": 68, "claimed": 0, "in_review": 0, "closed": 0, "candidate_systems": 689, "candidate_symbols": 9736}};
+let DATA = {"generated": "2026-12-13", "coverage": {"total": 9215, "cited": 9215, "areas": [{"name": "Ped tasks (AI)", "percent": 100.0}, {"name": "Peds, vehicles, objects", "percent": 100.0}, {"name": "Audio", "percent": 100.0}, {"name": "Other game systems", "percent": 100.0}, {"name": "Peds and population", "percent": 100.0}, {"name": "Ped events", "percent": 100.0}, {"name": "Streaming and loading", "percent": 100.0}, {"name": "Traffic and vehicles", "percent": 100.0}, {"name": "World rendering", "percent": 100.0}, {"name": "HUD and menus", "percent": 100.0}, {"name": "Missions, saves, replays", "percent": 100.0}, {"name": "Effects", "percent": 100.0}, {"name": "World and game loop", "percent": 100.0}, {"name": "Input and cheats", "percent": 100.0}, {"name": "Model info", "percent": 100.0}, {"name": "Weapons and damage", "percent": 100.0}, {"name": "Camera", "percent": 100.0}, {"name": "Collision", "percent": 100.0}, {"name": "Animation", "percent": 100.0}, {"name": "Interiors", "percent": 100.0}, {"name": "Script commands", "percent": 100.0}, {"name": "Math and core", "percent": 100.0}, {"name": "Other", "percent": 100.0}, {"name": "Menus", "percent": 100.0}, {"name": "Ped attractors", "percent": 100.0}, {"name": "Decision makers", "percent": 100.0}, {"name": "Text", "percent": 100.0}, {"name": "Conversations", "percent": 100.0}, {"name": "Plants and grass", "percent": 100.0}]}, "story": {"missions": [{"name": "INTRO", "ready": 91}, {"name": "Big Smoke", "ready": 88}, {"name": "Ryder", "ready": 83}, {"name": "Tagging up Turf", "ready": 87}, {"name": "Cleaning the Hood", "ready": 82}, {"name": "Drive-thru", "ready": 84}, {"name": "Nines and AK's", "ready": 81}, {"name": "Drive-By", "ready": 82}, {"name": "Sweet's Girl", "ready": 79}, {"name": "Cesar Vialpando", "ready": 85}, {"name": "Los Sepulcros", "ready": 84}, {"name": "OG Loc", "ready": 82}, {"name": "Running Dog", "ready": 83}, {"name": "Wrong Side of the Tracks", "ready": 75}, {"name": "Just Business", "ready": 78}, {"name": "Home Invasion", "ready": 82}, {"name": "Catalyst", "ready": 77}, {"name": "Robbing Uncle Sam", "ready": 73}, {"name": "Life's a Beach", "ready": 80}, {"name": "Madd Dogg's Rhymes", "ready": 84}, {"name": "Management Issues", "ready": 79}, {"name": "House Party", "ready": 82}, {"name": "High Stakes, Low-rider", "ready": 80}, {"name": "Burning Desire", "ready": 75}, {"name": "Gray Imports", "ready": 75}, {"name": "Doberman", "ready": 83}, {"name": "CESAR1", "ready": 87}, {"name": "Reuniting the Families", "ready": 71}, {"name": "The Green Sabre", "ready": 82}, {"name": "DUAL", "ready": 97}, {"name": "SHTR", "ready": 96}, {"name": "GRAV", "ready": 96}, {"name": "OTB", "ready": 91}, {"name": "POOL2", "ready": 77}, {"name": "LOWR", "ready": 83}, {"name": "ZERO5", "ready": 73}, {"name": "Badlands", "ready": 81}, {"name": "CATALIN", "ready": 88}, {"name": "Local Liquor Store", "ready": 80}, {"name": "Small Town Bank", "ready": 75}, {"name": "Tanker Commander", "ready": 81}, {"name": "Against All Odds", "ready": 74}, {"name": "CATCUT", "ready": 93}, {"name": "Body Harvest", "ready": 79}, {"name": "Are you going to San Fierro?", "ready": 81}, {"name": "Wu Zi Mu", "ready": 86}, {"name": "Wear Flowers in your Hair", "ready": 75}, {"name": "Deconstruction", "ready": 75}, {"name": "555 WE TIP", "ready": 81}, {"name": "Snail Trail", "ready": 87}, {"name": "Mountain Cloud Boys", "ready": 75}, {"name": "Ran Fa Li", "ready": 90}, {"name": "Lure", "ready": 84}, {"name": "Amphibious Assault", "ready": 76}, {"name": "The Da Nang Thang", "ready": 77}, {"name": "Photo Opportunity", "ready": 80}, {"name": "Jizzy", "ready": 81}, {"name": "Outrider", "ready": 83}, {"name": "Ice Cold Killa", "ready": 79}, {"name": "Toreno's Last Flight", "ready": 83}, {"name": "Yay Ka-Boom-Boom", "ready": 80}, {"name": "Pier 69", "ready": 74}, {"name": "T-Bone Mendez", "ready": 77}, {"name": "Mike Toreno", "ready": 82}, {"name": "Zeroing In", "ready": 91}, {"name": "Test Drive", "ready": 83}, {"name": "Customs Fast Track", "ready": 75}, {"name": "Puncture Wounds", "ready": 81}, {"name": "Back to School", "ready": 78}, {"name": "Air Raid", "ready": 77}, {"name": "Supply Lines...", "ready": 77}, {"name": "New Model Army", "ready": 73}, {"name": "Monster", "ready": 88}, {"name": "Highjack", "ready": 78}, {"name": "Interdiction", "ready": 77}, {"name": "Verdant Meadows", "ready": 100}, {"name": "N.O.E.", "ready": 83}, {"name": "Stowaway", "ready": 72}, {"name": "Black Project", "ready": 73}, {"name": "Green Goo", "ready": 82}, {"name": "Learning to Fly", "ready": 82}, {"name": "Fender Ketchup", "ready": 83}, {"name": "Explosive Situation", "ready": 79}, {"name": "You've had your Chips", "ready": 77}, {"name": "Fish in a Barrel", "ready": 95}, {"name": "Don Peyote", "ready": 79}, {"name": "Intensive Care", "ready": 83}, {"name": "The Meat Business", "ready": 76}, {"name": "Freefall", "ready": 79}, {"name": "Saint Mark's Bistro", "ready": 82}, {"name": "Misappropriation", "ready": 87}, {"name": "High Noon", "ready": 84}, {"name": "Madd Dogg", "ready": 81}, {"name": "Architectural Espionage", "ready": 73}, {"name": "Key to her Heart", "ready": 86}, {"name": "Dam and Blast", "ready": 78}, {"name": "Cop Wheels", "ready": 79}, {"name": "Up, Up and Away!", "ready": 79}, {"name": "Breaking the Bank at Caligula's", "ready": 76}, {"name": "A Home In The Hills", "ready": 76}, {"name": "Vertical Bird", "ready": 75}, {"name": "Home Coming", "ready": 82}, {"name": "Cut Throat Business", "ready": 83}, {"name": "Beat Down on B Dup", "ready": 82}, {"name": "Grove 4 Life", "ready": 85}, {"name": "Riot", "ready": 89}, {"name": "Los Desperados", "ready": 80}, {"name": "FINALEA", "ready": 74}, {"name": "FINALEB", "ready": 81}, {"name": "End Of The Line", "ready": 81}, {"name": "SHRANGE", "ready": 79}, {"name": "GYMLS", "ready": 78}, {"name": "GYMSF", "ready": 82}, {"name": "GYMLV", "ready": 81}, {"name": "TRUCK", "ready": 92}, {"name": "QUARRY", "ready": 80}, {"name": "BOAT", "ready": 79}, {"name": "BSKOOL", "ready": 85}, {"name": "TAXIODD", "ready": 89}, {"name": "AMBULAN", "ready": 90}, {"name": "FIRETRU", "ready": 88}, {"name": "COPCAR", "ready": 91}, {"name": "BURGJB", "ready": 87}, {"name": "FREIGHT", "ready": 90}, {"name": "PIMP", "ready": 86}, {"name": "BLOOD", "ready": 75}, {"name": "KICKSTA", "ready": 86}, {"name": "TRIA", "ready": 82}, {"name": "BCOUR", "ready": 80}, {"name": "MTBIKER", "ready": 84}, {"name": "BMX", "ready": 90}, {"name": "BUYPRO1", "ready": 94}], "updated": "2026-12-12"}, "history": [{"date": "2026-11-30", "cited": 2996}, {"date": "2026-12-01", "cited": 3007}, {"date": "2026-12-02", "cited": 3254}, {"date": "2026-12-03", "cited": 3402}, {"date": "2026-12-04", "cited": 3741}, {"date": "2026-12-05", "cited": 3741}, {"date": "2026-12-06", "cited": 4939}, {"date": "2026-12-07", "cited": 5839}, {"date": "2026-12-08", "cited": 5942}, {"date": "2026-12-12", "cited": 7658}, {"date": "2026-12-13", "cited": 9215}], "mechanics": {"total": 75, "published": 75, "free": 6, "blocked": 68, "claimed": 1, "in_review": 0, "closed": 0, "candidate_systems": 689, "candidate_symbols": 9736}, "readiness": {"version": 1, "reviewed": "2026-12-13", "total": 72, "verified": 13, "percent": 18.1, "areas": [{"name": "Launch and installation", "total": 6, "verified": 3, "percent": 50.0}, {"name": "Controls and camera", "total": 6, "verified": 0, "percent": 0.0}, {"name": "Player mechanics", "total": 6, "verified": 0, "percent": 0.0}, {"name": "Vehicles", "total": 6, "verified": 0, "percent": 0.0}, {"name": "Combat", "total": 6, "verified": 1, "percent": 16.7}, {"name": "NPC and police", "total": 6, "verified": 0, "percent": 0.0}, {"name": "World and streaming", "total": 6, "verified": 2, "percent": 33.3}, {"name": "Story and activities", "total": 6, "verified": 0, "percent": 0.0}, {"name": "Saves and progression", "total": 6, "verified": 0, "percent": 0.0}, {"name": "Interface and presentation", "total": 6, "verified": 0, "percent": 0.0}, {"name": "Audio", "total": 6, "verified": 2, "percent": 33.3}, {"name": "Multiplayer", "total": 6, "verified": 5, "percent": 83.3}]}};
 
 // Text: one dictionary per language. {name} is filled by fill().
 const T = {
   en: {
+    readinessMethod: "Readiness = verified acceptance criteria ÷ all checklist criteria. Equal weights; credit requires recorded in-game evidence. Historical accepted checks are included; this is not a full regression run of the latest build.",
+    readinessPending: "{pending} criteria still need acceptance or verification.",
+    readinessTitle: "Readiness by gameplay area",
+    readinessLead: "Verified checklist criteria in each area. Counts measure accepted behavior, not code porting or closed issues.",
+    readinessPendingNote: "Unverified does not mean absent: existing mechanics may still need a recorded game check. Scope: Windows single-player campaign and declared SA-MP R1/open.mp support; Linux, mobile and optional graphics/mod profiles excluded.",
+    noReadiness: "Checklist assessment not available yet.",
+    gameStageLabel: "Windows / single-player + multiplayer",
+    gameStageTitle: "Game readiness",
+    gameStageLink: "See the mechanics work queue →",
     navMechanics: "Gameplay integration",
-    coverageCaution: "100% here means references to the selected named functions. It does not mean that every function runs in the game or that the game is finished.",
     mechanicsTitle: "Connecting mechanics to the game",
     mechanicsLead: "A separate, curated queue turns ported code into playable behavior, with real callers, ownership and in-game checks.",
     mechanicsTotal: "integration work packages", mechanicsFree: "available to take", mechanicsActive: "claimed or in review", mechanicsBlocked: "waiting for shared adapters",
     mechanicsCaution: "These are work packages, not a game-readiness percentage. Candidate API lists include functions and supporting types; engine equivalents and empty original functions need evidence, not artificial calls.",
     mechanicsClosed: "{closed} packages closed. Contributors work on one behavior and submit a PR; the maintainer reviews and merges it. Join Discord for repository access and the task list.",
     locale: "en-US",
-    navCoverage: "Progress", navMissions: "Missions", navCommunity: "Discord",
+    navCoverage: "Game readiness", navCommunity: "Discord",
     heroName: "GTA San Andreas on Unreal Engine 5",
     heroTitle: "A fan-made port of the original game to a modern engine, built to play exactly like the original.",
-    heroLead: "The port rebuilds the game's own logic on Unreal Engine 5, so that driving, shooting and missions behave the way you remember, at any frame rate. It is still in development: the numbers below show how far it has come. You will need your own copy of GTA San Andreas, because the project ships no game files.",
+    heroLead: "We are rebuilding GTA San Andreas on Unreal Engine 5 with its original gameplay and timing. Progress below follows a gameplay acceptance checklist backed by recorded tests. You need your own game copy; no game assets are distributed.",
     ctaDiscord: "Join the Discord",
-    gaugeWhat: "of named original game functions have source references",
-    gaugeSub: "{cited} of {total} game functions", delta: "+{n} since {date}",
-    stamp: "Updated {date}.",
+    gaugeWhat: "of gameplay acceptance criteria verified",
+    gaugeSub: "{verified} of {total} criteria · checklist v{version}", stamp: "Checklist reviewed {date}.",
     loading: "Loading…", loadError: "Could not load the numbers",
-    covTitle: "Progress by area",
-    covLead: "Source-reference coverage of the named functions in each area.",
-    misTitle: "Story missions",
-    misLead: "Static coverage of each mission's required game operations; this is not a completed-playthrough test. One square per mission, in story order.",
-    misCount: "story missions", misAvg: "ready on average", misBest: "most ready: {m}", misAbove: "at {p} % or more",
-    misAll: "All {n} missions", misUpdated: "recounted {date}", misCell: "{m}: {p} % ready",
     comTitle: "Community",
     discordTitle: "Follow the port on Discord",
     discordText: "News about the port's progress and a place to ask questions.",
     footer1: "This is a fan project. It is not affiliated with or endorsed by Rockstar Games or Take-Two Interactive and contains no game assets: you need your own copy of GTA San Andreas.",
   },
   ru: {
+    readinessMethod: "Готовность = подтверждённые критерии ÷ все пункты чеклиста. Вес одинаковый; нужны записанные игровые доказательства. Учтены ранее принятые проверки; это не полный повторный прогон последней сборки.",
+    readinessPending: "Ещё {pending} пунктов требуют приёмки или проверки.",
+    readinessTitle: "Готовность по областям игры",
+    readinessLead: "Подтверждённые пункты игрового чеклиста. Считаем принятое поведение, а не перенесённый код или закрытые issues.",
+    readinessPendingNote: "Непроверенный пункт не означает отсутствие механики: работающей функции может требоваться игровая проверка. Область оценки: Windows, одиночная кампания и заявленная поддержка SA-MP R1/open.mp. Linux, мобильные платформы и необязательные HD/mod-профили не входят.",
+    noReadiness: "Чеклист пока не оценён.",
+    gameStageLabel: "Windows / одиночная игра + мультиплеер",
+    gameStageTitle: "Готовность игры",
+    gameStageLink: "Перейти к очереди механик →",
     navMechanics: "Подключение механик",
-    coverageCaution: "100% здесь — ссылки на выбранные именованные функции. Это не означает, что каждая функция вызывается в игре или что игра полностью готова.",
     mechanicsTitle: "Подключение механик к игре",
     mechanicsLead: "Отдельная очередь превращает перенесённый код в поведение игры: с реальными вызовами, владением состоянием и игровыми проверками.",
     mechanicsTotal: "пакетов интеграции", mechanicsFree: "можно взять", mechanicsActive: "в работе или на проверке", mechanicsBlocked: "ждут общих адаптеров",
     mechanicsCaution: "Это пакеты работы, а не процент готовой игры. В списках есть функции и служебные типы; для эквивалентов Unreal и пустых функций оригинала нужны доказательства, а не искусственные вызовы.",
     mechanicsClosed: "Закрыто пакетов: {closed}. Контрибьютор берёт поведение и готовит PR, владелец проверяет и сливает его. Доступ к репозиторию и списку задач — через Discord.",
     locale: "ru-RU",
-    navCoverage: "Прогресс", navMissions: "Миссии", navCommunity: "Discord",
+    navCoverage: "Готовность игры", navCommunity: "Discord",
     heroName: "GTA San Andreas на Unreal Engine 5",
     heroTitle: "Фанатский порт оригинальной игры на современный движок с целью сохранить поведение оригинала.",
-    heroLead: "Порт воссоздаёт логику самой игры на Unreal Engine 5: вождение, стрельба и миссии ведут себя так, как вы помните, при любой частоте кадров. Он ещё в разработке: числа ниже показывают, сколько уже сделано. Понадобится своя копия GTA San Andreas: проект не распространяет файлы игры.",
+    heroLead: "Воссоздаём GTA San Andreas на Unreal Engine 5 с исходной логикой и таймингами. Прогресс ниже считаем по игровому чеклисту с подтверждёнными проверками. Нужна своя копия игры: оригинальные ресурсы не распространяются.",
     ctaDiscord: "Присоединиться в Discord",
-    gaugeWhat: "именованных функций оригинала имеют ссылки в исходниках",
-    gaugeSub: "{cited} из {total} функций игры", delta: "+{n} с {date}",
-    stamp: "Обновлено {date}.",
+    gaugeWhat: "критериев игровой приёмки подтверждено",
+    gaugeSub: "{verified} из {total} критериев · чеклист v{version}", stamp: "Аудит чеклиста: {date}.",
     loading: "Загрузка…", loadError: "Не удалось загрузить числа",
-    covTitle: "Прогресс по частям игры",
-    covLead: "Покрытие ссылками на именованные функции каждой подсистемы.",
-    misTitle: "Сюжетные миссии",
-    misLead: "Статическое покрытие нужных миссии игровых операций; это не проверка полного прохождения. Один квадрат — одна миссия, по порядку сюжета.",
-    misCount: "сюжетных миссий", misAvg: "средняя готовность", misBest: "самая готовая: {m}", misAbove: "готовы на {p} % и больше",
-    misAll: "Все миссии ({n})", misUpdated: "пересчитано {date}", misCell: "{m}: готово {p} %",
     comTitle: "Сообщество",
     discordTitle: "Следите за портом в Discord",
     discordText: "Новости о прогрессе порта и место, где можно задать вопрос.",
     footer1: "Это фанатский проект. Он не связан с Rockstar Games или Take-Two Interactive и не одобрен ими, ресурсов игры не содержит: нужна своя копия GTA San Andreas.",
   },
   pt: {
+    readinessMethod: "Prontidão = critérios verificados ÷ todos os critérios. Pesos iguais e evidência registrada no jogo. Inclui verificações aceitas anteriormente; não é uma regressão completa da versão mais recente.",
+    readinessPending: "{pending} critérios ainda precisam de aceitação ou verificação.",
+    readinessTitle: "Prontidão por área do jogo",
+    readinessLead: "Critérios verificados em cada área, não funções portadas nem tarefas fechadas.",
+    readinessPendingNote: "Não verificado não significa ausente: mecânicas existentes podem precisar de um teste registrado. Escopo: Windows, campanha e suporte declarado a SA-MP R1/open.mp. Linux, plataformas móveis e perfis opcionais de gráficos/mods ficam fora.",
+    noReadiness: "Avaliação do checklist ainda indisponível.",
+    gameStageLabel: "Windows / campanha + multijogador",
+    gameStageTitle: "Prontidão do jogo",
+    gameStageLink: "Ver a fila de mecânicas →",
     navMechanics: "Integração ao jogo",
-    coverageCaution: "100% aqui significa referências às funções nomeadas selecionadas. Isso não significa que todas executam no jogo ou que o jogo está pronto.",
     mechanicsTitle: "Conectando mecânicas ao jogo",
     mechanicsLead: "Uma fila separada transforma o código portado em comportamento jogável, com chamadas reais, propriedade do estado e verificações no jogo.",
     mechanicsTotal: "pacotes de integração", mechanicsFree: "disponíveis", mechanicsActive: "em trabalho ou revisão", mechanicsBlocked: "aguardando adaptadores comuns",
     mechanicsCaution: "São pacotes de trabalho, não uma porcentagem de prontidão do jogo. As listas incluem funções e tipos auxiliares; equivalentes do motor e funções vazias exigem evidência, não chamadas artificiais.",
     mechanicsClosed: "{closed} pacotes fechados. Cada colaborador implementa um comportamento e envia um PR; o mantenedor revisa e integra. Entre no Discord para acesso ao repositório e às tarefas.",
     locale: "pt-BR",
-    navCoverage: "Progresso", navMissions: "Missões", navCommunity: "Discord",
+    navCoverage: "Prontidão do jogo", navCommunity: "Discord",
     heroName: "GTA San Andreas na Unreal Engine 5",
     heroTitle: "Um port feito por fãs do jogo original para um motor moderno, criado para jogar exatamente como o original.",
-    heroLead: "O port recria a lógica do próprio jogo na Unreal Engine 5: dirigir, atirar e as missões se comportam como você lembra, em qualquer taxa de quadros. Ele ainda está em desenvolvimento: os números abaixo mostram o quanto já foi feito. Você vai precisar da sua própria cópia do GTA San Andreas, porque o projeto não distribui nenhum arquivo do jogo.",
+    heroLead: "Estamos recriando GTA San Andreas na Unreal Engine 5 com sua lógica e seus tempos originais. O progresso abaixo segue critérios de aceitação com testes registrados. Você precisa da sua cópia do jogo; recursos originais não são distribuídos.",
     ctaDiscord: "Entrar no Discord",
-    gaugeWhat: "das funções nomeadas do original têm referências no código",
-    gaugeSub: "{cited} de {total} funções do jogo", delta: "+{n} desde {date}",
-    stamp: "Atualizado em {date}.",
+    gaugeWhat: "dos critérios de aceitação verificados",
+    gaugeSub: "{verified} de {total} critérios · checklist v{version}", stamp: "Checklist revisado em {date}.",
     loading: "Carregando…", loadError: "Não foi possível carregar os números",
-    covTitle: "Progresso por área",
-    covLead: "Cobertura de referências às funções nomeadas de cada área.",
-    misTitle: "Missões da história",
-    misLead: "Cobertura estática das operações exigidas por cada missão; não é um teste de conclusão da missão no jogo. Um quadrado por missão, na ordem da história.",
-    misCount: "missões da história", misAvg: "prontas em média", misBest: "mais pronta: {m}", misAbove: "com {p} % ou mais",
-    misAll: "Todas as {n} missões", misUpdated: "recontado em {date}", misCell: "{m}: {p} % pronta",
     comTitle: "Comunidade",
     discordTitle: "Acompanhe o port no Discord",
     discordText: "Notícias sobre o progresso do port e um lugar para tirar dúvidas.",
@@ -296,28 +292,34 @@ const T = {
 };
 // The area names of the data in the other languages.
 const AREAS = {
-  ru: {
-    "Ped tasks (AI)": "Задачи педов (ИИ)", "Peds, vehicles, objects": "Педы, машины, объекты", "Audio": "Звук",
-    "Ped events": "События педов", "Effects": "Эффекты", "Model info": "Модели", "Collision": "Столкновения",
-    "Animation": "Анимация", "Interiors": "Интерьеры", "Script commands": "Команды скриптов", "Math and core": "Математика и ядро",
-    "Ped attractors": "Аттракторы педов", "Plants and grass": "Растения и трава", "Menus": "Меню", "Text": "Текст",
-    "Conversations": "Разговоры", "Decision makers": "Решения педов", "Other": "Прочее",
-    "Camera": "Камера", "Streaming and loading": "Стриминг и загрузка", "Traffic and vehicles": "Трафик и машины",
-    "Peds and population": "Педы и население", "Input and cheats": "Ввод и читы", "HUD and menus": "HUD и меню",
-    "Weapons and damage": "Оружие и урон", "World rendering": "Отрисовка мира", "World and game loop": "Мир и игровой цикл",
-    "Missions, saves, replays": "Миссии, сохранения, повторы", "Other game systems": "Другие системы игры",
+  "ru": {
+    "Launch and installation": "Запуск и установка",
+    "Controls and camera": "Управление и камера",
+    "Player mechanics": "Персонаж",
+    "Vehicles": "Транспорт",
+    "Combat": "Бой",
+    "NPC and police": "NPC и полиция",
+    "World and streaming": "Мир и стриминг",
+    "Story and activities": "Миссии и занятия",
+    "Saves and progression": "Сохранения и прогресс",
+    "Interface and presentation": "Интерфейс и изображение",
+    "Audio": "Звук",
+    "Multiplayer": "Мультиплеер"
   },
-  pt: {
-    "Ped tasks (AI)": "Tarefas dos peds (IA)", "Peds, vehicles, objects": "Peds, veículos, objetos", "Audio": "Áudio",
-    "Ped events": "Eventos dos peds", "Effects": "Efeitos", "Model info": "Modelos", "Collision": "Colisão",
-    "Animation": "Animação", "Interiors": "Interiores", "Script commands": "Comandos de script", "Math and core": "Matemática e núcleo",
-    "Ped attractors": "Atratores de peds", "Plants and grass": "Plantas e grama", "Menus": "Menus", "Text": "Texto",
-    "Conversations": "Conversas", "Decision makers": "Decisões dos peds", "Other": "Outros",
-    "Camera": "Câmera", "Streaming and loading": "Streaming e carregamento", "Traffic and vehicles": "Trânsito e veículos",
-    "Peds and population": "Peds e população", "Input and cheats": "Entrada e cheats", "HUD and menus": "HUD e menus",
-    "Weapons and damage": "Armas e dano", "World rendering": "Renderização do mundo", "World and game loop": "Mundo e loop do jogo",
-    "Missions, saves, replays": "Missões, saves, replays", "Other game systems": "Outros sistemas do jogo",
-  },
+  "pt": {
+    "Launch and installation": "Inicialização e instalação",
+    "Controls and camera": "Controles e câmera",
+    "Player mechanics": "Personagem",
+    "Vehicles": "Veículos",
+    "Combat": "Combate",
+    "NPC and police": "NPCs e polícia",
+    "World and streaming": "Mundo e streaming",
+    "Story and activities": "Missões e atividades",
+    "Saves and progression": "Salvamento e progresso",
+    "Interface and presentation": "Interface e apresentação",
+    "Audio": "Áudio",
+    "Multiplayer": "Multijogador"
+  }
 };
 
 const el = id => document.getElementById(id);
@@ -331,9 +333,6 @@ function day(iso, withYear = true) {   // "2026-12-01" -> a date in the page's l
   if (!m) return iso || "";
   return new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString(t.locale, withYear ? { day: "numeric", month: "short", year: "numeric" } : { day: "numeric", month: "short" });
 }
-// Mission readiness in five bands, drawn as the mission squares' colours.
-const BUCKETS = [0, 50, 60, 70, 80];
-const bucket = p => BUCKETS.reduce((k, lo, i) => p >= lo ? i : k, 0);
 function bar(label, done, total, right) {
   const p = pctOf(done, total);
   return `<div class="bar"><span class="label" title="${esc(label)}">${esc(label)}</span>` +
@@ -351,25 +350,26 @@ function renderTexts() {
   for (const n of document.querySelectorAll("[data-t]")) n.textContent = t[n.dataset.t];
 }
 
-// ---- Numbers from progress.json ------------------------------------------------------------------
+// ---- Gameplay acceptance from progress.json ------------------------------------------------------------------
 function render() {
   renderTexts();
   const d = DATA;
   if (!d) return;
-  const c = d.coverage, p = pctOf(c.cited, c.total);
-  el("pct").innerHTML = `${num(p, 1)}<em>%</em>`;
-  el("meter").style.width = p.toFixed(1) + "%";
-  el("meterBox").setAttribute("aria-label", `${num(p, 1)} %`);
-  el("gaugeSub").textContent = fill(t.gaugeSub, { cited: num(c.cited), total: num(c.total) });
-  const h = d.history || [], first = h[0];
-  const gain = first && first.date !== d.generated.slice(0, 10) ? c.cited - first.cited : 0;
-  el("delta").hidden = !(gain > 0);
-  if (gain > 0) el("delta").textContent = fill(t.delta, { n: num(gain), date: day(first.date, false) });
-  el("stamp").textContent = fill(t.stamp, { date: day(d.generated) });
-
-  // Progress by area
-  const names = AREAS[lang] || {};
-  el("areas").innerHTML = c.areas.map(x => bar(names[x.name] || x.name, x.percent, 100, `<b>${num(x.percent, 0)} %</b>`)).join("");
+  const r = d.readiness;
+  if (r) {
+    el("pct").innerHTML = `${num(r.percent, 1)}<em>%</em>`;
+    el("meter").style.width = r.percent + "%";
+    el("meterBox").setAttribute("aria-label", `${num(r.verified)} / ${num(r.total)}`);
+    el("gaugeSub").textContent = fill(t.gaugeSub, { verified: num(r.verified), total: num(r.total), version: r.version });
+    el("readinessPending").textContent = fill(t.readinessPending, { pending: num(r.total - r.verified) });
+    el("stamp").textContent = fill(t.stamp, { date: day(r.reviewed) });
+    const names = AREAS[lang] || {};
+    el("areas").innerHTML = r.areas.map(x => bar(names[x.name] || x.name, x.verified, x.total,
+      `<b>${num(x.verified)} / ${num(x.total)}</b>`)).join("");
+  } else {
+    el("pct").textContent = "—";
+    el("gaugeSub").textContent = t.noReadiness;
+  }
 
   const queue = d.mechanics;
   el("mechanics").hidden = !queue;
@@ -383,25 +383,7 @@ function render() {
     el("mechanicsClosed").textContent = fill(t.mechanicsClosed, { closed: num(queue.closed) });
   }
 
-  // Story missions
-  const m = d.story.missions;
-  if (m.length) {
-    const avg = m.reduce((acc, r) => acc + r.ready, 0) / m.length;
-    const best = m.reduce((x, y) => y.ready > x.ready ? y : x);
-    const above = m.filter(r => r.ready >= 70).length;
-    el("mstats").innerHTML = [
-      tile(num(m.length), t.misCount, "", "var(--grey)"),
-      tile(num(avg, 0) + " %", t.misAvg, "", "var(--grey)"),
-      tile(num(best.ready) + " %", fill(t.misBest, { m: esc(best.name) }), "", "var(--grey)"),
-      tile(num(above), fill(t.misAbove, { p: num(70) }), "", "var(--accent)"),
-    ].join("");
-    el("cells").innerHTML = m.map(r => `<i class="b${bucket(r.ready)}" title="${esc(fill(t.misCell, { m: r.name, p: num(r.ready) }))}"></i>`).join("");
-    el("cells").setAttribute("aria-label", `${t.misTitle}: ${num(m.length)}, ${t.misAvg} ${num(avg, 0)} %`);
-    el("story").innerHTML = m.map(r => bar(r.name, r.ready, 100, `<b>${num(r.ready)} %</b>`)).join("");
-  }
-  el("misAll").textContent = fill(t.misAll, { n: num(m.length) });
-  el("misLegend").innerHTML = BUCKETS.map((lo, i) => `<span><i class="b${i}"></i>${i < BUCKETS.length - 1 ? `${num(lo)}–${num(BUCKETS[i + 1] - 1)}` : `${num(lo)}+`} %</span>`).join("") +
-    (d.story.updated ? `<span>${esc(fill(t.misUpdated, { date: day(d.story.updated) }))}</span>` : "");
+
 }
 
 // ---- Language: ?lang= > #en/#ru/#pt > saved choice > English -------------------------------------

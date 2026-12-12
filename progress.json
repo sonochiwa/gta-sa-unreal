@@ -704,12 +704,93 @@
  "mechanics": {
   "total": 75,
   "published": 75,
-  "free": 7,
+  "free": 6,
   "blocked": 68,
-  "claimed": 0,
+  "claimed": 1,
   "in_review": 0,
   "closed": 0,
   "candidate_systems": 689,
   "candidate_symbols": 9736
+ },
+ "readiness": {
+  "version": 1,
+  "reviewed": "2026-12-13",
+  "total": 72,
+  "verified": 13,
+  "percent": 18.1,
+  "areas": [
+   {
+    "name": "Launch and installation",
+    "total": 6,
+    "verified": 3,
+    "percent": 50.0
+   },
+   {
+    "name": "Controls and camera",
+    "total": 6,
+    "verified": 0,
+    "percent": 0.0
+   },
+   {
+    "name": "Player mechanics",
+    "total": 6,
+    "verified": 0,
+    "percent": 0.0
+   },
+   {
+    "name": "Vehicles",
+    "total": 6,
+    "verified": 0,
+    "percent": 0.0
+   },
+   {
+    "name": "Combat",
+    "total": 6,
+    "verified": 1,
+    "percent": 16.7
+   },
+   {
+    "name": "NPC and police",
+    "total": 6,
+    "verified": 0,
+    "percent": 0.0
+   },
+   {
+    "name": "World and streaming",
+    "total": 6,
+    "verified": 2,
+    "percent": 33.3
+   },
+   {
+    "name": "Story and activities",
+    "total": 6,
+    "verified": 0,
+    "percent": 0.0
+   },
+   {
+    "name": "Saves and progression",
+    "total": 6,
+    "verified": 0,
+    "percent": 0.0
+   },
+   {
+    "name": "Interface and presentation",
+    "total": 6,
+    "verified": 0,
+    "percent": 0.0
+   },
+   {
+    "name": "Audio",
+    "total": 6,
+    "verified": 2,
+    "percent": 33.3
+   },
+   {
+    "name": "Multiplayer",
+    "total": 6,
+    "verified": 5,
+    "percent": 83.3
+   }
+  ]
  }
 }
