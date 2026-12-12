@@ -125,7 +125,7 @@ footer p { margin: 0; max-width: 90ch; }
 <header class="top">
   <div class="wrap">
     <nav aria-label="Sections">
-      <a href="#coverage" data-t="navCoverage"></a><a href="#missions" data-t="navMissions"></a><a href="#community" data-t="navCommunity"></a>
+      <a href="#coverage" data-t="navCoverage"></a><a href="#mechanics" data-t="navMechanics"></a><a href="#missions" data-t="navMissions"></a><a href="#community" data-t="navCommunity"></a>
     </nav>
     <div class="tools">
       <div class="seg" role="group" aria-label="Language">
@@ -155,6 +155,7 @@ footer p { margin: 0; max-width: 90ch; }
         </div>
       </div>
       <div class="stamp" id="stamp"></div>
+      <p class="note" data-t="coverageCaution"></p>
       <p class="note" id="loadStatus" hidden></p>
     </div>
   </div>
@@ -165,8 +166,17 @@ footer p { margin: 0; max-width: 90ch; }
       <div class="panel"><div class="bars" id="areas"></div></div>
     </section>
 
+    <section class="block" id="mechanics">
+      <div class="sec-head"><span class="num">02</span><h2 data-t="mechanicsTitle"></h2><p data-t="mechanicsLead"></p></div>
+      <div class="panel">
+        <div class="mstats" id="mechanicsStats"></div>
+        <p class="note" data-t="mechanicsCaution"></p>
+        <p class="note" id="mechanicsClosed"></p>
+      </div>
+    </section>
+
     <section class="block" id="missions">
-      <div class="sec-head"><span class="num">02</span><h2 data-t="misTitle"></h2><p data-t="misLead"></p></div>
+      <div class="sec-head"><span class="num">03</span><h2 data-t="misTitle"></h2><p data-t="misLead"></p></div>
       <div class="panel">
         <div class="mstats" id="mstats"></div>
         <div class="cells" id="cells" role="img"></div>
@@ -176,7 +186,7 @@ footer p { margin: 0; max-width: 90ch; }
     </section>
 
     <section class="block" id="community">
-      <div class="sec-head"><span class="num">03</span><h2 data-t="comTitle"></h2></div>
+      <div class="sec-head"><span class="num">04</span><h2 data-t="comTitle"></h2></div>
       <div class="panel discord-card">
         <div><h3 data-t="discordTitle"></h3><p data-t="discordText"></p></div>
         <a class="btn primary" href="https://discord.gg/HjSBQMXbyy">discord.gg/HjSBQMXbyy</a>
@@ -192,25 +202,32 @@ footer p { margin: 0; max-width: 90ch; }
 <script>
 // The page's numbers: embedded when the page is generated; null only in the raw template, which
 // then fetches progress.json next to it.
-let DATA = {"generated": "2026-12-13", "coverage": {"total": 9218, "cited": 9125, "areas": [{"name": "Ped tasks (AI)", "percent": 98.4}, {"name": "Peds, vehicles, objects", "percent": 99.0}, {"name": "Audio", "percent": 100.0}, {"name": "Other game systems", "percent": 100.0}, {"name": "Peds and population", "percent": 99.8}, {"name": "Ped events", "percent": 100.0}, {"name": "Streaming and loading", "percent": 93.9}, {"name": "Traffic and vehicles", "percent": 100.0}, {"name": "World rendering", "percent": 100.0}, {"name": "HUD and menus", "percent": 99.3}, {"name": "Missions, saves, replays", "percent": 99.6}, {"name": "Effects", "percent": 100.0}, {"name": "World and game loop", "percent": 100.0}, {"name": "Input and cheats", "percent": 99.5}, {"name": "Model info", "percent": 100.0}, {"name": "Weapons and damage", "percent": 93.8}, {"name": "Camera", "percent": 100.0}, {"name": "Collision", "percent": 100.0}, {"name": "Animation", "percent": 100.0}, {"name": "Interiors", "percent": 100.0}, {"name": "Script commands", "percent": 100.0}, {"name": "Math and core", "percent": 100.0}, {"name": "Other", "percent": 100.0}, {"name": "Menus", "percent": 100.0}, {"name": "Ped attractors", "percent": 96.2}, {"name": "Decision makers", "percent": 100.0}, {"name": "Conversations", "percent": 94.4}, {"name": "Text", "percent": 94.4}, {"name": "Plants and grass", "percent": 82.4}]}, "story": {"missions": [{"name": "INTRO", "ready": 91}, {"name": "Big Smoke", "ready": 88}, {"name": "Ryder", "ready": 83}, {"name": "Tagging up Turf", "ready": 87}, {"name": "Cleaning the Hood", "ready": 82}, {"name": "Drive-thru", "ready": 84}, {"name": "Nines and AK's", "ready": 81}, {"name": "Drive-By", "ready": 82}, {"name": "Sweet's Girl", "ready": 79}, {"name": "Cesar Vialpando", "ready": 85}, {"name": "Los Sepulcros", "ready": 84}, {"name": "OG Loc", "ready": 82}, {"name": "Running Dog", "ready": 83}, {"name": "Wrong Side of the Tracks", "ready": 75}, {"name": "Just Business", "ready": 78}, {"name": "Home Invasion", "ready": 82}, {"name": "Catalyst", "ready": 77}, {"name": "Robbing Uncle Sam", "ready": 73}, {"name": "Life's a Beach", "ready": 80}, {"name": "Madd Dogg's Rhymes", "ready": 84}, {"name": "Management Issues", "ready": 79}, {"name": "House Party", "ready": 82}, {"name": "High Stakes, Low-rider", "ready": 80}, {"name": "Burning Desire", "ready": 75}, {"name": "Gray Imports", "ready": 75}, {"name": "Doberman", "ready": 83}, {"name": "CESAR1", "ready": 87}, {"name": "Reuniting the Families", "ready": 71}, {"name": "The Green Sabre", "ready": 82}, {"name": "DUAL", "ready": 97}, {"name": "SHTR", "ready": 96}, {"name": "GRAV", "ready": 96}, {"name": "OTB", "ready": 91}, {"name": "POOL2", "ready": 77}, {"name": "LOWR", "ready": 83}, {"name": "ZERO5", "ready": 73}, {"name": "Badlands", "ready": 81}, {"name": "CATALIN", "ready": 88}, {"name": "Local Liquor Store", "ready": 80}, {"name": "Small Town Bank", "ready": 75}, {"name": "Tanker Commander", "ready": 81}, {"name": "Against All Odds", "ready": 74}, {"name": "CATCUT", "ready": 93}, {"name": "Body Harvest", "ready": 79}, {"name": "Are you going to San Fierro?", "ready": 81}, {"name": "Wu Zi Mu", "ready": 86}, {"name": "Wear Flowers in your Hair", "ready": 75}, {"name": "Deconstruction", "ready": 75}, {"name": "555 WE TIP", "ready": 81}, {"name": "Snail Trail", "ready": 87}, {"name": "Mountain Cloud Boys", "ready": 75}, {"name": "Ran Fa Li", "ready": 90}, {"name": "Lure", "ready": 84}, {"name": "Amphibious Assault", "ready": 76}, {"name": "The Da Nang Thang", "ready": 77}, {"name": "Photo Opportunity", "ready": 80}, {"name": "Jizzy", "ready": 81}, {"name": "Outrider", "ready": 83}, {"name": "Ice Cold Killa", "ready": 79}, {"name": "Toreno's Last Flight", "ready": 83}, {"name": "Yay Ka-Boom-Boom", "ready": 80}, {"name": "Pier 69", "ready": 74}, {"name": "T-Bone Mendez", "ready": 77}, {"name": "Mike Toreno", "ready": 82}, {"name": "Zeroing In", "ready": 91}, {"name": "Test Drive", "ready": 83}, {"name": "Customs Fast Track", "ready": 75}, {"name": "Puncture Wounds", "ready": 81}, {"name": "Back to School", "ready": 78}, {"name": "Air Raid", "ready": 77}, {"name": "Supply Lines...", "ready": 77}, {"name": "New Model Army", "ready": 73}, {"name": "Monster", "ready": 88}, {"name": "Highjack", "ready": 78}, {"name": "Interdiction", "ready": 77}, {"name": "Verdant Meadows", "ready": 100}, {"name": "N.O.E.", "ready": 83}, {"name": "Stowaway", "ready": 72}, {"name": "Black Project", "ready": 73}, {"name": "Green Goo", "ready": 82}, {"name": "Learning to Fly", "ready": 82}, {"name": "Fender Ketchup", "ready": 83}, {"name": "Explosive Situation", "ready": 79}, {"name": "You've had your Chips", "ready": 77}, {"name": "Fish in a Barrel", "ready": 95}, {"name": "Don Peyote", "ready": 79}, {"name": "Intensive Care", "ready": 83}, {"name": "The Meat Business", "ready": 76}, {"name": "Freefall", "ready": 79}, {"name": "Saint Mark's Bistro", "ready": 82}, {"name": "Misappropriation", "ready": 87}, {"name": "High Noon", "ready": 84}, {"name": "Madd Dogg", "ready": 81}, {"name": "Architectural Espionage", "ready": 73}, {"name": "Key to her Heart", "ready": 86}, {"name": "Dam and Blast", "ready": 78}, {"name": "Cop Wheels", "ready": 79}, {"name": "Up, Up and Away!", "ready": 79}, {"name": "Breaking the Bank at Caligula's", "ready": 76}, {"name": "A Home In The Hills", "ready": 76}, {"name": "Vertical Bird", "ready": 75}, {"name": "Home Coming", "ready": 82}, {"name": "Cut Throat Business", "ready": 83}, {"name": "Beat Down on B Dup", "ready": 82}, {"name": "Grove 4 Life", "ready": 85}, {"name": "Riot", "ready": 89}, {"name": "Los Desperados", "ready": 80}, {"name": "FINALEA", "ready": 74}, {"name": "FINALEB", "ready": 81}, {"name": "End Of The Line", "ready": 81}, {"name": "SHRANGE", "ready": 79}, {"name": "GYMLS", "ready": 78}, {"name": "GYMSF", "ready": 82}, {"name": "GYMLV", "ready": 81}, {"name": "TRUCK", "ready": 92}, {"name": "QUARRY", "ready": 80}, {"name": "BOAT", "ready": 79}, {"name": "BSKOOL", "ready": 85}, {"name": "TAXIODD", "ready": 89}, {"name": "AMBULAN", "ready": 90}, {"name": "FIRETRU", "ready": 88}, {"name": "COPCAR", "ready": 91}, {"name": "BURGJB", "ready": 87}, {"name": "FREIGHT", "ready": 90}, {"name": "PIMP", "ready": 86}, {"name": "BLOOD", "ready": 75}, {"name": "KICKSTA", "ready": 86}, {"name": "TRIA", "ready": 82}, {"name": "BCOUR", "ready": 80}, {"name": "MTBIKER", "ready": 84}, {"name": "BMX", "ready": 90}, {"name": "BUYPRO1", "ready": 94}], "updated": "2026-12-13"}, "history": [{"date": "2026-11-30", "cited": 2996}, {"date": "2026-12-01", "cited": 3007}, {"date": "2026-12-02", "cited": 3254}, {"date": "2026-12-03", "cited": 3402}, {"date": "2026-12-04", "cited": 3741}, {"date": "2026-12-05", "cited": 3741}, {"date": "2026-12-06", "cited": 4939}, {"date": "2026-12-07", "cited": 5839}, {"date": "2026-12-08", "cited": 5942}, {"date": "2026-12-12", "cited": 7658}, {"date": "2026-12-13", "cited": 9125}]};
+let DATA = {"generated": "2026-12-13", "coverage": {"total": 9215, "cited": 9215, "areas": [{"name": "Ped tasks (AI)", "percent": 100.0}, {"name": "Peds, vehicles, objects", "percent": 100.0}, {"name": "Audio", "percent": 100.0}, {"name": "Other game systems", "percent": 100.0}, {"name": "Peds and population", "percent": 100.0}, {"name": "Ped events", "percent": 100.0}, {"name": "Streaming and loading", "percent": 100.0}, {"name": "Traffic and vehicles", "percent": 100.0}, {"name": "World rendering", "percent": 100.0}, {"name": "HUD and menus", "percent": 100.0}, {"name": "Missions, saves, replays", "percent": 100.0}, {"name": "Effects", "percent": 100.0}, {"name": "World and game loop", "percent": 100.0}, {"name": "Input and cheats", "percent": 100.0}, {"name": "Model info", "percent": 100.0}, {"name": "Weapons and damage", "percent": 100.0}, {"name": "Camera", "percent": 100.0}, {"name": "Collision", "percent": 100.0}, {"name": "Animation", "percent": 100.0}, {"name": "Interiors", "percent": 100.0}, {"name": "Script commands", "percent": 100.0}, {"name": "Math and core", "percent": 100.0}, {"name": "Other", "percent": 100.0}, {"name": "Menus", "percent": 100.0}, {"name": "Ped attractors", "percent": 100.0}, {"name": "Decision makers", "percent": 100.0}, {"name": "Text", "percent": 100.0}, {"name": "Conversations", "percent": 100.0}, {"name": "Plants and grass", "percent": 100.0}]}, "story": {"missions": [{"name": "INTRO", "ready": 91}, {"name": "Big Smoke", "ready": 88}, {"name": "Ryder", "ready": 83}, {"name": "Tagging up Turf", "ready": 87}, {"name": "Cleaning the Hood", "ready": 82}, {"name": "Drive-thru", "ready": 84}, {"name": "Nines and AK's", "ready": 81}, {"name": "Drive-By", "ready": 82}, {"name": "Sweet's Girl", "ready": 79}, {"name": "Cesar Vialpando", "ready": 85}, {"name": "Los Sepulcros", "ready": 84}, {"name": "OG Loc", "ready": 82}, {"name": "Running Dog", "ready": 83}, {"name": "Wrong Side of the Tracks", "ready": 75}, {"name": "Just Business", "ready": 78}, {"name": "Home Invasion", "ready": 82}, {"name": "Catalyst", "ready": 77}, {"name": "Robbing Uncle Sam", "ready": 73}, {"name": "Life's a Beach", "ready": 80}, {"name": "Madd Dogg's Rhymes", "ready": 84}, {"name": "Management Issues", "ready": 79}, {"name": "House Party", "ready": 82}, {"name": "High Stakes, Low-rider", "ready": 80}, {"name": "Burning Desire", "ready": 75}, {"name": "Gray Imports", "ready": 75}, {"name": "Doberman", "ready": 83}, {"name": "CESAR1", "ready": 87}, {"name": "Reuniting the Families", "ready": 71}, {"name": "The Green Sabre", "ready": 82}, {"name": "DUAL", "ready": 97}, {"name": "SHTR", "ready": 96}, {"name": "GRAV", "ready": 96}, {"name": "OTB", "ready": 91}, {"name": "POOL2", "ready": 77}, {"name": "LOWR", "ready": 83}, {"name": "ZERO5", "ready": 73}, {"name": "Badlands", "ready": 81}, {"name": "CATALIN", "ready": 88}, {"name": "Local Liquor Store", "ready": 80}, {"name": "Small Town Bank", "ready": 75}, {"name": "Tanker Commander", "ready": 81}, {"name": "Against All Odds", "ready": 74}, {"name": "CATCUT", "ready": 93}, {"name": "Body Harvest", "ready": 79}, {"name": "Are you going to San Fierro?", "ready": 81}, {"name": "Wu Zi Mu", "ready": 86}, {"name": "Wear Flowers in your Hair", "ready": 75}, {"name": "Deconstruction", "ready": 75}, {"name": "555 WE TIP", "ready": 81}, {"name": "Snail Trail", "ready": 87}, {"name": "Mountain Cloud Boys", "ready": 75}, {"name": "Ran Fa Li", "ready": 90}, {"name": "Lure", "ready": 84}, {"name": "Amphibious Assault", "ready": 76}, {"name": "The Da Nang Thang", "ready": 77}, {"name": "Photo Opportunity", "ready": 80}, {"name": "Jizzy", "ready": 81}, {"name": "Outrider", "ready": 83}, {"name": "Ice Cold Killa", "ready": 79}, {"name": "Toreno's Last Flight", "ready": 83}, {"name": "Yay Ka-Boom-Boom", "ready": 80}, {"name": "Pier 69", "ready": 74}, {"name": "T-Bone Mendez", "ready": 77}, {"name": "Mike Toreno", "ready": 82}, {"name": "Zeroing In", "ready": 91}, {"name": "Test Drive", "ready": 83}, {"name": "Customs Fast Track", "ready": 75}, {"name": "Puncture Wounds", "ready": 81}, {"name": "Back to School", "ready": 78}, {"name": "Air Raid", "ready": 77}, {"name": "Supply Lines...", "ready": 77}, {"name": "New Model Army", "ready": 73}, {"name": "Monster", "ready": 88}, {"name": "Highjack", "ready": 78}, {"name": "Interdiction", "ready": 77}, {"name": "Verdant Meadows", "ready": 100}, {"name": "N.O.E.", "ready": 83}, {"name": "Stowaway", "ready": 72}, {"name": "Black Project", "ready": 73}, {"name": "Green Goo", "ready": 82}, {"name": "Learning to Fly", "ready": 82}, {"name": "Fender Ketchup", "ready": 83}, {"name": "Explosive Situation", "ready": 79}, {"name": "You've had your Chips", "ready": 77}, {"name": "Fish in a Barrel", "ready": 95}, {"name": "Don Peyote", "ready": 79}, {"name": "Intensive Care", "ready": 83}, {"name": "The Meat Business", "ready": 76}, {"name": "Freefall", "ready": 79}, {"name": "Saint Mark's Bistro", "ready": 82}, {"name": "Misappropriation", "ready": 87}, {"name": "High Noon", "ready": 84}, {"name": "Madd Dogg", "ready": 81}, {"name": "Architectural Espionage", "ready": 73}, {"name": "Key to her Heart", "ready": 86}, {"name": "Dam and Blast", "ready": 78}, {"name": "Cop Wheels", "ready": 79}, {"name": "Up, Up and Away!", "ready": 79}, {"name": "Breaking the Bank at Caligula's", "ready": 76}, {"name": "A Home In The Hills", "ready": 76}, {"name": "Vertical Bird", "ready": 75}, {"name": "Home Coming", "ready": 82}, {"name": "Cut Throat Business", "ready": 83}, {"name": "Beat Down on B Dup", "ready": 82}, {"name": "Grove 4 Life", "ready": 85}, {"name": "Riot", "ready": 89}, {"name": "Los Desperados", "ready": 80}, {"name": "FINALEA", "ready": 74}, {"name": "FINALEB", "ready": 81}, {"name": "End Of The Line", "ready": 81}, {"name": "SHRANGE", "ready": 79}, {"name": "GYMLS", "ready": 78}, {"name": "GYMSF", "ready": 82}, {"name": "GYMLV", "ready": 81}, {"name": "TRUCK", "ready": 92}, {"name": "QUARRY", "ready": 80}, {"name": "BOAT", "ready": 79}, {"name": "BSKOOL", "ready": 85}, {"name": "TAXIODD", "ready": 89}, {"name": "AMBULAN", "ready": 90}, {"name": "FIRETRU", "ready": 88}, {"name": "COPCAR", "ready": 91}, {"name": "BURGJB", "ready": 87}, {"name": "FREIGHT", "ready": 90}, {"name": "PIMP", "ready": 86}, {"name": "BLOOD", "ready": 75}, {"name": "KICKSTA", "ready": 86}, {"name": "TRIA", "ready": 82}, {"name": "BCOUR", "ready": 80}, {"name": "MTBIKER", "ready": 84}, {"name": "BMX", "ready": 90}, {"name": "BUYPRO1", "ready": 94}], "updated": "2026-12-12"}, "history": [{"date": "2026-11-30", "cited": 2996}, {"date": "2026-12-01", "cited": 3007}, {"date": "2026-12-02", "cited": 3254}, {"date": "2026-12-03", "cited": 3402}, {"date": "2026-12-04", "cited": 3741}, {"date": "2026-12-05", "cited": 3741}, {"date": "2026-12-06", "cited": 4939}, {"date": "2026-12-07", "cited": 5839}, {"date": "2026-12-08", "cited": 5942}, {"date": "2026-12-12", "cited": 7658}, {"date": "2026-12-13", "cited": 9215}], "mechanics": {"total": 75, "published": 75, "free": 7, "blocked": 68, "claimed": 0, "in_review": 0, "closed": 0, "candidate_systems": 689, "candidate_symbols": 9736}};
 
 // Text: one dictionary per language. {name} is filled by fill().
 const T = {
   en: {
+    navMechanics: "Gameplay integration",
+    coverageCaution: "100% here means references to the selected named functions. It does not mean that every function runs in the game or that the game is finished.",
+    mechanicsTitle: "Connecting mechanics to the game",
+    mechanicsLead: "A separate, curated queue turns ported code into playable behavior, with real callers, ownership and in-game checks.",
+    mechanicsTotal: "integration work packages", mechanicsFree: "available to take", mechanicsActive: "claimed or in review", mechanicsBlocked: "waiting for shared adapters",
+    mechanicsCaution: "These are work packages, not a game-readiness percentage. Candidate API lists include functions and supporting types; engine equivalents and empty original functions need evidence, not artificial calls.",
+    mechanicsClosed: "{closed} packages closed. Contributors work on one behavior and submit a PR; the maintainer reviews and merges it. Join Discord for repository access and the task list.",
     locale: "en-US",
     navCoverage: "Progress", navMissions: "Missions", navCommunity: "Discord",
     heroName: "GTA San Andreas on Unreal Engine 5",
     heroTitle: "A fan-made port of the original game to a modern engine, built to play exactly like the original.",
     heroLead: "The port rebuilds the game's own logic on Unreal Engine 5, so that driving, shooting and missions behave the way you remember, at any frame rate. It is still in development: the numbers below show how far it has come. You will need your own copy of GTA San Andreas, because the project ships no game files.",
     ctaDiscord: "Join the Discord",
-    gaugeWhat: "of the original game's code is ported",
+    gaugeWhat: "of named original game functions have source references",
     gaugeSub: "{cited} of {total} game functions", delta: "+{n} since {date}",
     stamp: "Updated {date}.",
     loading: "Loading…", loadError: "Could not load the numbers",
     covTitle: "Progress by area",
-    covLead: "How much of each part of the game is already ported.",
+    covLead: "Source-reference coverage of the named functions in each area.",
     misTitle: "Story missions",
-    misLead: "How ready each story mission is: the share of what the mission needs from the game that the port already does. One square per mission, in story order.",
+    misLead: "Static coverage of each mission's required game operations; this is not a completed-playthrough test. One square per mission, in story order.",
     misCount: "story missions", misAvg: "ready on average", misBest: "most ready: {m}", misAbove: "at {p} % or more",
     misAll: "All {n} missions", misUpdated: "recounted {date}", misCell: "{m}: {p} % ready",
     comTitle: "Community",
@@ -219,20 +236,27 @@ const T = {
     footer1: "This is a fan project. It is not affiliated with or endorsed by Rockstar Games or Take-Two Interactive and contains no game assets: you need your own copy of GTA San Andreas.",
   },
   ru: {
+    navMechanics: "Подключение механик",
+    coverageCaution: "100% здесь — ссылки на выбранные именованные функции. Это не означает, что каждая функция вызывается в игре или что игра полностью готова.",
+    mechanicsTitle: "Подключение механик к игре",
+    mechanicsLead: "Отдельная очередь превращает перенесённый код в поведение игры: с реальными вызовами, владением состоянием и игровыми проверками.",
+    mechanicsTotal: "пакетов интеграции", mechanicsFree: "можно взять", mechanicsActive: "в работе или на проверке", mechanicsBlocked: "ждут общих адаптеров",
+    mechanicsCaution: "Это пакеты работы, а не процент готовой игры. В списках есть функции и служебные типы; для эквивалентов Unreal и пустых функций оригинала нужны доказательства, а не искусственные вызовы.",
+    mechanicsClosed: "Закрыто пакетов: {closed}. Контрибьютор берёт поведение и готовит PR, владелец проверяет и сливает его. Доступ к репозиторию и списку задач — через Discord.",
     locale: "ru-RU",
     navCoverage: "Прогресс", navMissions: "Миссии", navCommunity: "Discord",
     heroName: "GTA San Andreas на Unreal Engine 5",
-    heroTitle: "Фанатский порт оригинальной игры на современный движок, который играется в точности как оригинал.",
+    heroTitle: "Фанатский порт оригинальной игры на современный движок с целью сохранить поведение оригинала.",
     heroLead: "Порт воссоздаёт логику самой игры на Unreal Engine 5: вождение, стрельба и миссии ведут себя так, как вы помните, при любой частоте кадров. Он ещё в разработке: числа ниже показывают, сколько уже сделано. Понадобится своя копия GTA San Andreas: проект не распространяет файлы игры.",
     ctaDiscord: "Присоединиться в Discord",
-    gaugeWhat: "кода оригинальной игры перенесено",
+    gaugeWhat: "именованных функций оригинала имеют ссылки в исходниках",
     gaugeSub: "{cited} из {total} функций игры", delta: "+{n} с {date}",
     stamp: "Обновлено {date}.",
     loading: "Загрузка…", loadError: "Не удалось загрузить числа",
     covTitle: "Прогресс по частям игры",
-    covLead: "Какая доля каждой части игры уже перенесена.",
+    covLead: "Покрытие ссылками на именованные функции каждой подсистемы.",
     misTitle: "Сюжетные миссии",
-    misLead: "Готовность каждой сюжетной миссии: доля того, что миссии нужно от игры и что порт уже умеет. Один квадрат — одна миссия, по порядку сюжета.",
+    misLead: "Статическое покрытие нужных миссии игровых операций; это не проверка полного прохождения. Один квадрат — одна миссия, по порядку сюжета.",
     misCount: "сюжетных миссий", misAvg: "средняя готовность", misBest: "самая готовая: {m}", misAbove: "готовы на {p} % и больше",
     misAll: "Все миссии ({n})", misUpdated: "пересчитано {date}", misCell: "{m}: готово {p} %",
     comTitle: "Сообщество",
@@ -241,20 +265,27 @@ const T = {
     footer1: "Это фанатский проект. Он не связан с Rockstar Games или Take-Two Interactive и не одобрен ими, ресурсов игры не содержит: нужна своя копия GTA San Andreas.",
   },
   pt: {
+    navMechanics: "Integração ao jogo",
+    coverageCaution: "100% aqui significa referências às funções nomeadas selecionadas. Isso não significa que todas executam no jogo ou que o jogo está pronto.",
+    mechanicsTitle: "Conectando mecânicas ao jogo",
+    mechanicsLead: "Uma fila separada transforma o código portado em comportamento jogável, com chamadas reais, propriedade do estado e verificações no jogo.",
+    mechanicsTotal: "pacotes de integração", mechanicsFree: "disponíveis", mechanicsActive: "em trabalho ou revisão", mechanicsBlocked: "aguardando adaptadores comuns",
+    mechanicsCaution: "São pacotes de trabalho, não uma porcentagem de prontidão do jogo. As listas incluem funções e tipos auxiliares; equivalentes do motor e funções vazias exigem evidência, não chamadas artificiais.",
+    mechanicsClosed: "{closed} pacotes fechados. Cada colaborador implementa um comportamento e envia um PR; o mantenedor revisa e integra. Entre no Discord para acesso ao repositório e às tarefas.",
     locale: "pt-BR",
     navCoverage: "Progresso", navMissions: "Missões", navCommunity: "Discord",
     heroName: "GTA San Andreas na Unreal Engine 5",
     heroTitle: "Um port feito por fãs do jogo original para um motor moderno, criado para jogar exatamente como o original.",
     heroLead: "O port recria a lógica do próprio jogo na Unreal Engine 5: dirigir, atirar e as missões se comportam como você lembra, em qualquer taxa de quadros. Ele ainda está em desenvolvimento: os números abaixo mostram o quanto já foi feito. Você vai precisar da sua própria cópia do GTA San Andreas, porque o projeto não distribui nenhum arquivo do jogo.",
     ctaDiscord: "Entrar no Discord",
-    gaugeWhat: "do código do jogo original já portado",
+    gaugeWhat: "das funções nomeadas do original têm referências no código",
     gaugeSub: "{cited} de {total} funções do jogo", delta: "+{n} desde {date}",
     stamp: "Atualizado em {date}.",
     loading: "Carregando…", loadError: "Não foi possível carregar os números",
     covTitle: "Progresso por área",
-    covLead: "Quanto de cada parte do jogo já foi portado.",
+    covLead: "Cobertura de referências às funções nomeadas de cada área.",
     misTitle: "Missões da história",
-    misLead: "O quanto cada missão da história está pronta: a parcela do que a missão precisa do jogo e que o port já faz. Um quadrado por missão, na ordem da história.",
+    misLead: "Cobertura estática das operações exigidas por cada missão; não é um teste de conclusão da missão no jogo. Um quadrado por missão, na ordem da história.",
     misCount: "missões da história", misAvg: "prontas em média", misBest: "mais pronta: {m}", misAbove: "com {p} % ou mais",
     misAll: "Todas as {n} missões", misUpdated: "recontado em {date}", misCell: "{m}: {p} % pronta",
     comTitle: "Comunidade",
@@ -339,6 +370,18 @@ function render() {
   // Progress by area
   const names = AREAS[lang] || {};
   el("areas").innerHTML = c.areas.map(x => bar(names[x.name] || x.name, x.percent, 100, `<b>${num(x.percent, 0)} %</b>`)).join("");
+
+  const queue = d.mechanics;
+  el("mechanics").hidden = !queue;
+  if (queue) {
+    el("mechanicsStats").innerHTML = [
+      tile(num(queue.total), t.mechanicsTotal, "", "var(--grey)"),
+      tile(num(queue.free), t.mechanicsFree, "", "var(--accent)"),
+      tile(num(queue.claimed + queue.in_review), t.mechanicsActive, "", "var(--grey)"),
+      tile(num(queue.blocked), t.mechanicsBlocked, "", "var(--grey)"),
+    ].join("");
+    el("mechanicsClosed").textContent = fill(t.mechanicsClosed, { closed: num(queue.closed) });
+  }
 
   // Story missions
   const m = d.story.missions;

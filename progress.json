@@ -1,16 +1,16 @@
 {
  "generated": "2026-12-13",
  "coverage": {
-  "total": 9218,
-  "cited": 9125,
+  "total": 9215,
+  "cited": 9215,
   "areas": [
    {
     "name": "Ped tasks (AI)",
-    "percent": 98.4
+    "percent": 100.0
    },
    {
     "name": "Peds, vehicles, objects",
-    "percent": 99.0
+    "percent": 100.0
    },
    {
     "name": "Audio",
@@ -22,7 +22,7 @@
    },
    {
     "name": "Peds and population",
-    "percent": 99.8
+    "percent": 100.0
    },
    {
     "name": "Ped events",
@@ -30,7 +30,7 @@
    },
    {
     "name": "Streaming and loading",
-    "percent": 93.9
+    "percent": 100.0
    },
    {
     "name": "Traffic and vehicles",
@@ -42,11 +42,11 @@
    },
    {
     "name": "HUD and menus",
-    "percent": 99.3
+    "percent": 100.0
    },
    {
     "name": "Missions, saves, replays",
-    "percent": 99.6
+    "percent": 100.0
    },
    {
     "name": "Effects",
@@ -58,7 +58,7 @@
    },
    {
     "name": "Input and cheats",
-    "percent": 99.5
+    "percent": 100.0
    },
    {
     "name": "Model info",
@@ -66,7 +66,7 @@
    },
    {
     "name": "Weapons and damage",
-    "percent": 93.8
+    "percent": 100.0
    },
    {
     "name": "Camera",
@@ -102,23 +102,23 @@
    },
    {
     "name": "Ped attractors",
-    "percent": 96.2
+    "percent": 100.0
    },
    {
     "name": "Decision makers",
     "percent": 100.0
    },
    {
-    "name": "Conversations",
-    "percent": 94.4
+    "name": "Text",
+    "percent": 100.0
    },
    {
-    "name": "Text",
-    "percent": 94.4
+    "name": "Conversations",
+    "percent": 100.0
    },
    {
     "name": "Plants and grass",
-    "percent": 82.4
+    "percent": 100.0
    }
   ]
  },
@@ -653,7 +653,7 @@
     "ready": 94
    }
   ],
-  "updated": "2026-12-13"
+  "updated": "2026-12-12"
  },
  "history": [
   {
@@ -698,7 +698,18 @@
   },
   {
    "date": "2026-12-13",
-   "cited": 9125
+   "cited": 9215
   }
- ]
+ ],
+ "mechanics": {
+  "total": 75,
+  "published": 75,
+  "free": 7,
+  "blocked": 68,
+  "claimed": 0,
+  "in_review": 0,
+  "closed": 0,
+  "candidate_systems": 689,
+  "candidate_symbols": 9736
+ }
 }
