@@ -704,11 +704,11 @@
  "mechanics": {
   "total": 75,
   "published": 75,
-  "free": 6,
+  "free": 0,
   "blocked": 68,
-  "claimed": 1,
+  "claimed": 6,
   "in_review": 0,
-  "closed": 0,
+  "closed": 1,
   "candidate_systems": 689,
   "candidate_symbols": 9736
  },
