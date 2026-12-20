@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-13",
+ "generated": "2026-12-20",
  "coverage": {
   "total": 9215,
-  "cited": 9215,
+  "cited": 9214,
   "areas": [
    {
     "name": "Ped tasks (AI)",
@@ -10,7 +10,7 @@
    },
    {
     "name": "Peds, vehicles, objects",
-    "percent": 100.0
+    "percent": 99.9
    },
    {
     "name": "Audio",
@@ -699,16 +699,20 @@
   {
    "date": "2026-12-13",
    "cited": 9215
+  },
+  {
+   "date": "2026-12-20",
+   "cited": 9214
   }
  ],
  "mechanics": {
   "total": 75,
   "published": 75,
   "free": 0,
-  "blocked": 68,
-  "claimed": 6,
+  "blocked": 67,
+  "claimed": 3,
   "in_review": 0,
-  "closed": 1,
+  "closed": 5,
   "candidate_systems": 689,
   "candidate_symbols": 9736
  },
