@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23",
+ "generated": "2026-12-24",
  "coverage": {
   "total": 9215,
   "cited": 9214,
@@ -707,31 +707,35 @@
   {
    "date": "2026-12-23",
    "cited": 9214
+  },
+  {
+   "date": "2026-12-24",
+   "cited": 9214
   }
  ],
  "mechanics": {
   "total": 75,
   "published": 75,
-  "free": 11,
-  "blocked": 37,
-  "claimed": 3,
+  "free": 0,
+  "blocked": 0,
+  "claimed": 0,
   "in_review": 0,
-  "closed": 24,
+  "closed": 75,
   "candidate_systems": 689,
   "candidate_symbols": 9736
  },
  "readiness": {
   "version": 1,
-  "reviewed": "2026-12-13",
+  "reviewed": "2026-12-24",
   "total": 72,
-  "verified": 13,
-  "percent": 18.1,
+  "verified": 20,
+  "percent": 27.8,
   "areas": [
    {
     "name": "Launch and installation",
     "total": 6,
-    "verified": 3,
-    "percent": 50.0
+    "verified": 4,
+    "percent": 66.7
    },
    {
     "name": "Controls and camera",
@@ -742,8 +746,8 @@
    {
     "name": "Player mechanics",
     "total": 6,
-    "verified": 0,
-    "percent": 0.0
+    "verified": 2,
+    "percent": 33.3
    },
    {
     "name": "Vehicles",
@@ -760,8 +764,8 @@
    {
     "name": "NPC and police",
     "total": 6,
-    "verified": 0,
-    "percent": 0.0
+    "verified": 3,
+    "percent": 50.0
    },
    {
     "name": "World and streaming",
@@ -778,8 +782,8 @@
    {
     "name": "Saves and progression",
     "total": 6,
-    "verified": 0,
-    "percent": 0.0
+    "verified": 1,
+    "percent": 16.7
    },
    {
     "name": "Interface and presentation",
